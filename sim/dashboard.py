@@ -101,11 +101,14 @@ def exportar_mercado(raw, fund):
 
     # precios para el gráfico: OHLCV diario 1 año + cierre diario 5 años
     tick_graf = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES]
-    largo = []
+    largo, smas = [], {}
     for t in tick_graf:
         if t not in close:
             continue
         d = pd.DataFrame({c.lower(): raw[c][t] for c in ["Open", "High", "Low", "Close", "Volume"]}).dropna(subset=["close"])
+        d["sma50"] = d["close"].rolling(50).mean()
+        d["sma200"] = d["close"].rolling(200).mean()
+        smas[t] = d[["sma50", "sma200"]]
         d = d.iloc[-252:]
         d.insert(0, "ticker", t)
         d.insert(0, "fecha", d.index.date.astype(str))
@@ -113,6 +116,8 @@ def exportar_mercado(raw, fund):
     _w(pd.concat(largo), "precios_1a")
     c5 = close[[t for t in tick_graf if t in close]].iloc[::5]   # semanal, 5 años
     c5 = c5.rename_axis("fecha").reset_index().melt(id_vars="fecha", var_name="ticker", value_name="close").dropna()
+    c5["sma50"] = [smas[t]["sma50"].get(f, np.nan) if t in smas else np.nan for f, t in zip(c5["fecha"], c5["ticker"])]
+    c5["sma200"] = [smas[t]["sma200"].get(f, np.nan) if t in smas else np.nan for f, t in zip(c5["fecha"], c5["ticker"])]
     c5["fecha"] = pd.to_datetime(c5["fecha"]).dt.date.astype(str)
     _w(c5, "precios_5a")
     return acc, sin_datos, close
