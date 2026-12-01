@@ -1,5 +1,8 @@
 workflow,inicio,estado,resultado,url
-Dashboard intradía,2026-12-01T19:19:12Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46724941189
+Actualizar datos del dashboard,2026-12-01T19:52:08Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46731206582
+Actualizar datos del dashboard,2026-12-01T19:28:57Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46726791067
+Fundamentales SEC (point-in-time),2026-12-01T19:28:50Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46726769114
+Dashboard intradía,2026-12-01T19:19:12Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46724941189
 Dashboard intradía,2026-12-01T19:05:29Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46722307095
 Dashboard intradía,2026-12-01T19:01:37Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46721562415
 Dashboard intradía,2026-12-01T18:43:22Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46718052113
@@ -26,6 +29,3 @@ Diagnóstico Minervini,2026-12-01T14:29:14Z,completed,success,https://github.com
 Actualizar datos del dashboard,2026-12-01T14:26:58Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46667494692
 Actualizar datos del dashboard,2026-12-01T14:02:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46662832768
 Actualizar datos del dashboard,2026-12-01T13:57:36Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661960579
-Paper trading diario,2026-12-01T13:53:29Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661201434
-Verificar conexión Alpaca (solo lectura),2026-12-01T13:48:26Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46660270970
-Backtest y aprendizaje semanal,2026-12-01T13:09:13Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46653349287

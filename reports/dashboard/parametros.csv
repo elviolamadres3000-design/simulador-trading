@@ -16,6 +16,8 @@ minervini,regimen,"""sma200"""
 minervini,max_posiciones,4
 minervini,trailing,0.0
 minervini,fund_modo,"""pit"""
+minervini,venta_parcial,0.0
+minervini,progresivo,false
 fundamental,top_n,15
 fundamental,peso_value,0.3
 fundamental,rebalanceo_dias,21
