@@ -1,5 +1,9 @@
 workflow,inicio,estado,resultado,url
-Actualizar datos del dashboard,2026-12-01T14:30:45Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46668231417
+Actualizar datos del dashboard,2026-12-01T14:41:35Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46670297037
+Actualizar universo amplio (Minervini),2026-12-01T14:37:37Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46669545351
+Actualizar universo amplio (Minervini),2026-12-01T14:36:45Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46669378029
+Actualizar universo amplio (Minervini),2026-12-01T14:36:01Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46669240121
+Actualizar datos del dashboard,2026-12-01T14:30:45Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46668231417
 Diagnóstico Minervini,2026-12-01T14:29:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46667931268
 Actualizar datos del dashboard,2026-12-01T14:26:58Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46667494692
 Actualizar datos del dashboard,2026-12-01T14:02:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46662832768
