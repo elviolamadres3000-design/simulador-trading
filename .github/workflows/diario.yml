@@ -15,6 +15,10 @@ concurrency:
 jobs:
   correr:
     runs-on: ubuntu-latest
+    env:
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+      ALPACA_ESTRATEGIA: ${{ vars.ALPACA_ESTRATEGIA || 'claude' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +28,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Paso diario de paper trading
         run: python run.py diario
+      - name: Replicar estrategia en Alpaca (paper)
+        if: env.ALPACA_KEY != ''
+        run: python run.py alpaca
       - name: Guardar resultados
         run: |
           git config user.name "simulador-bot"
