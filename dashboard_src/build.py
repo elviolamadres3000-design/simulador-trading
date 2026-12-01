@@ -3,7 +3,8 @@ from pathlib import Path
 
 AQUI = Path(__file__).parent
 EST = [("minervini", "Minervini SEPA"), ("fundamental", "Fundamentales (value + quality)"),
-       ("claude", "Claude multifactor"), ("benchmark", "Buy & hold SPY")]
+       ("claude", "Claude multifactor"), ("hqdb", "High Quality Dip Buying"),
+       ("benchmark", "Buy & hold SPY")]
 
 
 def cell(src, field, where, fmt, signo=False, tag="b", extra=""):

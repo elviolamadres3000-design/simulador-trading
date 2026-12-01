@@ -1,6 +1,7 @@
 (function () {
   const T = window.TT;
-  const EST = ['minervini', 'fundamental', 'claude', 'benchmark'];
+  const EST = ['minervini', 'fundamental', 'claude', 'hqdb', 'canasta', 'qqq', 'benchmark'];
+  const VARA = ['canasta', 'qqq', 'benchmark'];
   // ================= RESUMEN
   dash.draw('ranking', (tb) => {
     const d = dash.data('metricas');
@@ -22,12 +23,12 @@
   dash.draw('eq-all', (el) => {
     const d = dash.data(T.modo === 'paper' ? 'equity_paper' : 'equity_backtest');
     if (!T.ready(el, d)) return;
-    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: e === 'benchmark', w: e === 'claude' ? 2.2 : 1.5, points: serie(d.data, e, 'equity') })), T.usdK);
+    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: VARA.includes(e), w: e === 'hqdb' ? 2.2 : 1.5, points: serie(d.data, e, 'equity') })), T.usdK);
   });
   dash.draw('dd-all', (el) => {
     const d = dash.data(T.modo === 'paper' ? 'equity_paper' : 'equity_backtest');
     if (!T.ready(el, d)) return;
-    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: e === 'benchmark', points: serie(d.data, e, 'drawdown') })), T.pctAx, { h: 200, zero: true });
+    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: VARA.includes(e), points: serie(d.data, e, 'drawdown') })), T.pctAx, { h: 200, zero: true });
   });
   dash.draw('corr', (el) => {
     const d = dash.data('correlacion');

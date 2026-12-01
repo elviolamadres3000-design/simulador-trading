@@ -15,7 +15,7 @@
 <nav class="tt-tabs" id="pestanas" role="tablist">
   <button type="button" class="tt-tab on" data-tab="mercado">Mercado</button>
   <button type="button" class="tt-tab" data-tab="resumen">Estrategias</button>
-  <button type="button" class="tt-tab" data-tab="minervini">Minervini SEPA</button><button type="button" class="tt-tab" data-tab="fundamental">Fundamentales</button><button type="button" class="tt-tab" data-tab="claude">Claude multifactor</button><button type="button" class="tt-tab" data-tab="benchmark">Buy & hold SPY</button>
+  <button type="button" class="tt-tab" data-tab="minervini">Minervini SEPA</button><button type="button" class="tt-tab" data-tab="fundamental">Fundamentales</button><button type="button" class="tt-tab" data-tab="claude">Claude multifactor</button><button type="button" class="tt-tab" data-tab="hqdb">High Quality Dip Buying</button><button type="button" class="tt-tab" data-tab="benchmark">Buy & hold SPY</button>
   <button type="button" class="tt-tab" data-tab="aprendizaje">Aprendizaje</button>
   <button type="button" class="tt-tab" data-tab="sistema">Sistema</button>
 </nav>
@@ -99,7 +99,7 @@
   <div class="tt-card" id="senales">
     <div class="tt-head2"><h3>Señales de hoy</h3>
       <div class="tt-filtros"><select class="dash-select" id="sen-est" aria-label="Estrategia">
-        <option value="">Todas las estrategias</option><option value="minervini">Minervini</option><option value="fundamental">Fundamentales</option><option value="claude">Claude</option><option value="benchmark">Buy &amp; hold SPY</option></select>
+        <option value="">Todas las estrategias</option><option value="minervini">Minervini</option><option value="fundamental">Fundamentales</option><option value="claude">Claude</option><option value="hqdb">Dip Buying</option><option value="benchmark">Buy &amp; hold SPY</option></select>
         <button type="button" class="tt-btn" id="copiar-senales">Copiar señales</button></div></div>
     <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="senales" data-row-key="estrategia,ticker">
       <thead><tr><th data-field="estrategia">Estrategia</th><th data-field="accion">Acción</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto US$</th></tr></thead>
@@ -318,6 +318,70 @@
           <thead><tr><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="monto" class="n">Monto US$</th><th data-field="estado">Estado</th></tr></thead>
           <tbody data-draw="alpaca-ord"></tbody></table></div></div>
     </div>
+  </div>
+</section>
+<section id="hqdb" class="tt-sec" data-est="hqdb" hidden>
+  <div class="tt-head2"><h2>High Quality Dip Buying</h2><div class="tt-seg" role="group" aria-label="Periodo"><button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button><button type="button" class="tt-modo" data-modo="backtest">Backtest 10 años</button></div></div>
+  <p class="tt-desc"><span class="dash-skeleton " data-draw="cell" data-source="estrategias" data-field="descripcion" data-where="estrategia=hqdb" data-fmt="txt">—</span></p>
+  <div class="tt-kpis">
+    <div class="tt-kpi"><div class="tt-kpi-l">Valor</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="valor" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L total</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="usd" data-signo="1">—</b></div><div class="tt-kpi-s"><span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_pct" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="pct" data-signo="1">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L del día</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_dia" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="usd" data-signo="1">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Caja</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="caja" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Exposición</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="exposicion" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="pct0">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">SPY mismo periodo</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="ret_spy_mismo_periodo" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="pct" data-signo="1">—</b></div><div class="tt-kpi-s">desde <span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="inicio" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="fecha">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Sharpe</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="sharpe" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="num">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Máx. drawdown</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="max_drawdown" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="pct" data-signo="1">—</b></div></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3 id="hqdb-eq-t">Equity vs SPY</h3>
+      <div class="tt-chart" data-draw="eq-one" data-est="hqdb" data-source="equity_paper equity_backtest" role="img" aria-label="Curva de equity de High Quality Dip Buying frente al SPY"></div></div>
+    <div class="tt-card"><h3>Drawdown</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="hqdb" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de High Quality Dip Buying"></div></div>
+  </div>
+  <div class="tt-card" id="hqdb-posiciones">
+    <h3 data-draw="pos-titulo" data-source="posiciones">Posiciones actuales</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
+      <tbody data-draw="pos" data-est="hqdb"></tbody></table></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Exposición por sector</h3>
+      <p class="tt-muted">Top 5 posiciones = <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="top5_peso" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="pct0">—</b> de la cartera · <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="n_posiciones" data-where="modo={modo}&amp;estrategia=hqdb" data-fmt="int">—</b> posiciones</p>
+      <div class="tt-bars" data-draw="sec-exp" data-est="hqdb" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
+    <div class="tt-card"><h3>Estadísticas de trades</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
+        <thead><tr><th data-field="modo">Periodo</th><th data-field="trades_cerrados" class="n">Cerrados</th><th data-field="win_rate" class="n">Win rate</th><th data-field="ganancia_prom" class="n">Gan. prom.</th><th data-field="perdida_prom" class="n">Pérd. prom.</th><th data-field="profit_factor" class="n">Profit factor</th><th data-field="mejor_trade" class="n">Mejor</th><th data-field="peor_trade" class="n">Peor</th><th data-field="holding_prom_dias" class="n">Holding (días)</th></tr></thead>
+        <tbody data-draw="stats" data-est="hqdb"></tbody></table></div>
+      <h4>Próximos earnings en cartera</h4>
+      <div class="tt-tw"><table class="tt-t" data-source="earnings" data-row-key="estrategia,ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="earn" data-est="hqdb"></tbody></table></div>
+    </div>
+  </div>
+  <div class="tt-card" id="hqdb-operaciones">
+    <div class="tt-head2"><h3>Historial de transacciones</h3>
+      <div class="tt-filtros">
+        <label>Desde <input type="date" class="tt-in tt-f-desde" data-est="hqdb"></label>
+        <label>Ticker <input type="text" class="tt-in tt-f-ticker" data-est="hqdb" placeholder="AAPL" size="6"></label>
+        <label>Lado <select class="dash-select tt-f-lado" data-est="hqdb"><option value="">Todos</option><option value="COMPRA">Compra</option><option value="VENTA">Venta</option></select></label>
+        <button type="button" class="tt-btn tt-csv" data-est="hqdb">Exportar CSV</button>
+      </div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="hora">Hora</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <tbody data-draw="ops" data-est="hqdb"></tbody></table></div>
+  </div>
+  <div class="tt-card"><h3>Retorno mensual</h3>
+    <div class="tt-tw" data-draw="mensual" data-est="hqdb" data-source="mensual"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Parámetros vigentes</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="parametros" data-row-key="estrategia,parametro">
+        <thead><tr><th data-field="parametro">Parámetro</th><th data-field="valor" class="n">Valor</th></tr></thead>
+        <tbody data-draw="params" data-est="hqdb"></tbody></table></div></div>
+    <div class="tt-card"><h3>Historial de cambios</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+        <thead><tr><th data-field="fecha">Fecha</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th></tr></thead>
+        <tbody data-draw="hist" data-est="hqdb"></tbody></table></div></div>
   </div>
 </section>
 <section id="benchmark" class="tt-sec" data-est="benchmark" hidden>

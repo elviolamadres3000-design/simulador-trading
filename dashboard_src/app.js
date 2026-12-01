@@ -3,8 +3,8 @@
     ticker: '^GSPC', rango: '6M', tipo: 'linea', ov: { sma50: true, sma200: true, vol: true },
     modo: 'paper', sector: null, ops: {}, senEst: '', tab: 'mercado'
   });
-  const NOMBRES = { minervini: 'Minervini', fundamental: 'Fundamentales', claude: 'Claude', benchmark: 'Buy & hold SPY' };
-  const COLOR = { minervini: '#9aa7b4', fundamental: '#5d6d7e', claude: '#f0a500', benchmark: '#e6edf3', spy: '#e6edf3' };
+  const NOMBRES = { minervini: 'Minervini', fundamental: 'Fundamentales', claude: 'Claude', hqdb: 'Dip Buying', canasta: 'Canasta megacaps', qqq: 'Buy & hold QQQ', benchmark: 'Buy & hold SPY' };
+  const COLOR = { minervini: '#9aa7b4', fundamental: '#5d6d7e', claude: '#f0a500', hqdb: '#58a6ff', canasta: '#6e7681', qqq: '#b392f0', benchmark: '#e6edf3', spy: '#e6edf3' };
   T.NOMBRES = NOMBRES; T.COLOR = COLOR;
   const parse = d3.utcParse('%Y-%m-%d');
   T.parse = (s) => (s ? parse(String(s).slice(0, 10)) : null);
@@ -436,7 +436,8 @@
 <script>
 (function () {
   const T = window.TT;
-  const EST = ['minervini', 'fundamental', 'claude', 'benchmark'];
+  const EST = ['minervini', 'fundamental', 'claude', 'hqdb', 'canasta', 'qqq', 'benchmark'];
+  const VARA = ['canasta', 'qqq', 'benchmark'];
   // ================= RESUMEN
   dash.draw('ranking', (tb) => {
     const d = dash.data('metricas');
@@ -458,12 +459,12 @@
   dash.draw('eq-all', (el) => {
     const d = dash.data(T.modo === 'paper' ? 'equity_paper' : 'equity_backtest');
     if (!T.ready(el, d)) return;
-    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: e === 'benchmark', w: e === 'claude' ? 2.2 : 1.5, points: serie(d.data, e, 'equity') })), T.usdK);
+    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: VARA.includes(e), w: e === 'hqdb' ? 2.2 : 1.5, points: serie(d.data, e, 'equity') })), T.usdK);
   });
   dash.draw('dd-all', (el) => {
     const d = dash.data(T.modo === 'paper' ? 'equity_paper' : 'equity_backtest');
     if (!T.ready(el, d)) return;
-    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: e === 'benchmark', points: serie(d.data, e, 'drawdown') })), T.pctAx, { h: 200, zero: true });
+    T.lines(el, EST.map((e) => ({ name: T.NOMBRES[e], color: T.COLOR[e], dash: VARA.includes(e), points: serie(d.data, e, 'drawdown') })), T.pctAx, { h: 200, zero: true });
   });
   dash.draw('corr', (el) => {
     const d = dash.data('correlacion');
