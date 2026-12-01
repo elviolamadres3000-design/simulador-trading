@@ -1,0 +1,24 @@
+name: Verificar conexión Alpaca (solo lectura)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    env:
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+    steps:
+      - name: Leer cuenta y posiciones (no envía órdenes)
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          h = {"APCA-API-KEY-ID": os.environ["ALPACA_KEY"], "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
+          def get(p):
+              return json.load(urllib.request.urlopen(urllib.request.Request("https://paper-api.alpaca.markets" + p, headers=h)))
+          a = get("/v2/account")
+          print("CONEXION_OK status=%s equity=%s cash=%s" % (a["status"], a["equity"], a["cash"]))
+          for p in get("/v2/positions"):
+              print("POSICION %s qty=%s valor=%s" % (p["symbol"], p["qty"], p["market_value"]))
+          PY
