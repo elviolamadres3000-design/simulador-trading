@@ -38,5 +38,8 @@ PARAMS_DEFAULT = {
     "claude": {"lookback_mom": 252, "skip_mom": 21, "lookback_vol": 63, "top_n": 15,
                "peso_mom": 0.5, "peso_lowvol": 0.25, "peso_calidad": 0.25,
                "filtro_regimen": True, "sma_regimen": 200, "rebalanceo_dias": 21},
+    "hqdb": {"max_posiciones": 10, "universo": 50, "moat_min": 70, "caida_min": 0.20, "caja_spy": False},
+    "canasta": {"universo": 50},
+    "qqq": {},
     "benchmark": {},
 }

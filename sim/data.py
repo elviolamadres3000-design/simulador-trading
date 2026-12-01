@@ -67,7 +67,7 @@ def descargar_precios(completo: bool | None = None) -> pd.DataFrame:
     """Precios OHLCV del universo amplio. Si hay caché reciente baja solo el último mes y rehace
     el histórico de los tickers cuyo precio ajustado cambió (dividendos, splits)."""
     import os
-    tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK})
+    tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK, "QQQ"})
     campos = ("Open", "High", "Low", "Close", "Volume")
     if completo is None:
         completo = os.environ.get("PRECIOS_COMPLETO") == "1" or not PRECIOS_FILE.exists()

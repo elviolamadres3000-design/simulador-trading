@@ -455,7 +455,10 @@ def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     return pesos
 
 
+from .hqdb import canasta_megacaps, hqdb, qqq  # noqa: E402
+
 ESTRATEGIAS = {"minervini": minervini, "fundamental": fundamental_pit, "claude": claude_pit,
-               "benchmark": benchmark}
+               "hqdb": hqdb, "canasta": canasta_megacaps, "qqq": qqq, "benchmark": benchmark}
 NOMBRES = {"minervini": "Minervini SEPA", "fundamental": "Fundamentales (value+quality)",
-           "claude": "Claude multifactor", "benchmark": "Buy & hold SPY"}
+           "claude": "Claude multifactor", "hqdb": "High Quality Dip Buying",
+           "canasta": "Canasta megacaps (igual peso)", "qqq": "Buy & hold QQQ", "benchmark": "Buy & hold SPY"}

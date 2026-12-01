@@ -17,7 +17,7 @@ from .optimize import cargar_params
 from .strategies import ESTRATEGIAS, NOMBRES
 
 OUT = REPORTS_DIR / "dashboard"
-EST = ["minervini", "fundamental", "claude", "benchmark"]
+EST = ["minervini", "fundamental", "claude", "hqdb", "canasta", "qqq", "benchmark"]
 DESCRIPCION = {
     "minervini": "SEPA de Mark Minervini: solo acciones que cumplen los 8 criterios del Trend Template (etapa 2 y fuerza "
                  "relativa alta), con mercado alcista, utilidades creciendo +20% y una base que se estrecha (VCP). Compra en "
@@ -30,6 +30,12 @@ DESCRIPCION = {
     "claude": "Sobre las 100 más grandes por capitalización en cada fecha, combina momentum 12-1 meses, baja volatilidad "
               "y calidad (SEC, publicada a esa fecha); compra las 15 mejores a igual peso cada mes. "
               "Si el SPY cae bajo su SMA200 reduce la exposición a acciones al 30%.",
+    "hqdb": "High Quality Dip Buying: entre las 50 empresas más grandes por capitalización (en cada fecha), compra las "
+            "que tienen MOAT cuantitativo >= 70/100 (plantilla, con datos SEC publicados a la fecha) cuando caen 20% o más "
+            "desde su máximo de 52 semanas y su P/E está bajo su promedio de los años previos. Vende cuando el P/E vuelve a "
+            "su promedio, si el MOAT baja de 70 o tras 24 meses sin recuperar. Hasta 10 posiciones de 10%.",
+    "canasta": "Vara de comparación: las mismas 50 megacaps de cada fecha a igual peso, rebalanceo mensual, sin esperar caídas.",
+    "qqq": "Compra el ETF QQQ (Nasdaq-100) y lo mantiene.",
     "benchmark": "Compra el ETF SPY (S&P 500) y lo mantiene. Es la vara para saber si alguna estrategia aporta.",
 }
 INDICES = [("S&P 500", "^GSPC"), ("Nasdaq 100", "^NDX"), ("Dow Jones", "^DJI"), ("Russell 2000", "^RUT"),
@@ -283,7 +289,7 @@ def exportar_estrategias(close, acc, amplio):
         # señales con toda la historia (así el año de calentamiento de las medias queda antes de la ventana)
         w_full = ESTRATEGIAS[e](todo, fund, params[e])
         w_bt = w_full.loc[px_bt.index].copy()
-        if e != "minervini":            # carteras por rebalanceo: arrancan la ventana con la cartera vigente
+        if e not in ("minervini", "hqdb"):   # carteras por rebalanceo: arrancan la ventana con la cartera vigente
             w_bt.iloc[0] = w_full.ffill().loc[px_bt.index[0]]
         if "px_ejec" in w_full.attrs:
             w_bt.attrs["px_ejec"] = w_full.attrs["px_ejec"].loc[px_bt.index]
