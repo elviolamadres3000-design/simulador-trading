@@ -1,0 +1,405 @@
+"""Exporta todos los datos del dashboard a reports/dashboard/*.csv.
+
+Corre en GitHub Actions después del paso diario (necesita internet para precios e índices).
+"""
+import datetime as dt
+import json
+import os
+import re
+
+import numpy as np
+import pandas as pd
+
+from .config import BENCHMARK, REPORTS_DIR, ROOT, STATE_DIR, UNIVERSO
+from .engine import simular
+from .metrics import metricas
+from .optimize import cargar_params
+from .strategies import ESTRATEGIAS, NOMBRES
+
+OUT = REPORTS_DIR / "dashboard"
+EST = ["swing", "fundamental", "claude", "benchmark"]
+DESCRIPCION = {
+    "swing": "Compra acciones en tendencia alcista (precio > SMA200) cuando caen fuerte en pocos días (RSI-2 < umbral) "
+             "y vende al rebote (RSI alto), por stop-loss o por tiempo máximo. Hasta 10 posiciones de 10% cada una.",
+    "fundamental": "Ordena el S&P 100 por un score de valor (P/E, FCF yield, P/B) y calidad (ROE, margen, deuda) "
+                   "y compra las 15 mejores a igual peso. Rebalancea cada ~21 días hábiles.",
+    "claude": "Combina momentum 12-1 meses, baja volatilidad y calidad; compra las 15 mejores a igual peso cada mes. "
+              "Si el SPY cae bajo su SMA200 reduce la exposición a acciones al 30%.",
+    "benchmark": "Compra el ETF SPY (S&P 500) y lo mantiene. Es la vara para saber si alguna estrategia aporta.",
+}
+INDICES = [("S&P 500", "^GSPC"), ("Nasdaq 100", "^NDX"), ("Dow Jones", "^DJI"), ("Russell 2000", "^RUT"),
+           ("VIX", "^VIX"), ("US 10Y (%)", "^TNX"), ("Dólar DXY", "DX-Y.NYB"), ("Oro", "GC=F"),
+           ("Petróleo WTI", "CL=F"), ("Bitcoin", "BTC-USD")]
+
+
+def _w(df: pd.DataFrame, nombre: str):
+    OUT.mkdir(parents=True, exist_ok=True)
+    df = df.replace([np.inf, -np.inf], np.nan)
+    df.to_csv(OUT / f"{nombre}.csv", index=False, float_format="%.6g")
+
+
+def _var(s: pd.Series, dias: int):
+    s = s.dropna()
+    return s.iloc[-1] / s.iloc[-1 - dias] - 1 if len(s) > dias else np.nan
+
+
+def _ytd(s: pd.Series):
+    s = s.dropna()
+    prev = s[s.index.year < s.index[-1].year]
+    return s.iloc[-1] / prev.iloc[-1] - 1 if len(prev) else np.nan
+
+
+def _rsi(s: pd.Series, n=14):
+    d = s.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+
+
+def descargar_ohlc():
+    import yfinance as yf
+    tickers = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES]
+    raw = yf.download(tickers, period="5y", auto_adjust=True, progress=False, threads=True)
+    return raw
+
+
+# ------------------------------------------------------------------ mercado
+def exportar_mercado(raw, fund):
+    close = raw["Close"].ffill()
+    filas = []
+    for i, (nombre, t) in enumerate(INDICES):
+        if t not in close or close[t].dropna().empty:
+            continue
+        s = close[t].dropna()
+        filas.append({"orden": i, "nombre": nombre, "ticker": t, "nivel": s.iloc[-1], "var_dia": _var(s, 1),
+                      "var_semana": _var(s, 5), "var_ytd": _ytd(s), "fecha": s.index[-1].date().isoformat()})
+    _w(pd.DataFrame(filas), "mercado")
+
+    filas, sin_datos = [], []
+    for t in UNIVERSO:
+        s = close[t].dropna() if t in close else pd.Series(dtype=float)
+        if len(s) < 30:
+            sin_datos.append(t)
+            continue
+        f = fund.loc[t] if t in fund.index else pd.Series(dtype=object)
+        sma = s.rolling(200).mean().iloc[-1]
+        filas.append({"ticker": t, "nombre": f.get("nombre") or t, "sector": f.get("sector") or "Sin sector",
+                      "precio": s.iloc[-1], "var_dia": _var(s, 1), "var_semana": _var(s, 5),
+                      "var_mes": _var(s, 21), "var_ytd": _ytd(s), "pe": f.get("pe"), "roe": f.get("roe"),
+                      "market_cap": f.get("market_cap"), "dist_sma200": s.iloc[-1] / sma - 1 if sma == sma else np.nan,
+                      "rsi14": _rsi(s).iloc[-1], "earnings": f.get("earnings")})
+    acc = pd.DataFrame(filas)
+    _w(acc, "acciones")
+
+    sec = []
+    for nombre, g in acc.groupby("sector"):
+        w = g["market_cap"].fillna(g["market_cap"].median()).astype(float)
+        w = w / w.sum()
+        sec.append({"sector": nombre, "n_acciones": len(g), "market_cap": g["market_cap"].sum(),
+                    **{c: float((g[c] * w).sum()) for c in ["var_dia", "var_semana", "var_mes", "var_ytd"]}})
+    _w(pd.DataFrame(sec).sort_values("market_cap", ascending=False), "sectores")
+
+    # precios para el gráfico: OHLCV diario 1 año + cierre diario 5 años
+    tick_graf = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES]
+    largo = []
+    for t in tick_graf:
+        if t not in close:
+            continue
+        d = pd.DataFrame({c.lower(): raw[c][t] for c in ["Open", "High", "Low", "Close", "Volume"]}).dropna(subset=["close"])
+        d = d.iloc[-252:]
+        d.insert(0, "ticker", t)
+        d.insert(0, "fecha", d.index.date.astype(str))
+        largo.append(d)
+    _w(pd.concat(largo), "precios_1a")
+    c5 = close[[t for t in tick_graf if t in close]].iloc[::5]   # semanal, 5 años
+    c5 = c5.rename_axis("fecha").reset_index().melt(id_vars="fecha", var_name="ticker", value_name="close").dropna()
+    c5["fecha"] = pd.to_datetime(c5["fecha"]).dt.date.astype(str)
+    _w(c5, "precios_5a")
+    return acc, sin_datos, close
+
+
+# ------------------------------------------------------------------ estrategias
+def _alpha_beta(eq: pd.Series, spy: pd.Series):
+    r = eq.pct_change().dropna()
+    m = spy.pct_change().reindex(r.index).dropna()
+    r = r.reindex(m.index)
+    if len(r) < 10 or m.var() == 0:
+        return np.nan, np.nan
+    beta = r.cov(m) / m.var()
+    return (r.mean() - beta * m.mean()) * 252, beta
+
+
+def _trades(ops: pd.DataFrame):
+    """Empareja ventas con costo promedio: P&L realizado y días en cartera."""
+    pos, cerrados, filas = {}, [], []
+    for o in ops.sort_values("fecha", kind="stable").to_dict("records"):
+        acc, costo, f0 = pos.get(o["ticker"], [0.0, 0.0, o["fecha"]])
+        pnl = np.nan
+        if o["lado"] == "COMPRA":
+            pos[o["ticker"]] = [acc + o["acciones"], costo + o["monto"], f0 if acc > 0 else o["fecha"]]
+        elif acc > 0:
+            q = min(o["acciones"], acc)
+            pm = costo / acc
+            pnl = (o["precio"] - pm) * q
+            dias = (pd.Timestamp(o["fecha"]) - pd.Timestamp(f0)).days
+            cerrados.append({"pnl": pnl, "ret": o["precio"] / pm - 1, "dias": dias})
+            pos[o["ticker"]] = [acc - q, costo - pm * q, f0]
+        filas.append({**o, "pnl_realizado": pnl})
+    return pd.DataFrame(filas), cerrados, pos
+
+
+def _stats(cerr):
+    if not cerr:
+        return {"trades_cerrados": 0}
+    p = np.array([c["pnl"] for c in cerr])
+    g, l = p[p > 0], p[p <= 0]
+    return {"trades_cerrados": len(p), "win_rate": (p > 0).mean(), "ganancia_prom": g.mean() if len(g) else np.nan,
+            "perdida_prom": l.mean() if len(l) else np.nan,
+            "profit_factor": g.sum() / abs(l.sum()) if len(l) and l.sum() != 0 else np.nan,
+            "mejor_trade": p.max(), "peor_trade": p.min(),
+            "holding_prom_dias": np.mean([c["dias"] for c in cerr])}
+
+
+def _mensual(eq: pd.Series, estrategia, modo):
+    m = eq.resample("ME").last()
+    base = pd.concat([pd.Series([eq.iloc[0]], index=[eq.index[0] - pd.Timedelta(days=1)]), m])
+    r = base.pct_change().dropna()
+    return [{"modo": modo, "estrategia": estrategia, "anio": d.year, "mes": d.month, "retorno": v} for d, v in r.items()]
+
+
+def exportar_estrategias(close, acc):
+    params = cargar_params()
+    sector = acc.set_index("ticker")["sector"].to_dict()
+    precio = close.ffill().iloc[-1]
+
+    # ---- paper en vivo
+    eq = pd.read_csv(STATE_DIR / "equity.csv", index_col=0, parse_dates=True)
+    ops_all = pd.read_csv(STATE_DIR / "operaciones.csv") if (STATE_DIR / "operaciones.csv").exists() else pd.DataFrame(
+        columns=["fecha", "ticker", "lado", "acciones", "precio", "monto", "estrategia"])
+    spy_px = close[BENCHMARK].reindex(eq.index).ffill()
+    spy_eq = spy_px / spy_px.iloc[0]
+
+    filas_eq, filas_met, filas_pos, filas_ops, filas_stats, filas_mens, filas_sen, filas_earn = [], [], [], [], [], [], [], []
+    for e in EST:
+        s = eq[e].dropna()
+        dd = s / s.cummax() - 1
+        for f, v in s.items():
+            filas_eq.append({"fecha": f.date().isoformat(), "estrategia": e, "equity": v, "drawdown": dd[f],
+                             "spy_equity": spy_eq[f] * s.iloc[0]})
+        ops_e = ops_all[ops_all["estrategia"] == e]
+        ops_pnl, cerr, lotes = _trades(ops_e)
+        filas_ops += ops_pnl.to_dict("records")
+        st = json.loads((STATE_DIR / f"{e}.json").read_text())
+        valor_pos = {t: a * precio.get(t, np.nan) for t, a in st["acciones"].items()}
+        total = sum(valor_pos.values()) + st["caja"]
+        for t, a in st["acciones"].items():
+            l = lotes.get(t, [a, np.nan, st.get("fecha_inicio")])
+            pm = l[1] / l[0] if l[0] else np.nan
+            filas_pos.append({"estrategia": e, "ticker": t, "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"),
+                              "acciones": a, "precio_prom": pm, "precio": precio.get(t), "valor": valor_pos[t],
+                              "peso": valor_pos[t] / total, "pnl": valor_pos[t] - a * pm,
+                              "pnl_pct": precio.get(t) / pm - 1 if pm == pm else np.nan,
+                              "dias": (pd.Timestamp(eq.index[-1]) - pd.Timestamp(l[2])).days if l[2] else np.nan})
+            fe = acc.set_index("ticker")["earnings"].get(t) if t in set(acc["ticker"]) else None
+            if isinstance(fe, str):
+                filas_earn.append({"estrategia": e, "ticker": t, "fecha": fe})
+        m = metricas(s, ops_e.to_dict("records")) if len(s) > 2 else {}
+        a, b = _alpha_beta(s, spy_px)
+        filas_met.append({"modo": "paper", "estrategia": e, "nombre": NOMBRES[e], "valor": total,
+                          "pnl": total - 10_000, "pnl_pct": total / 10_000 - 1,
+                          "pnl_dia": s.iloc[-1] - s.iloc[-2] if len(s) > 1 else np.nan,
+                          "caja": st["caja"], "exposicion": 1 - st["caja"] / total,
+                          "ret_spy_mismo_periodo": spy_eq.iloc[-1] - 1, "alpha": a, "beta": b,
+                          "n_operaciones": len(ops_e), "inicio": st.get("fecha_inicio"), **m})
+        filas_stats.append({"modo": "paper", "estrategia": e, **_stats(cerr)})
+        filas_mens += _mensual(s, e, "paper")
+        hoy = ops_e[ops_e["fecha"] == ops_e["fecha"].max()] if len(ops_e) else ops_e
+        hoy_t = set(hoy["ticker"])
+        for o in hoy.to_dict("records"):
+            filas_sen.append({"estrategia": e, "accion": "COMPRAR" if o["lado"] == "COMPRA" else "VENDER",
+                              "ticker": o["ticker"], "acciones": o["acciones"], "precio": o["precio"],
+                              "monto": o["monto"], "fecha": o["fecha"]})
+        for t in st["acciones"]:
+            if t not in hoy_t:
+                filas_sen.append({"estrategia": e, "accion": "MANTENER", "ticker": t, "acciones": st["acciones"][t],
+                                  "precio": precio.get(t), "monto": valor_pos[t], "fecha": eq.index[-1].date().isoformat()})
+
+    # ---- backtest 6 años (mismos parámetros vigentes)
+    from .data import cargar_fundamentales
+    fund = cargar_fundamentales()
+    px_bt = close[[c for c in UNIVERSO + [BENCHMARK] if c in close]].dropna(how="all").iloc[-252 * 6:]
+    curvas = {}
+    for e in EST:
+        eq_bt, ops_bt, _, _ = simular(px_bt, ESTRATEGIAS[e](px_bt, fund, params[e]))
+        curvas[e] = eq_bt
+        a, b = _alpha_beta(eq_bt, px_bt[BENCHMARK])
+        m = metricas(eq_bt, ops_bt)
+        filas_met.append({"modo": "backtest", "estrategia": e, "nombre": NOMBRES[e], "valor": eq_bt.iloc[-1],
+                          "pnl": eq_bt.iloc[-1] - 10_000, "pnl_pct": eq_bt.iloc[-1] / 10_000 - 1,
+                          "alpha": a, "beta": b, "inicio": eq_bt.index[0].date().isoformat(), **m})
+        _, cerr, _ = _trades(pd.DataFrame(ops_bt)) if ops_bt else (None, [], None)
+        filas_stats.append({"modo": "backtest", "estrategia": e, **_stats(cerr)})
+        filas_mens += _mensual(eq_bt, e, "backtest")
+    bt = pd.DataFrame(curvas)
+    bt_dd = bt / bt.cummax() - 1
+    bt_l = bt.iloc[::2].rename_axis("fecha").reset_index().melt(id_vars="fecha", var_name="estrategia", value_name="equity")
+    bt_l["drawdown"] = [bt_dd.loc[f, e] for f, e in zip(bt_l["fecha"], bt_l["estrategia"])]
+    bt_l["fecha"] = pd.to_datetime(bt_l["fecha"]).dt.date.astype(str)
+    corr = bt.pct_change().corr()
+    filas_corr = [{"a": NOMBRES[a], "b": NOMBRES[b], "correlacion": corr.loc[a, b]} for a in EST for b in EST]
+
+    _w(pd.DataFrame(filas_eq), "equity_paper")
+    _w(bt_l, "equity_backtest")
+    _w(pd.DataFrame(filas_met), "metricas")
+    _w(pd.DataFrame(filas_pos), "posiciones")
+    _w(pd.DataFrame(filas_ops).iloc[::-1] if filas_ops else pd.DataFrame(columns=["fecha"]), "operaciones")
+    _w(pd.DataFrame(filas_stats), "trade_stats")
+    _w(pd.DataFrame(filas_mens), "mensual")
+    _w(pd.DataFrame(filas_sen), "senales")
+    _w(pd.DataFrame(filas_corr), "correlacion")
+    _w(pd.DataFrame(filas_earn or [], columns=["estrategia", "ticker", "fecha"]).sort_values("fecha"), "earnings")
+    _w(pd.DataFrame([{"estrategia": e, "nombre": NOMBRES[e], "descripcion": DESCRIPCION[e]} for e in EST]), "estrategias")
+    _w(pd.DataFrame([{"estrategia": e, "parametro": k, "valor": json.dumps(v)} for e in EST for k, v in params[e].items()]),
+       "parametros")
+    return pd.DataFrame(filas_met), eq
+
+
+# ------------------------------------------------------------------ aprendizaje
+def exportar_aprendizaje():
+    f = REPORTS_DIR / "aprendizaje.md"
+    filas = []
+    if f.exists():
+        fecha = None
+        for bloque in re.split(r"\n(?=## |### )", f.read_text(encoding="utf-8")):
+            m = re.match(r"## (\d{4}-\d{2}-\d{2})", bloque)
+            if m:
+                fecha = m.group(1)
+                continue
+            m = re.match(r"### (\w+)", bloque)
+            if not (m and fecha):
+                continue
+            g = lambda pat: (re.search(pat, bloque) or [None, None])[1]
+            filas.append({"fecha": fecha, "estrategia": m.group(1),
+                          "sharpe_actual_holdout": g(r"Actual → Sharpe holdout (-?[\d.]+)"),
+                          "dd_actual_holdout": g(r"Actual → Sharpe holdout -?[\d.]+, MaxDD (-?[\d.]+%)"),
+                          "sharpe_candidato_entrenamiento": g(r"entrenamiento, Sharpe (-?[\d.]+)"),
+                          "sharpe_candidato_holdout": g(r"\) → Sharpe holdout (-?[\d.]+)"),
+                          "cambios": g(r"Cambios propuestos: (.+)"),
+                          "decision": g(r"Decisión: ([^*]+)\*\*"),
+                          "peores_trades": g(r"Peores trades del último año: (.+)")})
+    _w(pd.DataFrame(filas, columns=["fecha", "estrategia", "sharpe_actual_holdout", "dd_actual_holdout",
+                                    "sharpe_candidato_entrenamiento", "sharpe_candidato_holdout", "cambios",
+                                    "decision", "peores_trades"]).iloc[::-1], "aprendizaje")
+
+
+# ------------------------------------------------------------------ alpaca (solo lectura)
+def exportar_alpaca(eq_sim):
+    archivo = STATE_DIR / "alpaca_equity.csv"
+    hist = pd.read_csv(archivo) if archivo.exists() else pd.DataFrame(columns=["fecha", "equity_alpaca"])
+    pos = []
+    if os.environ.get("ALPACA_KEY"):
+        import requests
+        h = {"APCA-API-KEY-ID": os.environ["ALPACA_KEY"], "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
+        try:
+            a = requests.get("https://paper-api.alpaca.markets/v2/account", headers=h, timeout=30).json()
+            hoy = dt.date.today().isoformat()
+            hist = hist[hist["fecha"] != hoy]
+            hist.loc[len(hist)] = [hoy, float(a["equity"])]
+            hist.to_csv(archivo, index=False)
+            for p in requests.get("https://paper-api.alpaca.markets/v2/positions", headers=h, timeout=30).json():
+                pos.append({"ticker": p["symbol"], "acciones": float(p["qty"]), "precio_prom": float(p["avg_entry_price"]),
+                            "precio": float(p["current_price"]), "valor": float(p["market_value"]),
+                            "pnl": float(p["unrealized_pl"]), "pnl_pct": float(p["unrealized_plpc"])})
+        except Exception as e:  # noqa: BLE001
+            print(f"[alpaca] {e}")
+    if len(hist):
+        base_a = hist["equity_alpaca"].iloc[0]
+        s = eq_sim["claude"].dropna()
+        hist["equity_sim_escalado"] = [base_a * s[s.index <= pd.Timestamp(f)].iloc[-1] / s.iloc[0]
+                                       if (s.index <= pd.Timestamp(f)).any() else np.nan for f in hist["fecha"]]
+        hist["diferencia"] = hist["equity_alpaca"] - hist["equity_sim_escalado"]
+    _w(hist, "alpaca_equity")
+    _w(pd.DataFrame(pos, columns=["ticker", "acciones", "precio_prom", "precio", "valor", "pnl", "pnl_pct"]),
+       "alpaca_posiciones")
+    ordenes = []
+    f = REPORTS_DIR / "alpaca.md"
+    if f.exists():
+        for l in f.read_text().splitlines():
+            m = re.match(r"\| (BUY|SELL) \| (\S+) \| ([\d,\.]+) \| (.+) \|", l)
+            if m:
+                ordenes.append({"lado": "COMPRA" if m[1] == "BUY" else "VENTA", "ticker": m[2],
+                                "monto": float(m[3].replace(",", "")), "estado": m[4]})
+    _w(pd.DataFrame(ordenes, columns=["lado", "ticker", "monto", "estado"]), "alpaca_ordenes")
+    return ordenes
+
+
+# ------------------------------------------------------------------ sistema y alertas
+def _corridas():
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and token):
+        return []
+    import requests
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/actions/runs?per_page=30",
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+        return [{"workflow": x["name"], "inicio": x["run_started_at"], "estado": x["status"],
+                 "resultado": x["conclusion"] or "en curso", "url": x["html_url"]} for x in r.get("workflow_runs", [])]
+    except Exception as e:  # noqa: BLE001
+        print(f"[runs] {e}")
+        return []
+
+
+def exportar_sistema(sin_datos, mets, close, ordenes):
+    corr = _corridas()
+    _w(pd.DataFrame(corr, columns=["workflow", "inicio", "estado", "resultado", "url"]), "corridas")
+    spy = close[BENCHMARK].dropna()
+    sma = spy.rolling(200).mean().iloc[-1]
+    ahora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5)))
+
+    def proxima(dias_semana, hh, mm):
+        d = ahora
+        for _ in range(8):
+            cand = d.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if cand.weekday() in dias_semana and cand > ahora:
+                return cand.strftime("%Y-%m-%d %H:%M")
+            d = (d + dt.timedelta(days=1)).replace(hour=0, minute=0)
+        return ""
+
+    _w(pd.DataFrame([
+        {"clave": "generado_en", "valor": ahora.strftime("%Y-%m-%d %H:%M") + " (Lima)"},
+        {"clave": "datos_al_cierre", "valor": spy.index[-1].date().isoformat()},
+        {"clave": "proxima_diaria", "valor": proxima({0, 1, 2, 3, 4}, 17, 30)},
+        {"clave": "proxima_semanal", "valor": proxima({5}, 9, 0)},
+        {"clave": "tickers_sin_datos", "valor": ", ".join(sin_datos) or "ninguno"},
+        {"clave": "regimen_mercado", "valor": "ALCISTA (SPY > SMA200)" if spy.iloc[-1] > sma else "BAJISTA (SPY < SMA200)"},
+        {"clave": "spy_vs_sma200", "valor": f"{spy.iloc[-1] / sma - 1:+.2%}"},
+    ]), "sistema")
+
+    alertas = []
+    if spy.iloc[-1] < sma:
+        alertas.append({"nivel": "alerta", "mensaje": "Régimen bajista: el SPY está debajo de su SMA200."})
+    for r in mets[mets["modo"] == "paper"].to_dict("records"):
+        if r.get("max_drawdown", 0) == r.get("max_drawdown", 0) and r.get("max_drawdown", 0) < -0.10:
+            alertas.append({"nivel": "alerta", "mensaje": f"{r['nombre']}: drawdown de {r['max_drawdown']:.1%}"})
+    for o in ordenes:
+        if o["estado"].strip() != "ok":
+            alertas.append({"nivel": "error", "mensaje": f"Alpaca: falló la orden {o['lado']} {o['ticker']}"})
+    for c in corr[:6]:
+        if c["resultado"] == "failure":
+            alertas.append({"nivel": "error", "mensaje": f"Falló la corrida «{c['workflow']}» del {c['inicio'][:10]}"})
+            break
+    if sin_datos:
+        alertas.append({"nivel": "info", "mensaje": f"Sin datos de precio: {', '.join(sin_datos)}"})
+    _w(pd.DataFrame(alertas, columns=["nivel", "mensaje"]), "alertas")
+
+
+def exportar():
+    from .data import cargar_fundamentales
+    fund = cargar_fundamentales()
+    raw = descargar_ohlc()
+    acc, sin_datos, close = exportar_mercado(raw, fund)
+    mets, eq = exportar_estrategias(close, acc)
+    exportar_aprendizaje()
+    ordenes = exportar_alpaca(eq)
+    exportar_sistema(sin_datos, mets, close, ordenes)
+    print("Dashboard exportado:", sorted(p.name for p in OUT.glob("*.csv")))

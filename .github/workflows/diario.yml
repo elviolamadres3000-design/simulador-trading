@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: simulador
@@ -31,6 +32,10 @@ jobs:
       - name: Replicar estrategia en Alpaca (paper)
         if: env.ALPACA_KEY != ''
         run: python run.py alpaca
+      - name: Exportar datos del dashboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python run.py dashboard
       - name: Guardar resultados
         run: |
           git config user.name "simulador-bot"

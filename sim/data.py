@@ -18,7 +18,7 @@ CAMPOS_FUND = {
     "trailingPE": "pe", "forwardPE": "pe_fwd", "priceToBook": "pb",
     "returnOnEquity": "roe", "debtToEquity": "deuda_patrimonio",
     "freeCashflow": "fcf", "marketCap": "market_cap", "profitMargins": "margen_neto",
-    "revenueGrowth": "crec_ventas",
+    "revenueGrowth": "crec_ventas", "sector": "sector", "shortName": "nombre",
 }
 
 
@@ -41,6 +41,10 @@ def descargar_fundamentales() -> pd.DataFrame:
             info = yf.Ticker(t).info
             fila = {"ticker": t}
             fila.update({v: info.get(k) for k, v in CAMPOS_FUND.items()})
+            ts = [info.get(k) for k in ("earningsTimestampStart", "earningsTimestamp")]
+            futuros = [x for x in ts if x and x > time.time()]
+            fila["earnings"] = (dt.datetime.utcfromtimestamp(min(futuros)).date().isoformat()
+                                if futuros else None)
             filas.append(fila)
         except Exception as e:  # noqa: BLE001
             print(f"[fund] {t}: {e}")

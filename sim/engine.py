@@ -25,7 +25,7 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
             mantener = np.isnan(fila)       # NaN dentro de una fila = no tocar esa posición
             objetivo = np.nan_to_num(fila)
             objetivo[px == 0] = 0.0
-            sh_obj = np.where(px > 0, objetivo * valor / np.where(px > 0, px, 1), 0.0)
+            sh_obj = np.where(px > 0, objetivo * valor * (1 - 2 * COSTO_TRANSACCION) / np.where(px > 0, px, 1), 0.0)
             sh_obj[mantener] = sh[mantener]
             delta = sh_obj - sh
             negociado = np.abs(delta) * px

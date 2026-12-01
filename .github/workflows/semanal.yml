@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: simulador
@@ -16,6 +17,10 @@ jobs:
   optimizar:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,10 +32,12 @@ jobs:
         run: python run.py optimizar
       - name: Backtest con parámetros vigentes
         run: python run.py backtest
+      - name: Exportar datos del dashboard
+        run: python run.py dashboard
       - name: Guardar resultados
         run: |
           git config user.name "simulador-bot"
           git config user.email "simulador-bot@users.noreply.github.com"
-          git add params.json reports data/fundamentales
+          git add params.json reports state data/fundamentales
           git diff --cached --quiet || git commit -m "Aprendizaje semanal $(date -u +%F)"
           git push

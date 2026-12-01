@@ -72,10 +72,13 @@ def optimizar_cmd(sintetico):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("modo", choices=["backtest", "diario", "optimizar", "alpaca"])
+    ap.add_argument("modo", choices=["backtest", "diario", "optimizar", "alpaca", "dashboard"])
     ap.add_argument("--sintetico", action="store_true")
     a = ap.parse_args()
-    if a.modo == "alpaca":
+    if a.modo == "dashboard":
+        from sim.dashboard import exportar
+        exportar()
+    elif a.modo == "alpaca":
         import os
         from sim.alpaca_exec import sincronizar
         for r in sincronizar(os.environ.get("ALPACA_ESTRATEGIA", "claude")):

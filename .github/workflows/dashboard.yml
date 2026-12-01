@@ -1,0 +1,38 @@
+name: Actualizar datos del dashboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: simulador
+  cancel-in-progress: false
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    env:
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Refrescar fundamentales (sector, nombre, earnings)
+        run: python -c "from sim.data import descargar_fundamentales; descargar_fundamentales()"
+      - name: Exportar datos del dashboard
+        run: python run.py dashboard
+      - name: Guardar resultados
+        run: |
+          git config user.name "simulador-bot"
+          git config user.email "simulador-bot@users.noreply.github.com"
+          git add state reports data/fundamentales
+          git diff --cached --quiet || git commit -m "Dashboard $(date -u +%F)"
+          git push
