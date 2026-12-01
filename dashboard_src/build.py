@@ -2,7 +2,7 @@
 from pathlib import Path
 
 AQUI = Path(__file__).parent
-EST = [("swing", "Swing técnico (RSI-2)"), ("fundamental", "Fundamentales (value + quality)"),
+EST = [("minervini", "Minervini SEPA"), ("fundamental", "Fundamentales (value + quality)"),
        ("claude", "Claude multifactor"), ("benchmark", "Buy & hold SPY")]
 
 

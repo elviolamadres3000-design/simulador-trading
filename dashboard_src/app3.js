@@ -1,6 +1,6 @@
 (function () {
   const T = window.TT;
-  const EST = ['swing', 'fundamental', 'claude', 'benchmark'];
+  const EST = ['minervini', 'fundamental', 'claude', 'benchmark'];
   // ================= RESUMEN
   dash.draw('ranking', (tb) => {
     const d = dash.data('metricas');

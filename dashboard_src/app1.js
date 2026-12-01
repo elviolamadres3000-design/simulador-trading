@@ -3,8 +3,8 @@
     ticker: '^GSPC', rango: '6M', tipo: 'linea', ov: { sma50: true, sma200: true, vol: true },
     modo: 'paper', sector: null, ops: {}, senEst: '', tab: 'mercado'
   });
-  const NOMBRES = { swing: 'Swing', fundamental: 'Fundamentales', claude: 'Claude', benchmark: 'Buy & hold SPY' };
-  const COLOR = { swing: '#9aa7b4', fundamental: '#5d6d7e', claude: '#f0a500', benchmark: '#e6edf3', spy: '#e6edf3' };
+  const NOMBRES = { minervini: 'Minervini', fundamental: 'Fundamentales', claude: 'Claude', benchmark: 'Buy & hold SPY' };
+  const COLOR = { minervini: '#9aa7b4', fundamental: '#5d6d7e', claude: '#f0a500', benchmark: '#e6edf3', spy: '#e6edf3' };
   T.NOMBRES = NOMBRES; T.COLOR = COLOR;
   const parse = d3.utcParse('%Y-%m-%d');
   T.parse = (s) => (s ? parse(String(s).slice(0, 10)) : null);
