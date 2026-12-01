@@ -43,6 +43,19 @@ for indice, url in ISHARES.items():
         print(indice, len(t))
     except Exception as e:  # noqa: BLE001
         print(f"Aviso: no pude leer {indice}: {e}")
+# Todas las acciones de EE.UU. (screener de Nasdaq): small caps con capitalización >= US$300M y precio >= US$5
+try:
+    js = requests.get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true",
+                      headers={**H, "Accept": "application/json"}, timeout=60).json()
+    t = pd.DataFrame(js["data"]["rows"])
+    t["cap"] = pd.to_numeric(t["marketCap"], errors="coerce")
+    t["px"] = pd.to_numeric(t["lastsale"].astype(str).str.replace("$", "", regex=False), errors="coerce")
+    t = t[(t["cap"] >= 3e8) & (t["px"] >= 5) & t["symbol"].astype(str).str.match(r"^[A-Z]{1,5}$")]
+    for _, r in t.iterrows():
+        filas.append({"ticker": r["symbol"], "indice": "usa_cap300m", "sector": r.get("sector", "")})
+    print("usa_cap300m", len(t))
+except Exception as e:  # noqa: BLE001
+    print(f"Aviso: no pude leer el screener de Nasdaq: {e}")
 df = pd.DataFrame(filas)
 df = df.groupby("ticker", as_index=False).agg({"indice": lambda s: "+".join(sorted(set(s))), "sector": "first"})
 print(df["indice"].str.split("+").explode().value_counts(), len(df))
