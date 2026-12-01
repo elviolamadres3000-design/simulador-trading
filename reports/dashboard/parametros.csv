@@ -1,11 +1,11 @@
 estrategia,parametro,valor
-minervini,rs_min,70
-minervini,estrechez,0.1
+minervini,rs_min,85
+minervini,estrechez,0.08
 minervini,prof_max,0.35
 minervini,precio_min,10
 minervini,liquidez_min,5000000.0
 minervini,eps_min,0.2
-minervini,fund_min,3
+minervini,fund_min,2
 minervini,vol_ruptura,1.2
 minervini,max_persecucion,0.05
 minervini,stop_loss,0.07
@@ -13,7 +13,9 @@ minervini,objetivo,0.0
 minervini,salida_ma,50
 minervini,dias_sin_avance,15
 minervini,regimen,"""sma200"""
-minervini,max_posiciones,6
+minervini,max_posiciones,4
+minervini,trailing,0.0
+minervini,fund_modo,"""pit"""
 fundamental,top_n,15
 fundamental,peso_value,0.3
 fundamental,rebalanceo_dias,21
