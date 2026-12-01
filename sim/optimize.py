@@ -23,9 +23,9 @@ HOLDOUT_DIAS = 252
 MAX_COMBOS = 40
 
 GRILLAS = {
-    "minervini": {"stop_loss": [0.05, 0.07, 0.08], "max_posiciones": [4, 6, 8], "objetivo": [0.0, 0.20, 0.30],
-                  "salida_ma": [20, 50], "regimen": ["sma200", "sma50"], "vol_ruptura": [1.0, 1.2, 1.5],
-                  "dias_sin_avance": [10, 15, 30]},
+    "minervini": {"stop_loss": [0.06, 0.07, 0.08], "max_posiciones": [3, 4, 6], "objetivo": [0.0, 0.25],
+                  "rs_min": [85, 90], "estrechez": [0.08, 0.10], "fund_min": [2, 3],
+                  "vol_ruptura": [1.0, 1.2, 1.5], "dias_sin_avance": [15, 30]},
     "fundamental": {"top_n": [10, 15, 25], "peso_value": [0.3, 0.5, 0.7]},
     "claude": {"top_n": [10, 15, 20], "peso_mom": [0.3, 0.5, 0.7], "lookback_mom": [126, 252],
                "filtro_regimen": [True, False]},
