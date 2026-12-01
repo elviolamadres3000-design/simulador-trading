@@ -469,11 +469,11 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
         if o["estado"].strip() != "ok":
             alertas.append({"nivel": "error", "mensaje": f"Alpaca: falló la orden {o['lado']} {o['ticker']}"})
     vistos = set()
-    for c in corr:                      # solo la última corrida terminada de cada workflow
-        if c["estado"] != "completed" or c["workflow"] in vistos:
+    for c in corr:                      # solo la corrida más reciente de cada workflow
+        if c["workflow"] in vistos:
             continue
-        vistos.add(c["workflow"])
-        if c["resultado"] == "failure":
+        vistos.add(c["workflow"])       # una corrida en curso (p. ej. la que exporta esto) tapa fallos anteriores
+        if c["estado"] == "completed" and c["resultado"] == "failure":
             alertas.append({"nivel": "error", "mensaje": f"Falló la última corrida «{c['workflow']}» ({c['inicio'][:10]})"})
     if sin_datos:
         alertas.append({"nivel": "info", "mensaje": f"Sin datos de precio: {', '.join(sin_datos)}"})
