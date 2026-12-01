@@ -565,7 +565,7 @@
     if (d.status !== 'ok') return;
     d.data.filter((r) => r.estrategia === e).forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = r.modo + ',' + e;
-      T.td(tr, r.modo === 'paper' ? 'En vivo' : 'Backtest 6a'); T.td(tr, r.trades_cerrados, 'int'); T.td(tr, r.win_rate, 'pct0');
+      T.td(tr, r.modo === 'paper' ? 'En vivo' : 'Backtest 10a'); T.td(tr, r.trades_cerrados, 'int'); T.td(tr, r.win_rate, 'pct0');
       T.signo(T.td(tr, r.ganancia_prom, 'num'), r.ganancia_prom); T.signo(T.td(tr, r.perdida_prom, 'num'), r.perdida_prom); T.td(tr, r.profit_factor, 'num');
       T.signo(T.td(tr, r.mejor_trade, 'num'), r.mejor_trade); T.signo(T.td(tr, r.peor_trade, 'num'), r.peor_trade); T.td(tr, r.holding_prom_dias, 'num');
       tb.appendChild(tr);

@@ -2,6 +2,10 @@ name: Actualizar datos del dashboard
 
 on:
   workflow_dispatch:
+    inputs:
+      completo:
+        description: "Rehacer todo el histórico de precios"
+        default: "0"
 
 permissions:
   contents: write
@@ -14,10 +18,12 @@ concurrency:
 jobs:
   exportar:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     env:
       ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
       ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PRECIOS_COMPLETO: ${{ inputs.completo }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

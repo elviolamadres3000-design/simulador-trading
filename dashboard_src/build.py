@@ -21,7 +21,7 @@ def kpi(label, src, field, where, fmt, signo=False, sub=""):
 def modo_toggle():
     return ('<div class="tt-seg" role="group" aria-label="Periodo">'
             '<button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button>'
-            '<button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div>')
+            '<button type="button" class="tt-modo" data-modo="backtest">Backtest 10 años</button></div>')
 
 
 def seccion_estrategia(e, nombre):

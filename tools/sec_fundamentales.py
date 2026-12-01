@@ -75,6 +75,6 @@ for k, t in enumerate(tickers):
     if k % 500 == 0:
         print(k, "procesados")
 out = pd.concat(filas, ignore_index=True)
-out = out[out["end"] >= "2017-01-01"]
+out = out[out["end"] >= "2014-01-01"]
 out.to_csv("data/sec_fundamentales.csv.gz", index=False, float_format="%.6g")
 print(out.shape, out["ticker"].nunique(), "empresas")

@@ -193,6 +193,9 @@ def _mensual(eq: pd.Series, estrategia, modo):
     return [{"modo": modo, "estrategia": estrategia, "anio": d.year, "mes": d.month, "retorno": v} for d, v in r.items()]
 
 
+AÑOS_BT = 10
+
+
 def exportar_estrategias(close, acc, amplio):
     params = cargar_params()
     sector = {}
@@ -266,13 +269,19 @@ def exportar_estrategias(close, acc, amplio):
                 filas_sen.append({"estrategia": e, "accion": "MANTENER", "ticker": t, "acciones": st["acciones"][t],
                                   "precio": precio.get(t), "monto": valor_pos[t], "fecha": eq.index[-1].date().isoformat()})
 
-    # ---- backtest 6 años (mismos parámetros vigentes)
+    # ---- backtest 10 años (mismos parámetros vigentes)
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
-    px_bt = amplio.dropna(how="all").iloc[-252 * 6:]
+    todo = amplio.dropna(how="all")
+    px_bt = todo.iloc[-252 * AÑOS_BT:]              # ventana evaluada
     curvas = {}
     for e in EST:
-        eq_bt, ops_bt, sh_bt, caja_bt = simular(px_bt, ESTRATEGIAS[e](px_bt, fund, params[e]))
+        # señales con toda la historia (así el año de calentamiento de las medias queda antes de la ventana)
+        w_full = ESTRATEGIAS[e](todo, fund, params[e])
+        w_bt = w_full.loc[px_bt.index]
+        if "px_ejec" in w_full.attrs:
+            w_bt.attrs["px_ejec"] = w_full.attrs["px_ejec"].loc[px_bt.index]
+        eq_bt, ops_bt, sh_bt, caja_bt = simular(px_bt, w_bt)
         curvas[e] = eq_bt
         a, b = _alpha_beta(eq_bt, px_bt[BENCHMARK])
         m = metricas(eq_bt, ops_bt)

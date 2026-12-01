@@ -9,7 +9,7 @@ PARAMS_FILE = ROOT / "params.json"
 
 CAPITAL_INICIAL = 10_000.0      # US$ por estrategia
 COSTO_TRANSACCION = 0.0005      # 5 bps por lado (comisión + slippage)
-HISTORIA_AÑOS = 6               # años de precios para backtest
+HISTORIA_AÑOS = 11               # años de precios para backtest
 BENCHMARK = "SPY"
 
 # S&P 100 (composición aproximada a 2026; sesgo de supervivencia: usa la lista actual)
