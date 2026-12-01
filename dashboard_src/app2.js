@@ -122,7 +122,7 @@
     const W = el.clientWidth || 800, H = W < 500 ? 380 : 440;
     const raiz = d3.hierarchy({ children: Array.from(d3.group(d.data, (r) => r.sector), ([k, v]) => ({ name: k, children: v })) })
       .sum((r) => Math.max(T.num(r.market_cap) || 0, 0)).sort((a, b) => b.value - a.value);
-    d3.treemap().size([W, H]).paddingTop(14).paddingInner(1).paddingOuter(1).round(true)(raiz);
+    d3.treemap().size([W, H]).paddingOuter(1).paddingTop(14).paddingInner(1).round(true)(raiz);
     const col = d3.scaleLinear().domain([-0.03, 0, 0.03]).range(['#b3261e', '#1b232d', '#1f8a3a']).clamp(true);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Mapa del S&P 100: tamaño por capitalización, color por variación del día');
     svg.selectAll('text.sec-lbl').data(raiz.children || []).join('text').attr('class', 'sec-lbl').attr('x', (s) => s.x0 + 3).attr('y', (s) => s.y0 + 10)
@@ -144,12 +144,6 @@
     // quita textos que no caben en su recuadro o franja de sector
     g.selectAll('text').each(function (l) { if (this.getComputedTextLength() > l.x1 - l.x0 - 6) this.remove(); });
     svg.selectAll('text.sec-lbl').each(function (s) { if (this.getComputedTextLength() > s.x1 - s.x0 - 6) this.remove(); });
-    // y ninguna etiqueta encima de otra
-    const puestas = [];
-    svg.selectAll('text').each(function () {
-      const r = this.getBoundingClientRect();
-      if (puestas.some((q) => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top)) this.remove(); else puestas.push(r);
-    });
   });
 
   dash.draw('top', (tb) => {

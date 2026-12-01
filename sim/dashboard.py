@@ -206,6 +206,16 @@ def exportar_estrategias(close, acc, amplio):
     eq = pd.read_csv(STATE_DIR / "equity.csv", index_col=0, parse_dates=True)
     ops_all = pd.read_csv(STATE_DIR / "operaciones.csv") if (STATE_DIR / "operaciones.csv").exists() else pd.DataFrame(
         columns=["fecha", "ticker", "lado", "acciones", "precio", "monto", "estrategia"])
+    # intradía: agrega una fila provisional de hoy valorizando las carteras al último precio
+    fecha_px = amplio.index[-1]
+    if fecha_px > eq.index[-1]:
+        prov = {}
+        for e in eq.columns:
+            fj = STATE_DIR / f"{e}.json"
+            if fj.exists():
+                st0 = json.loads(fj.read_text())
+                prov[e] = st0["caja"] + sum(a * precio.get(t, np.nan) for t, a in st0["acciones"].items())
+        eq.loc[fecha_px] = pd.Series(prov)
     spy_px = amplio[BENCHMARK].reindex(eq.index).ffill()
     spy_eq = spy_px / spy_px.iloc[0]
 
