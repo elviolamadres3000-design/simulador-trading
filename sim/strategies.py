@@ -217,6 +217,9 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     vendidas: set = set()
     progresivo = p.get("progresivo", False)  # exposición progresiva: mitad de tamaño tras 2 de 3 pérdidas
     ultimos: list = []
+    caja_spy = p.get("caja_spy", False)      # la caja ociosa se estaciona en SPY (solo con régimen alcista)
+    j_spy = pcol.get(BENCHMARK)
+    w_spy_prev = 0.0
     tr = p.get("trailing", 0.0)
     bitacora = []                            # (ticker, fecha_ent, fecha_sal, ent, salida, motivo, dias)
     n_pend = np.zeros(len(idx))
@@ -295,6 +298,11 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
             if not np.isnan(wt):
                 pesos[i, pcol[cols[j]]] = wt
                 px_ejec[i, pcol[cols[j]]] = px
+        if caja_spy and j_spy is not None:
+            w_spy = max(0.0, 1.0 - len(abiertas) * w) if (i >= 252 and regimen_ok.iloc[i]) else 0.0
+            if fila or abs(w_spy - w_spy_prev) > 1e-9:
+                pesos[i, j_spy] = w_spy
+                w_spy_prev = w_spy
     out = pd.DataFrame(pesos, index=idx, columns=precios.columns)
     out.attrs["px_ejec"] = pd.DataFrame(px_ejec, index=idx, columns=precios.columns)
     out.attrs["bitacora"] = pd.DataFrame(bitacora, columns=["ticker", "dias", "entrada", "salida", "motivo", "fecha"])

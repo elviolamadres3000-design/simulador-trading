@@ -20,10 +20,9 @@ print("datos", precios.shape, flush=True)
 
 base = dict(PARAMS["minervini"])
 GRILLA = {
-    "venta_parcial": [0.0, 0.15, 0.20, 0.30],
-    "progresivo": [False, True],
+    "caja_spy": [False, True],
     "max_posiciones": [4, 6],
-    "rs_min": [85, 90],
+    "venta_parcial": [0.0, 0.20],
 }
 filas = []
 combos = list(itertools.product(*GRILLA.values()))
@@ -47,7 +46,7 @@ for k, c in enumerate(combos):
                   "ops": len(ops), "win": m.get("win_rate"),
                   "sharpe_train": tr["sharpe"], "cagr_train": tr["cagr"],
                   "sharpe_hold": ho["sharpe"], "cagr_hold": ho["cagr"], "dd_hold": ho["max_drawdown"]})
-    print(k, f"{time.time()-t0:.0f}s", c, f"CAGR {m['cagr']:+.1%} Sh {m['sharpe']:.2f} "
+    print(k, f"{time.time()-t0:.0f}s", c, f"CAGR {m['cagr']:+.1%} Sh {m['sharpe']:.2f} DD {m['max_drawdown']:.1%} "
           f"train {tr['sharpe']:.2f} hold {ho['sharpe']:.2f}", flush=True)
 df = pd.DataFrame(filas).sort_values("sharpe_train", ascending=False)
 df.to_csv(f"reports/barrido_minervini_{SH}.csv", index=False, float_format="%.4f")
