@@ -66,12 +66,14 @@ def descargar_ohlc():
 
 # ------------------------------------------------------------------ mercado
 def exportar_mercado(raw, fund):
-    close = raw["Close"].ffill()
+    # solo días hábiles de NY (BTC cotiza fines de semana y metería filas sin volumen)
+    habiles = raw["Close"][BENCHMARK].dropna().index
+    close = raw["Close"].loc[habiles].ffill()
     filas = []
     for i, (nombre, t) in enumerate(INDICES):
-        if t not in close or close[t].dropna().empty:
+        if t not in raw["Close"] or raw["Close"][t].dropna().empty:
             continue
-        s = close[t].dropna()
+        s = raw["Close"][t].dropna()
         filas.append({"orden": i, "nombre": nombre, "ticker": t, "nivel": s.iloc[-1], "var_dia": _var(s, 1),
                       "var_semana": _var(s, 5), "var_ytd": _ytd(s), "fecha": s.index[-1].date().isoformat()})
     _w(pd.DataFrame(filas), "mercado")
@@ -409,7 +411,7 @@ def exportar():
     fund = cargar_fundamentales()
     raw = descargar_ohlc()
     from . import strategies
-    strategies.VOLUMEN = raw["Volume"]
+    strategies.VOLUMEN = raw["Volume"].loc[raw["Close"][BENCHMARK].dropna().index]
     acc, sin_datos, close = exportar_mercado(raw, fund)
     mets, eq = exportar_estrategias(close, acc)
     exportar_aprendizaje()
