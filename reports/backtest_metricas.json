@@ -1,0 +1,50 @@
+{
+  "swing": {
+    "retorno_total": 0.7572511616625306,
+    "cagr": 0.09763459984671319,
+    "volatilidad": 0.1391604676024982,
+    "sharpe": 0.7391038612420241,
+    "sortino": 0.9101549590180794,
+    "max_drawdown": -0.16798608525938374,
+    "calmar": 0.5812064713333708,
+    "n_operaciones": 3855,
+    "win_rate": 0.6694736842105263,
+    "trades_cerrados": 1900
+  },
+  "fundamental": {
+    "retorno_total": 3.5341852432326366,
+    "cagr": 0.2837599184154296,
+    "volatilidad": 0.21152099067249816,
+    "sharpe": 1.2870362606770869,
+    "sortino": 1.8759793032481895,
+    "max_drawdown": -0.32026486158002265,
+    "calmar": 0.886016395977703,
+    "n_operaciones": 1090,
+    "win_rate": 0.9325626204238922,
+    "trades_cerrados": 519
+  },
+  "claude": {
+    "retorno_total": 1.0473524197090156,
+    "cagr": 0.12570165031402758,
+    "volatilidad": 0.1439552147793769,
+    "sharpe": 0.8946687117013288,
+    "sortino": 1.1514900883035823,
+    "max_drawdown": -0.18993960363223972,
+    "calmar": 0.6617980026820031,
+    "n_operaciones": 1119,
+    "win_rate": 0.7001862197392924,
+    "trades_cerrados": 537
+  },
+  "benchmark": {
+    "retorno_total": 1.4072953518599118,
+    "cagr": 0.156235144644586,
+    "volatilidad": 0.1679384157511198,
+    "sharpe": 0.9484353064942133,
+    "sortino": 1.3079500780614857,
+    "max_drawdown": -0.24504704170268066,
+    "calmar": 0.6375720496726033,
+    "n_operaciones": 1,
+    "win_rate": NaN,
+    "trades_cerrados": 0
+  }
+}
