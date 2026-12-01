@@ -432,8 +432,9 @@ def exportar():
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
     from . import data as _data, strategies
-    if not _data.precios_de_hoy():
-        _data.descargar_precios()
+    import os
+    if os.environ.get("INTRADIA") or not _data.precios_de_hoy():
+        _data.descargar_precios()           # en intradía trae el último precio del día en curso
     raw = descargar_ohlc()
     amplio = _data.cargar_precios()
     strategies.VOLUMEN = _data.cargar_volumen()

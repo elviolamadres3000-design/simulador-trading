@@ -1,0 +1,42 @@
+name: Dashboard intradía
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5 15-21 * * 1-5"     # cada hora de 10:05 a 16:05 (Lima), con la bolsa abierta
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: simulador
+  cancel-in-progress: false
+jobs:
+  intradia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      INTRADIA: "1"
+      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Caché de precios
+        uses: actions/cache/restore@v4
+        with:
+          path: data/*.parquet
+          key: precios-${{ github.run_id }}
+          restore-keys: precios-
+      - run: pip install -r requirements.txt
+      - name: Exportar dashboard con precios del día
+        run: python run.py dashboard
+      - name: Guardar
+        run: |
+          git config user.name "simulador-bot"
+          git config user.email "simulador-bot@users.noreply.github.com"
+          git add reports/dashboard
+          git diff --cached --quiet || git commit -m "Dashboard intradía $(date -u +%FT%H:%M)"
+          git pull --rebase -q && git push
