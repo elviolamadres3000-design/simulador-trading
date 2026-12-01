@@ -7,6 +7,10 @@ jobs:
   barrido:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,7 +25,10 @@ jobs:
           restore-keys: precios-
       - run: pip install -r requirements.txt
       - run: python tools/barrido_minervini.py
+        env:
+          SHARD: ${{ matrix.shard }}
+          NSHARDS: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: barrido
-          path: reports/barrido_minervini.csv
+          name: barrido-${{ matrix.shard }}
+          path: reports/*.csv
