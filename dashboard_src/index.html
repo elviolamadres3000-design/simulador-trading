@@ -1,0 +1,420 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="estilo.css">
+<div class="tt" id="terminal">
+<header class="tt-top" id="cabecera">
+  <div class="tt-brand"><span class="tt-logo">◆</span> TERMINAL · SIMULADOR S&amp;P 100</div>
+  <div class="tt-asof">Datos al cierre de <b class="dash-skeleton" data-draw="cell" data-source="sistema" data-field="valor" data-where="clave=datos_al_cierre" data-fmt="txt">—</b>
+    · actualizado <span class="dash-skeleton" data-draw="cell" data-source="sistema" data-field="valor" data-where="clave=generado_en" data-fmt="txt">—</span>
+    <span class="tt-stale" data-draw="stale" data-source="sistema"></span></div>
+  <div class="tt-search"><input type="search" class="tt-in" id="buscador" list="tt-tickers" placeholder="Buscar ticker (ej. NVDA) y Enter" aria-label="Buscar ticker">
+    <datalist id="tt-tickers" data-draw="tickers" data-source="acciones mercado"></datalist></div>
+</header>
+<div class="tt-alertas" id="alertas" data-draw="alertas" data-source="alertas"></div>
+<p class="tt-frase" id="resumen-frase" data-draw="frase" data-source="metricas mercado sistema">—</p>
+<nav class="tt-tabs" id="pestanas" role="tablist">
+  <button type="button" class="tt-tab on" data-tab="mercado">Mercado</button>
+  <button type="button" class="tt-tab" data-tab="resumen">Estrategias</button>
+  <button type="button" class="tt-tab" data-tab="swing">Swing técnico</button><button type="button" class="tt-tab" data-tab="fundamental">Fundamentales</button><button type="button" class="tt-tab" data-tab="claude">Claude multifactor</button><button type="button" class="tt-tab" data-tab="benchmark">Buy & hold SPY</button>
+  <button type="button" class="tt-tab" data-tab="aprendizaje">Aprendizaje</button>
+  <button type="button" class="tt-tab" data-tab="sistema">Sistema</button>
+</nav>
+
+<section id="mercado" class="tt-sec">
+  <div class="tt-cards" id="indices" data-draw="mercado-cards" data-source="mercado"></div>
+
+  <div class="tt-card" id="grafico">
+    <div class="tt-head2">
+      <h3 class="tt-chart-title" data-draw="chart-title" data-source="acciones mercado">—</h3>
+      <div class="tt-ctrls">
+        <select class="dash-select" id="sel-ticker" data-draw="chart-ticker" data-source="acciones mercado" aria-label="Ticker del gráfico"></select>
+        <div class="tt-seg" role="group" aria-label="Rango">
+          <button type="button" class="tt-rango" data-r="1M">1M</button><button type="button" class="tt-rango" data-r="3M">3M</button><button type="button" class="tt-rango on" data-r="6M">6M</button><button type="button" class="tt-rango" data-r="1A">1A</button><button type="button" class="tt-rango" data-r="5A">5A</button>
+        </div>
+        <div class="tt-seg" role="group" aria-label="Tipo">
+          <button type="button" class="tt-tipo on" data-t="linea">Línea</button><button type="button" class="tt-tipo" data-t="velas">Velas</button>
+        </div>
+        <label class="tt-chk"><input type="checkbox" class="tt-ov" data-ov="sma50" checked> SMA50</label>
+        <label class="tt-chk"><input type="checkbox" class="tt-ov" data-ov="sma200" checked> SMA200</label>
+        <label class="tt-chk"><input type="checkbox" class="tt-ov" data-ov="vol" checked> Volumen</label>
+      </div>
+    </div>
+    <div class="tt-chart tt-chart-l" data-draw="chart" data-source="precios_1a precios_5a" role="img" aria-label="Gráfico de precio del ticker elegido"></div>
+    <p class="tt-muted tt-note">Velas y volumen disponibles hasta 1 año; el rango de 5 años usa cierres semanales.</p>
+  </div>
+
+  <div class="tt-card" id="heatmap-card">
+    <h3>Mapa del S&amp;P 100 por sector</h3>
+    <p class="tt-muted">Tamaño = capitalización · color = variación del día. Clic en una acción para graficarla.</p>
+    <div class="tt-heat" data-draw="heatmap" data-source="acciones" role="img" aria-label="Mapa de calor del S&amp;P 100 por sector"></div>
+  </div>
+
+  <div class="tt-grid2">
+    <div class="tt-card" id="movers-up"><h3>Top 5 ganadoras del día</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="acciones" data-row-key="ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="nombre">Nombre</th><th data-field="precio" class="n">Precio</th><th data-field="var_dia" class="n">Día</th></tr></thead>
+        <tbody data-draw="top" data-dir="up"></tbody></table></div></div>
+    <div class="tt-card" id="movers-down"><h3>Top 5 perdedoras del día</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="acciones" data-row-key="ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="nombre">Nombre</th><th data-field="precio" class="n">Precio</th><th data-field="var_dia" class="n">Día</th></tr></thead>
+        <tbody data-draw="top" data-dir="down"></tbody></table></div></div>
+  </div>
+
+  <div class="tt-card" id="sectores">
+    <h3>Sectores</h3>
+    <p class="tt-muted">Variación ponderada por capitalización. Clic en un sector para ver sus acciones.</p>
+    <div class="tt-tw"><table class="tt-t tt-click" data-source="sectores" data-row-key="sector">
+      <thead><tr><th data-field="sector">Sector</th><th data-field="n_acciones" class="n">Acciones</th><th data-field="var_dia" class="n">Día</th><th data-field="var_semana" class="n">Semana</th><th data-field="var_mes" class="n">Mes</th><th data-field="var_ytd" class="n">YTD</th></tr></thead>
+      <tbody data-draw="sectores"></tbody></table></div>
+  </div>
+
+  <div class="tt-card" id="acciones">
+    <h3>Acciones · <span data-draw="sector-sel">—</span></h3>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t tt-click" data-source="acciones" data-row-key="ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="nombre">Nombre</th><th data-field="sector">Sector</th><th data-field="precio" class="n">Precio</th><th data-field="var_dia" class="n">Día</th><th data-field="var_mes" class="n">Mes</th><th data-field="var_ytd" class="n">YTD</th><th data-field="pe" class="n">P/E</th><th data-field="roe" class="n">ROE</th><th data-field="dist_sma200" class="n">vs SMA200</th><th data-field="rsi14" class="n">RSI 14</th><th data-field="earnings">Earnings</th></tr></thead>
+      <tbody data-draw="acciones-tabla"></tbody></table></div>
+  </div>
+</section>
+
+<section id="resumen" class="tt-sec" hidden>
+  <div class="tt-head2"><h2>Estrategias</h2>
+    <div class="tt-seg" role="group" aria-label="Periodo">
+      <button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button>
+      <button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div></div>
+  <div class="tt-card" id="ranking"><h3>Ranking</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="metricas" data-row-key="modo,estrategia">
+      <thead><tr><th data-field="nombre">Estrategia</th><th data-field="pnl_pct" class="n">Retorno</th><th data-field="cagr" class="n">CAGR</th><th data-field="sharpe" class="n">Sharpe</th><th data-field="sortino" class="n">Sortino</th><th data-field="max_drawdown" class="n">Máx. DD</th><th data-field="volatilidad" class="n">Volatilidad</th><th data-field="alpha" class="n">Alpha</th><th data-field="beta" class="n">Beta</th><th data-field="win_rate" class="n">Win rate</th><th data-field="n_operaciones" class="n">Operaciones</th></tr></thead>
+      <tbody data-draw="ranking"></tbody></table></div>
+    <p class="tt-muted">Alpha anualizado y beta frente al SPY. Con pocos días en vivo, Sharpe, CAGR y alpha aún no son significativos.</p>
+  </div>
+  <div class="tt-card" id="equity-todas"><h3>Curvas de equity (US$10,000 iniciales)</h3>
+    <div class="tt-chart" data-draw="eq-all" data-source="equity_paper equity_backtest" role="img" aria-label="Curvas de equity de las 4 estrategias"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card" id="dd-todas"><h3>Drawdown comparado</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-all" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de las 4 estrategias"></div></div>
+    <div class="tt-card" id="correlacion"><h3>Correlación entre estrategias</h3>
+      <p class="tt-muted">Retornos diarios del backtest. Cerca de 1 = se mueven igual; combinarlas diversifica poco.</p>
+      <div class="tt-tw" data-draw="corr" data-source="correlacion"></div></div>
+  </div>
+  <div class="tt-card" id="senales">
+    <div class="tt-head2"><h3>Señales de hoy</h3>
+      <div class="tt-filtros"><select class="dash-select" id="sen-est" aria-label="Estrategia">
+        <option value="">Todas las estrategias</option><option value="swing">Swing</option><option value="fundamental">Fundamentales</option><option value="claude">Claude</option><option value="benchmark">Buy &amp; hold SPY</option></select>
+        <button type="button" class="tt-btn" id="copiar-senales">Copiar señales</button></div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="senales" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="estrategia">Estrategia</th><th data-field="accion">Acción</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto US$</th></tr></thead>
+      <tbody data-draw="senales"></tbody></table></div>
+    <p class="tt-muted">Simulación. Las órdenes reales las decides y ejecutas tú.</p>
+  </div>
+</section>
+
+<section id="swing" class="tt-sec" data-est="swing" hidden>
+  <div class="tt-head2"><h2>Swing técnico (RSI-2)</h2><div class="tt-seg" role="group" aria-label="Periodo"><button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button><button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div></div>
+  <p class="tt-desc"><span class="dash-skeleton " data-draw="cell" data-source="estrategias" data-field="descripcion" data-where="estrategia=swing" data-fmt="txt">—</span></p>
+  <div class="tt-kpis">
+    <div class="tt-kpi"><div class="tt-kpi-l">Valor actual</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="valor" data-where="modo=paper&amp;estrategia=swing" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L total</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl" data-where="modo=paper&amp;estrategia=swing" data-fmt="usd" data-signo="1">—</b></div><div class="tt-kpi-s"><span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_pct" data-where="modo=paper&amp;estrategia=swing" data-fmt="pct" data-signo="1">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L del día</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_dia" data-where="modo=paper&amp;estrategia=swing" data-fmt="usd" data-signo="1">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Caja</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="caja" data-where="modo=paper&amp;estrategia=swing" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Exposición</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="exposicion" data-where="modo=paper&amp;estrategia=swing" data-fmt="pct0">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">SPY mismo periodo</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="ret_spy_mismo_periodo" data-where="modo=paper&amp;estrategia=swing" data-fmt="pct" data-signo="1">—</b></div><div class="tt-kpi-s">desde <span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="inicio" data-where="modo=paper&amp;estrategia=swing" data-fmt="fecha">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Sharpe (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="sharpe" data-where="modo=paper&amp;estrategia=swing" data-fmt="num">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Máx. drawdown (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="max_drawdown" data-where="modo=paper&amp;estrategia=swing" data-fmt="pct" data-signo="1">—</b></div></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3 id="swing-eq-t">Equity vs SPY</h3>
+      <div class="tt-chart" data-draw="eq-one" data-est="swing" data-source="equity_paper equity_backtest" role="img" aria-label="Curva de equity de Swing técnico (RSI-2) frente al SPY"></div></div>
+    <div class="tt-card"><h3>Drawdown</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="swing" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de Swing técnico (RSI-2)"></div></div>
+  </div>
+  <div class="tt-card" id="swing-posiciones">
+    <h3>Posiciones actuales</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
+      <tbody data-draw="pos" data-est="swing"></tbody></table></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Exposición por sector</h3>
+      <p class="tt-muted">Top 5 posiciones = <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="top5_peso" data-where="estrategia=swing" data-fmt="pct0">—</b> de la cartera · <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="n_posiciones" data-where="estrategia=swing" data-fmt="int">—</b> posiciones</p>
+      <div class="tt-bars" data-draw="sec-exp" data-est="swing" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
+    <div class="tt-card"><h3>Estadísticas de trades</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
+        <thead><tr><th data-field="modo">Periodo</th><th data-field="trades_cerrados" class="n">Cerrados</th><th data-field="win_rate" class="n">Win rate</th><th data-field="ganancia_prom" class="n">Gan. prom.</th><th data-field="perdida_prom" class="n">Pérd. prom.</th><th data-field="profit_factor" class="n">Profit factor</th><th data-field="mejor_trade" class="n">Mejor</th><th data-field="peor_trade" class="n">Peor</th><th data-field="holding_prom_dias" class="n">Holding (días)</th></tr></thead>
+        <tbody data-draw="stats" data-est="swing"></tbody></table></div>
+      <h4>Próximos earnings en cartera</h4>
+      <div class="tt-tw"><table class="tt-t" data-source="earnings" data-row-key="estrategia,ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="earn" data-est="swing"></tbody></table></div>
+    </div>
+  </div>
+  <div class="tt-card" id="swing-operaciones">
+    <div class="tt-head2"><h3>Historial de transacciones</h3>
+      <div class="tt-filtros">
+        <label>Desde <input type="date" class="tt-in tt-f-desde" data-est="swing"></label>
+        <label>Ticker <input type="text" class="tt-in tt-f-ticker" data-est="swing" placeholder="AAPL" size="6"></label>
+        <label>Lado <select class="dash-select tt-f-lado" data-est="swing"><option value="">Todos</option><option value="COMPRA">Compra</option><option value="VENTA">Venta</option></select></label>
+        <button type="button" class="tt-btn tt-csv" data-est="swing">Exportar CSV</button>
+      </div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <tbody data-draw="ops" data-est="swing"></tbody></table></div>
+  </div>
+  <div class="tt-card"><h3>Retorno mensual</h3>
+    <div class="tt-tw" data-draw="mensual" data-est="swing" data-source="mensual"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Parámetros vigentes</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="parametros" data-row-key="estrategia,parametro">
+        <thead><tr><th data-field="parametro">Parámetro</th><th data-field="valor" class="n">Valor</th></tr></thead>
+        <tbody data-draw="params" data-est="swing"></tbody></table></div></div>
+    <div class="tt-card"><h3>Historial de cambios</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+        <thead><tr><th data-field="fecha">Fecha</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th></tr></thead>
+        <tbody data-draw="hist" data-est="swing"></tbody></table></div></div>
+  </div>
+</section>
+<section id="fundamental" class="tt-sec" data-est="fundamental" hidden>
+  <div class="tt-head2"><h2>Fundamentales (value + quality)</h2><div class="tt-seg" role="group" aria-label="Periodo"><button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button><button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div></div>
+  <p class="tt-desc"><span class="dash-skeleton " data-draw="cell" data-source="estrategias" data-field="descripcion" data-where="estrategia=fundamental" data-fmt="txt">—</span></p>
+  <div class="tt-kpis">
+    <div class="tt-kpi"><div class="tt-kpi-l">Valor actual</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="valor" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L total</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="usd" data-signo="1">—</b></div><div class="tt-kpi-s"><span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_pct" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="pct" data-signo="1">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L del día</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_dia" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="usd" data-signo="1">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Caja</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="caja" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Exposición</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="exposicion" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="pct0">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">SPY mismo periodo</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="ret_spy_mismo_periodo" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="pct" data-signo="1">—</b></div><div class="tt-kpi-s">desde <span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="inicio" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="fecha">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Sharpe (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="sharpe" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="num">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Máx. drawdown (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="max_drawdown" data-where="modo=paper&amp;estrategia=fundamental" data-fmt="pct" data-signo="1">—</b></div></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3 id="fundamental-eq-t">Equity vs SPY</h3>
+      <div class="tt-chart" data-draw="eq-one" data-est="fundamental" data-source="equity_paper equity_backtest" role="img" aria-label="Curva de equity de Fundamentales (value + quality) frente al SPY"></div></div>
+    <div class="tt-card"><h3>Drawdown</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="fundamental" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de Fundamentales (value + quality)"></div></div>
+  </div>
+  <div class="tt-card" id="fundamental-posiciones">
+    <h3>Posiciones actuales</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
+      <tbody data-draw="pos" data-est="fundamental"></tbody></table></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Exposición por sector</h3>
+      <p class="tt-muted">Top 5 posiciones = <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="top5_peso" data-where="estrategia=fundamental" data-fmt="pct0">—</b> de la cartera · <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="n_posiciones" data-where="estrategia=fundamental" data-fmt="int">—</b> posiciones</p>
+      <div class="tt-bars" data-draw="sec-exp" data-est="fundamental" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
+    <div class="tt-card"><h3>Estadísticas de trades</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
+        <thead><tr><th data-field="modo">Periodo</th><th data-field="trades_cerrados" class="n">Cerrados</th><th data-field="win_rate" class="n">Win rate</th><th data-field="ganancia_prom" class="n">Gan. prom.</th><th data-field="perdida_prom" class="n">Pérd. prom.</th><th data-field="profit_factor" class="n">Profit factor</th><th data-field="mejor_trade" class="n">Mejor</th><th data-field="peor_trade" class="n">Peor</th><th data-field="holding_prom_dias" class="n">Holding (días)</th></tr></thead>
+        <tbody data-draw="stats" data-est="fundamental"></tbody></table></div>
+      <h4>Próximos earnings en cartera</h4>
+      <div class="tt-tw"><table class="tt-t" data-source="earnings" data-row-key="estrategia,ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="earn" data-est="fundamental"></tbody></table></div>
+    </div>
+  </div>
+  <div class="tt-card" id="fundamental-operaciones">
+    <div class="tt-head2"><h3>Historial de transacciones</h3>
+      <div class="tt-filtros">
+        <label>Desde <input type="date" class="tt-in tt-f-desde" data-est="fundamental"></label>
+        <label>Ticker <input type="text" class="tt-in tt-f-ticker" data-est="fundamental" placeholder="AAPL" size="6"></label>
+        <label>Lado <select class="dash-select tt-f-lado" data-est="fundamental"><option value="">Todos</option><option value="COMPRA">Compra</option><option value="VENTA">Venta</option></select></label>
+        <button type="button" class="tt-btn tt-csv" data-est="fundamental">Exportar CSV</button>
+      </div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <tbody data-draw="ops" data-est="fundamental"></tbody></table></div>
+  </div>
+  <div class="tt-card"><h3>Retorno mensual</h3>
+    <div class="tt-tw" data-draw="mensual" data-est="fundamental" data-source="mensual"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Parámetros vigentes</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="parametros" data-row-key="estrategia,parametro">
+        <thead><tr><th data-field="parametro">Parámetro</th><th data-field="valor" class="n">Valor</th></tr></thead>
+        <tbody data-draw="params" data-est="fundamental"></tbody></table></div></div>
+    <div class="tt-card"><h3>Historial de cambios</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+        <thead><tr><th data-field="fecha">Fecha</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th></tr></thead>
+        <tbody data-draw="hist" data-est="fundamental"></tbody></table></div></div>
+  </div>
+</section>
+<section id="claude" class="tt-sec" data-est="claude" hidden>
+  <div class="tt-head2"><h2>Claude multifactor</h2><div class="tt-seg" role="group" aria-label="Periodo"><button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button><button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div></div>
+  <p class="tt-desc"><span class="dash-skeleton " data-draw="cell" data-source="estrategias" data-field="descripcion" data-where="estrategia=claude" data-fmt="txt">—</span></p>
+  <div class="tt-kpis">
+    <div class="tt-kpi"><div class="tt-kpi-l">Valor actual</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="valor" data-where="modo=paper&amp;estrategia=claude" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L total</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl" data-where="modo=paper&amp;estrategia=claude" data-fmt="usd" data-signo="1">—</b></div><div class="tt-kpi-s"><span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_pct" data-where="modo=paper&amp;estrategia=claude" data-fmt="pct" data-signo="1">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L del día</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_dia" data-where="modo=paper&amp;estrategia=claude" data-fmt="usd" data-signo="1">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Caja</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="caja" data-where="modo=paper&amp;estrategia=claude" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Exposición</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="exposicion" data-where="modo=paper&amp;estrategia=claude" data-fmt="pct0">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">SPY mismo periodo</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="ret_spy_mismo_periodo" data-where="modo=paper&amp;estrategia=claude" data-fmt="pct" data-signo="1">—</b></div><div class="tt-kpi-s">desde <span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="inicio" data-where="modo=paper&amp;estrategia=claude" data-fmt="fecha">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Sharpe (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="sharpe" data-where="modo=paper&amp;estrategia=claude" data-fmt="num">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Máx. drawdown (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="max_drawdown" data-where="modo=paper&amp;estrategia=claude" data-fmt="pct" data-signo="1">—</b></div></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3 id="claude-eq-t">Equity vs SPY</h3>
+      <div class="tt-chart" data-draw="eq-one" data-est="claude" data-source="equity_paper equity_backtest" role="img" aria-label="Curva de equity de Claude multifactor frente al SPY"></div></div>
+    <div class="tt-card"><h3>Drawdown</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="claude" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de Claude multifactor"></div></div>
+  </div>
+  <div class="tt-card" id="claude-posiciones">
+    <h3>Posiciones actuales</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
+      <tbody data-draw="pos" data-est="claude"></tbody></table></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Exposición por sector</h3>
+      <p class="tt-muted">Top 5 posiciones = <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="top5_peso" data-where="estrategia=claude" data-fmt="pct0">—</b> de la cartera · <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="n_posiciones" data-where="estrategia=claude" data-fmt="int">—</b> posiciones</p>
+      <div class="tt-bars" data-draw="sec-exp" data-est="claude" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
+    <div class="tt-card"><h3>Estadísticas de trades</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
+        <thead><tr><th data-field="modo">Periodo</th><th data-field="trades_cerrados" class="n">Cerrados</th><th data-field="win_rate" class="n">Win rate</th><th data-field="ganancia_prom" class="n">Gan. prom.</th><th data-field="perdida_prom" class="n">Pérd. prom.</th><th data-field="profit_factor" class="n">Profit factor</th><th data-field="mejor_trade" class="n">Mejor</th><th data-field="peor_trade" class="n">Peor</th><th data-field="holding_prom_dias" class="n">Holding (días)</th></tr></thead>
+        <tbody data-draw="stats" data-est="claude"></tbody></table></div>
+      <h4>Próximos earnings en cartera</h4>
+      <div class="tt-tw"><table class="tt-t" data-source="earnings" data-row-key="estrategia,ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="earn" data-est="claude"></tbody></table></div>
+    </div>
+  </div>
+  <div class="tt-card" id="claude-operaciones">
+    <div class="tt-head2"><h3>Historial de transacciones</h3>
+      <div class="tt-filtros">
+        <label>Desde <input type="date" class="tt-in tt-f-desde" data-est="claude"></label>
+        <label>Ticker <input type="text" class="tt-in tt-f-ticker" data-est="claude" placeholder="AAPL" size="6"></label>
+        <label>Lado <select class="dash-select tt-f-lado" data-est="claude"><option value="">Todos</option><option value="COMPRA">Compra</option><option value="VENTA">Venta</option></select></label>
+        <button type="button" class="tt-btn tt-csv" data-est="claude">Exportar CSV</button>
+      </div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <tbody data-draw="ops" data-est="claude"></tbody></table></div>
+  </div>
+  <div class="tt-card"><h3>Retorno mensual</h3>
+    <div class="tt-tw" data-draw="mensual" data-est="claude" data-source="mensual"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Parámetros vigentes</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="parametros" data-row-key="estrategia,parametro">
+        <thead><tr><th data-field="parametro">Parámetro</th><th data-field="valor" class="n">Valor</th></tr></thead>
+        <tbody data-draw="params" data-est="claude"></tbody></table></div></div>
+    <div class="tt-card"><h3>Historial de cambios</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+        <thead><tr><th data-field="fecha">Fecha</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th></tr></thead>
+        <tbody data-draw="hist" data-est="claude"></tbody></table></div></div>
+  </div>
+  <div class="tt-card" id="alpaca">
+    <h3>Alpaca paper vs simulado</h3>
+    <p class="tt-muted">La cartera de esta estrategia se replica en tu cuenta de Alpaca Paper (escalada a su equity). La diferencia mide lo que cuesta ejecutar de verdad: apertura vs. cierre, spread y redondeos.</p>
+    <div class="tt-kpis">
+      <div class="tt-kpi"><div class="tt-kpi-l">Equity Alpaca</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="alpaca_ultimo" data-field="equity_alpaca" data-row="0" data-fmt="usd">—</b></div></div>
+      <div class="tt-kpi"><div class="tt-kpi-l">Simulado escalado</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="alpaca_ultimo" data-field="equity_sim_escalado" data-row="0" data-fmt="usd">—</b></div></div>
+      <div class="tt-kpi"><div class="tt-kpi-l">Diferencia</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="alpaca_ultimo" data-field="diferencia" data-row="0" data-fmt="usd" data-signo="1">—</b></div></div>
+    </div>
+    <div class="tt-chart" data-draw="alpaca-chart" data-source="alpaca_equity" role="img" aria-label="Equity de Alpaca frente al simulado"></div>
+    <div class="tt-grid2">
+      <div><h4>Posiciones en Alpaca</h4>
+        <div class="tt-tw"><table class="tt-t" data-source="alpaca_posiciones" data-row-key="ticker">
+          <thead><tr><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th></tr></thead>
+          <tbody data-draw="alpaca-pos"></tbody></table></div></div>
+      <div><h4>Últimas órdenes enviadas</h4>
+        <div class="tt-tw"><table class="tt-t" data-source="alpaca_ordenes" data-row-key="ticker">
+          <thead><tr><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="monto" class="n">Monto US$</th><th data-field="estado">Estado</th></tr></thead>
+          <tbody data-draw="alpaca-ord"></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+<section id="benchmark" class="tt-sec" data-est="benchmark" hidden>
+  <div class="tt-head2"><h2>Buy & hold SPY</h2><div class="tt-seg" role="group" aria-label="Periodo"><button type="button" class="tt-modo on" data-modo="paper">En vivo (paper)</button><button type="button" class="tt-modo" data-modo="backtest">Backtest 6 años</button></div></div>
+  <p class="tt-desc"><span class="dash-skeleton " data-draw="cell" data-source="estrategias" data-field="descripcion" data-where="estrategia=benchmark" data-fmt="txt">—</span></p>
+  <div class="tt-kpis">
+    <div class="tt-kpi"><div class="tt-kpi-l">Valor actual</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="valor" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L total</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="usd" data-signo="1">—</b></div><div class="tt-kpi-s"><span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_pct" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="pct" data-signo="1">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">P&amp;L del día</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="pnl_dia" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="usd" data-signo="1">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Caja</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="caja" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="usd">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Exposición</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="exposicion" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="pct0">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">SPY mismo periodo</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="ret_spy_mismo_periodo" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="pct" data-signo="1">—</b></div><div class="tt-kpi-s">desde <span class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="inicio" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="fecha">—</span></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Sharpe (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="sharpe" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="num">—</b></div></div>
+    <div class="tt-kpi"><div class="tt-kpi-l">Máx. drawdown (vivo)</div><div class="tt-kpi-v"><b class="dash-skeleton " data-draw="cell" data-source="metricas" data-field="max_drawdown" data-where="modo=paper&amp;estrategia=benchmark" data-fmt="pct" data-signo="1">—</b></div></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3 id="benchmark-eq-t">Equity vs SPY</h3>
+      <div class="tt-chart" data-draw="eq-one" data-est="benchmark" data-source="equity_paper equity_backtest" role="img" aria-label="Curva de equity de Buy & hold SPY frente al SPY"></div></div>
+    <div class="tt-card"><h3>Drawdown</h3>
+      <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="benchmark" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de Buy & hold SPY"></div></div>
+  </div>
+  <div class="tt-card" id="benchmark-posiciones">
+    <h3>Posiciones actuales</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
+      <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
+      <tbody data-draw="pos" data-est="benchmark"></tbody></table></div>
+  </div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Exposición por sector</h3>
+      <p class="tt-muted">Top 5 posiciones = <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="top5_peso" data-where="estrategia=benchmark" data-fmt="pct0">—</b> de la cartera · <b class="dash-skeleton " data-draw="cell" data-source="concentracion" data-field="n_posiciones" data-where="estrategia=benchmark" data-fmt="int">—</b> posiciones</p>
+      <div class="tt-bars" data-draw="sec-exp" data-est="benchmark" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
+    <div class="tt-card"><h3>Estadísticas de trades</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
+        <thead><tr><th data-field="modo">Periodo</th><th data-field="trades_cerrados" class="n">Cerrados</th><th data-field="win_rate" class="n">Win rate</th><th data-field="ganancia_prom" class="n">Gan. prom.</th><th data-field="perdida_prom" class="n">Pérd. prom.</th><th data-field="profit_factor" class="n">Profit factor</th><th data-field="mejor_trade" class="n">Mejor</th><th data-field="peor_trade" class="n">Peor</th><th data-field="holding_prom_dias" class="n">Holding (días)</th></tr></thead>
+        <tbody data-draw="stats" data-est="benchmark"></tbody></table></div>
+      <h4>Próximos earnings en cartera</h4>
+      <div class="tt-tw"><table class="tt-t" data-source="earnings" data-row-key="estrategia,ticker">
+        <thead><tr><th data-field="ticker">Ticker</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="earn" data-est="benchmark"></tbody></table></div>
+    </div>
+  </div>
+  <div class="tt-card" id="benchmark-operaciones">
+    <div class="tt-head2"><h3>Historial de transacciones</h3>
+      <div class="tt-filtros">
+        <label>Desde <input type="date" class="tt-in tt-f-desde" data-est="benchmark"></label>
+        <label>Ticker <input type="text" class="tt-in tt-f-ticker" data-est="benchmark" placeholder="AAPL" size="6"></label>
+        <label>Lado <select class="dash-select tt-f-lado" data-est="benchmark"><option value="">Todos</option><option value="COMPRA">Compra</option><option value="VENTA">Venta</option></select></label>
+        <button type="button" class="tt-btn tt-csv" data-est="benchmark">Exportar CSV</button>
+      </div></div>
+    <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <tbody data-draw="ops" data-est="benchmark"></tbody></table></div>
+  </div>
+  <div class="tt-card"><h3>Retorno mensual</h3>
+    <div class="tt-tw" data-draw="mensual" data-est="benchmark" data-source="mensual"></div></div>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Parámetros vigentes</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="parametros" data-row-key="estrategia,parametro">
+        <thead><tr><th data-field="parametro">Parámetro</th><th data-field="valor" class="n">Valor</th></tr></thead>
+        <tbody data-draw="params" data-est="benchmark"></tbody></table></div></div>
+    <div class="tt-card"><h3>Historial de cambios</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+        <thead><tr><th data-field="fecha">Fecha</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th></tr></thead>
+        <tbody data-draw="hist" data-est="benchmark"></tbody></table></div></div>
+  </div>
+</section>
+<section id="aprendizaje" class="tt-sec" hidden>
+  <h2>Aprendizaje</h2>
+  <p class="tt-desc">Cada sábado el sistema busca mejores parámetros con datos de entrenamiento y los prueba en los últimos 12 meses, que no vio. Solo adopta un cambio si sube el Sharpe de ese año en más de 0.10 sin empeorar el drawdown en más de 5 puntos.</p>
+  <div class="tt-card"><div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="aprendizaje" data-row-key="fecha,estrategia">
+    <thead><tr><th data-field="fecha">Fecha</th><th data-field="estrategia">Estrategia</th><th data-field="sharpe_actual_holdout" class="n">Sharpe actual (holdout)</th><th data-field="sharpe_candidato_entrenamiento" class="n">Candidato (entren.)</th><th data-field="sharpe_candidato_holdout" class="n">Candidato (holdout)</th><th data-field="decision">Decisión</th><th data-field="cambios">Cambios propuestos</th><th data-field="peores_trades">Peores trades del año</th></tr></thead>
+    <tbody data-draw="aprendizaje"></tbody></table></div></div>
+</section>
+
+<section id="sistema" class="tt-sec" hidden>
+  <h2>Estado del sistema</h2>
+  <div class="tt-grid2">
+    <div class="tt-card"><h3>Resumen</h3>
+      <div class="tt-tw"><table class="tt-t" data-source="sistema" data-row-key="clave">
+        <thead><tr><th data-field="clave">Dato</th><th data-field="valor">Valor</th></tr></thead>
+        <tbody data-draw="sistema"></tbody></table></div></div>
+    <div class="tt-card"><h3>Sesgos y supuestos</h3>
+      <ul class="tt-list">
+        <li><b>Look-ahead en fundamentales:</b> el backtest usa los fundamentales de hoy para todo el histórico, por eso sale inflado. Lo confiable es el paper trading.</li>
+        <li><b>Supervivencia:</b> el universo es el S&amp;P 100 actual, no el de cada fecha pasada.</li>
+        <li><b>Ejecución:</b> el simulador opera al precio de cierre con 5 pb de costo por lado; Alpaca ejecuta en la apertura siguiente.</li>
+        <li><b>Horario:</b> paper trading L–V 17:30 (Lima); re-optimización sábados 09:00.</li>
+      </ul></div>
+  </div>
+  <div class="tt-card"><h3>Últimas corridas</h3>
+    <div class="tt-tw"><table class="tt-t" data-source="corridas" data-row-key="inicio">
+      <thead><tr><th data-field="workflow">Proceso</th><th data-field="inicio">Inicio</th><th data-field="resultado">Resultado</th><th data-field="url">Detalle</th></tr></thead>
+      <tbody data-draw="corridas"></tbody></table></div></div>
+</section>
+
+<footer class="tt-foot">Simulación educativa. No es asesoría de inversión.</footer>
+</div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
