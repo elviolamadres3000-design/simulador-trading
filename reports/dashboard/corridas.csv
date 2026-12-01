@@ -1,5 +1,7 @@
 workflow,inicio,estado,resultado,url
-Actualizar datos del dashboard,2026-12-01T19:52:08Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46731206582
+Dashboard intradía,2026-12-01T20:06:39Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46733954085
+Barrido Minervini,2026-12-01T20:04:04Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46733463059
+Actualizar datos del dashboard,2026-12-01T19:52:08Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46731206582
 Actualizar datos del dashboard,2026-12-01T19:28:57Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46726791067
 Fundamentales SEC (point-in-time),2026-12-01T19:28:50Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46726769114
 Dashboard intradía,2026-12-01T19:19:12Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46724941189
@@ -27,5 +29,3 @@ Actualizar universo amplio (Minervini),2026-12-01T14:36:01Z,completed,failure,ht
 Actualizar datos del dashboard,2026-12-01T14:30:45Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46668231417
 Diagnóstico Minervini,2026-12-01T14:29:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46667931268
 Actualizar datos del dashboard,2026-12-01T14:26:58Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46667494692
-Actualizar datos del dashboard,2026-12-01T14:02:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46662832768
-Actualizar datos del dashboard,2026-12-01T13:57:36Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661960579
