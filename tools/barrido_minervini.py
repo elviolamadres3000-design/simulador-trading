@@ -20,22 +20,19 @@ print("datos", precios.shape, flush=True)
 
 base = dict(PARAMS["minervini"])
 GRILLA = {
-    "fund_modo": ["pit", "off"],
+    "rs_min": [85, 90],
+    "estrechez": [0.08, 0.10],
     "fund_min": [2, 3],
+    "max_posiciones": [4, 6],
     "salida_ma": [20, 50],
-    "dias_sin_avance": [15, 40],
-    "trailing": [0.0, 0.12],
-    "stop_loss": [0.07],
-    "vol_ruptura": [1.0, 1.4],
-    "regimen": ["sma50"],
-    "rs_min": [70, 85],
+    "trailing": [0.0, 0.15],
+    "regimen": ["sma50", "sma200"],
 }
 filas = []
 combos = list(itertools.product(*GRILLA.values()))
 combos = [dict(zip(GRILLA, c)) for c in combos]
-combos = [c for c in combos if not (c["fund_modo"] == "off" and c["fund_min"] == 3)]
 # referencias: config actual y versión v1-like (régimen sma200)
-combos = [{}, {"regimen": "sma200", "fund_modo": "pit", "fund_min": 2}] + combos
+combos = [{}] + combos
 import os
 SH, NSH = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARDS", 1))
 combos = combos[SH::NSH]
