@@ -16,10 +16,11 @@ filas = []
 for indice, (url, col, sec) in FUENTES.items():
     html = requests.get(url, headers=H, timeout=60).text
     for t in pd.read_html(io.StringIO(html)):
-        if col in t.columns and len(t) > 90:
+        c = next((x for x in (col, "Symbol", "Ticker") if x in t.columns), None)
+        if c and len(t) > 90:
             for _, r in t.iterrows():
-                filas.append({"ticker": str(r[col]).strip().replace(".", "-"), "indice": indice,
-                              "sector": r.get(sec, "")})
+                filas.append({"ticker": str(r[c]).strip().replace(".", "-"), "indice": indice,
+                              "sector": r.get(sec, r.get("GICS Sector", ""))})
             break
     else:
         sys.exit(f"No encontré la tabla de {indice}")
