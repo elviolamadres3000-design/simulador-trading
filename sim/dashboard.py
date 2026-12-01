@@ -24,9 +24,11 @@ DESCRIPCION = {
                  "la ruptura con volumen (máx. 4 posiciones de 25%, mitad de tamaño tras 2 pérdidas de 3); stop de 7%, vende la "
                  "mitad a +20% y el resto sale si pierde la media de 50 días. La caja sin usar se estaciona en SPY mientras "
                  "el mercado esté alcista.",
-    "fundamental": "Ordena el S&P 100 por un score de valor (P/E, FCF yield, P/B) y calidad (ROE, margen, deuda) "
+    "fundamental": "Toma las 100 empresas más grandes por capitalización en cada fecha, las ordena por valor (P/E, FCF "
+                   "yield, P/B) y calidad (ROE, margen, deuda) con los estados financieros publicados a esa fecha (SEC) "
                    "y compra las 15 mejores a igual peso. Rebalancea cada ~21 días hábiles.",
-    "claude": "Combina momentum 12-1 meses, baja volatilidad y calidad; compra las 15 mejores a igual peso cada mes. "
+    "claude": "Sobre las 100 más grandes por capitalización en cada fecha, combina momentum 12-1 meses, baja volatilidad "
+              "y calidad (SEC, publicada a esa fecha); compra las 15 mejores a igual peso cada mes. "
               "Si el SPY cae bajo su SMA200 reduce la exposición a acciones al 30%.",
     "benchmark": "Compra el ETF SPY (S&P 500) y lo mantiene. Es la vara para saber si alguna estrategia aporta.",
 }

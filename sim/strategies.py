@@ -399,7 +399,63 @@ def candidatos_minervini(precios: pd.DataFrame, dias: int = 5, maximo: int = 150
     return list(fuerza[sel[sel].index].sort_values(ascending=False).index[:maximo])
 
 
-ESTRATEGIAS = {"minervini": minervini, "fundamental": _solo_sp100(fundamental), "claude": _solo_sp100(claude),
+# ---------------- versiones sin look-ahead: universo = 100 más grandes por capitalización en cada fecha
+def _top_capitalizacion(val: pd.DataFrame, n: int = 100) -> pd.DataFrame:
+    return val.dropna(subset=["market_cap"]).nlargest(n, "market_cap")
+
+
+def fundamental_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
+    """Value + quality con fundamentales publicados hasta cada fecha (SEC) y universo = top 100 por market cap."""
+    from .fund_pit import disponible, valuacion
+    if not disponible():
+        return _solo_sp100(fundamental)(precios, fund, p)
+    pesos = pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
+    for fecha in _fechas_rebalanceo(precios.index[1:], p["rebalanceo_dias"]):
+        val = valuacion(fecha, precios.loc[fecha].dropna())
+        if val is None or len(val) < 50:
+            continue
+        u = _top_capitalizacion(val)
+        top = score_fundamental(u, p["peso_value"]).dropna().nlargest(p["top_n"]).index
+        fila = pd.Series(0.0, index=precios.columns)
+        fila[top] = 1.0 / len(top)
+        pesos.loc[fecha] = fila
+    return pesos
+
+
+def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
+    """Momentum 12-1 + baja volatilidad + calidad (SEC a la fecha) sobre el top 100 por market cap de cada fecha."""
+    from .fund_pit import disponible, valuacion
+    if not disponible():
+        return _solo_sp100(claude)(precios, fund, p)
+    acciones = precios.drop(columns=[BENCHMARK], errors="ignore")
+    rets = acciones.pct_change()
+    mom = acciones.shift(p["skip_mom"]) / acciones.shift(p["lookback_mom"]) - 1
+    vol = rets.rolling(p["lookback_vol"]).std()
+    spy = precios[BENCHMARK]
+    regimen_ok = spy > spy.rolling(p["sma_regimen"]).mean()
+    pesos = pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
+    inicio = max(p["lookback_mom"], p["sma_regimen"])
+    for fecha in _fechas_rebalanceo(precios.index[inicio:], p["rebalanceo_dias"]):
+        val = valuacion(fecha, acciones.loc[fecha].dropna())
+        if val is None or len(val) < 50:
+            continue
+        u = _top_capitalizacion(val)
+        m, v = mom.loc[fecha].reindex(u.index).dropna(), vol.loc[fecha].reindex(u.index).dropna()
+        idx = m.index.intersection(v.index)
+        if len(idx) < p["top_n"]:
+            continue
+        calidad = score_fundamental(u.loc[idx], 0.0)
+        score = (p["peso_mom"] * _z(m[idx]) + p["peso_lowvol"] * -_z(v[idx])
+                 + p["peso_calidad"] * _z(calidad.fillna(0)))
+        top = score.nlargest(p["top_n"]).index
+        expo = 1.0 if (not p["filtro_regimen"] or regimen_ok.loc[fecha]) else 0.3
+        fila = pd.Series(0.0, index=precios.columns)
+        fila[top] = expo / len(top)
+        pesos.loc[fecha] = fila
+    return pesos
+
+
+ESTRATEGIAS = {"minervini": minervini, "fundamental": fundamental_pit, "claude": claude_pit,
                "benchmark": benchmark}
 NOMBRES = {"minervini": "Minervini SEPA", "fundamental": "Fundamentales (value+quality)",
            "claude": "Claude multifactor", "benchmark": "Buy & hold SPY"}
