@@ -9,7 +9,8 @@ import requests
 sys.path.insert(0, ".")
 from sim.config import UNIVERSO_AMPLIO  # noqa: E402
 
-H = {"User-Agent": "simulador-trading research elviolamadres3000@users.noreply.github.com"}
+H = {"User-Agent": "SimuladorTrading Research simulador.trading.research@gmail.com",
+     "Accept-Encoding": "gzip, deflate"}
 CONCEPTOS = {
     "eps": ["EarningsPerShareDiluted", "EarningsPerShareBasic"],
     "ventas": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
@@ -17,7 +18,9 @@ CONCEPTOS = {
     "utilidad": ["NetIncomeLoss", "ProfitLoss"],
 }
 
-mapa = requests.get("https://www.sec.gov/files/company_tickers.json", headers=H, timeout=60).json()
+_r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=H, timeout=60)
+print("company_tickers:", _r.status_code, _r.text[:200].replace("\n", " "))
+mapa = _r.json()
 cik = {v["ticker"].replace(".", "-"): int(v["cik_str"]) for v in mapa.values()}
 tickers = [t for t in UNIVERSO_AMPLIO if t in cik]
 print(f"{len(tickers)} de {len(UNIVERSO_AMPLIO)} tickers con CIK")
