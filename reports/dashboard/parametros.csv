@@ -32,3 +32,9 @@ claude,peso_calidad,0.25
 claude,filtro_regimen,true
 claude,sma_regimen,200
 claude,rebalanceo_dias,21
+hqdb,max_posiciones,10
+hqdb,universo,50
+hqdb,moat_min,70
+hqdb,caida_min,0.2
+hqdb,caja_spy,false
+canasta,universo,50
