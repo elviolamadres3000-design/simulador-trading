@@ -30,6 +30,8 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
             if PE is not None:              # operaciones a precio intradía donde lo haya
                 px = np.where(np.isnan(PE[i]), px, PE[i])
             sh_obj = np.where(px > 0, objetivo * valor * (1 - 2 * COSTO_TRANSACCION) / np.where(px > 0, px, 1), 0.0)
+            frac = objetivo < 0                 # peso negativo = conservar esa fracción de las acciones (-0.5 = vender la mitad)
+            sh_obj[frac] = sh[frac] * -objetivo[frac]
             sh_obj[mantener] = sh[mantener]
             delta = sh_obj - sh
             negociado = np.abs(delta) * px

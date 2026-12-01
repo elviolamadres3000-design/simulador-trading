@@ -33,7 +33,7 @@ PARAMS_DEFAULT = {
                   "eps_min": 0.20, "fund_min": 2, "vol_ruptura": 1.2, "max_persecucion": 0.05,
                   "stop_loss": 0.07, "objetivo": 0.0, "salida_ma": 50, "dias_sin_avance": 15,
                   "regimen": "sma200", "max_posiciones": 4,
-                  "trailing": 0.0, "fund_modo": "pit"},
+                  "trailing": 0.0, "fund_modo": "pit", "venta_parcial": 0.0, "progresivo": False},
     "fundamental": {"top_n": 15, "peso_value": 0.5, "rebalanceo_dias": 21},
     "claude": {"lookback_mom": 252, "skip_mom": 21, "lookback_vol": 63, "top_n": 15,
                "peso_mom": 0.5, "peso_lowvol": 0.25, "peso_calidad": 0.25,

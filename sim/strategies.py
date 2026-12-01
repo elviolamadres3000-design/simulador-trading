@@ -213,6 +213,10 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     pcol = {c: j for j, c in enumerate(precios.columns)}
     abiertas: dict[int, list] = {}           # j -> [entrada, stop, dias, pico]
     completas: set = set()                   # posiciones piloto ya completadas
+    parcial = p.get("venta_parcial", 0.0)    # vende la mitad al ganar este % (vender en fuerza)
+    vendidas: set = set()
+    progresivo = p.get("progresivo", False)  # exposición progresiva: mitad de tamaño tras 2 de 3 pérdidas
+    ultimos: list = []
     tr = p.get("trailing", 0.0)
     bitacora = []                            # (ticker, fecha_ent, fecha_sal, ent, salida, motivo, dias)
     n_pend = np.zeros(len(idx))
@@ -238,11 +242,17 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
             if precio is not None:
                 del abiertas[j]
                 completas.discard(j)
+                vendidas.discard(j)
+                ultimos = (ultimos + [precio > ent])[-3:]
                 bitacora.append((cols[j], dias, ent, precio, motivo, idx[i]))
                 fila[j] = (0.0, precio)
                 continue
             if A[i, j] >= ent * (1 + 3 * sl):
                 stop = max(stop, ent)                   # breakeven tras ganar 3R
+            if parcial and j not in vendidas and H[i, j] >= ent * (1 + parcial):
+                vendidas.add(j)                         # vende la mitad en fuerza (orden límite)
+                fila[j] = (-0.5, max(O[i, j], ent * (1 + parcial)))
+                stop = max(stop, ent)                   # el resto queda protegido en breakeven
             if piloto and j not in completas and A[i, j] >= ent * 1.03 and dias <= 10:
                 completas.add(j)                        # la piloto funciona: se completa la posición
                 fila[j] = (w, A[i, j])
@@ -262,7 +272,8 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
             stop0 = ent * (1 - sl)
             # si el mismo día tocó el stop, se marca (stop negativo) y se vende al stop en la próxima fila
             abiertas[j] = [ent, -stop0 if Lo[i, j] <= stop0 else stop0, 0, ent]
-            fila[j] = (w * piloto if piloto else w, ent)
+            tam = w * (0.5 if progresivo and sum(1 for x in ultimos if not x) >= 2 else 1.0)
+            fila[j] = (tam * piloto if piloto else tam, ent)
         # 3) órdenes para mañana con los setups de hoy (ordenadas por fuerza relativa)
         pend = []
         if i >= 252 and regimen_ok.iloc[i]:
