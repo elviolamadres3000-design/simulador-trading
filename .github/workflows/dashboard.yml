@@ -12,7 +12,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: simulador
+  group: dashboard-completo
   cancel-in-progress: false
 
 jobs:
