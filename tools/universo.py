@@ -23,7 +23,9 @@ for indice, (url, col, sec) in FUENTES.items():
                               "sector": r.get(sec, r.get("GICS Sector", ""))})
             break
     else:
-        sys.exit(f"No encontré la tabla de {indice}")
+        if indice != "ndx":
+            sys.exit(f"No encontré la tabla de {indice}")
+        print("Aviso: no encontré la tabla del Nasdaq-100; sigo con el S&P 1500")
 df = pd.DataFrame(filas)
 df = df.groupby("ticker", as_index=False).agg({"indice": lambda s: "+".join(sorted(set(s))), "sector": "first"})
 print(df["indice"].str.split("+").explode().value_counts(), len(df))
