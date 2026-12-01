@@ -1,0 +1,27 @@
+name: Barrido Minervini
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  barrido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Caché de precios
+        uses: actions/cache/restore@v4
+        with:
+          path: data/*.parquet
+          key: precios-${{ github.run_id }}
+          restore-keys: precios-
+      - run: pip install -r requirements.txt
+      - run: python tools/barrido_minervini.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barrido
+          path: reports/barrido_minervini.csv
