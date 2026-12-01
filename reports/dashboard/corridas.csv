@@ -1,5 +1,7 @@
 workflow,inicio,estado,resultado,url
-Dashboard intradía,2026-12-01T18:43:22Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46718052113
+Dashboard intradía,2026-12-01T19:05:29Z,pending,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46722307095
+Dashboard intradía,2026-12-01T19:01:37Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46721562415
+Dashboard intradía,2026-12-01T18:43:22Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46718052113
 Dashboard intradía,2026-12-01T18:32:40Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46715986698
 Barrido Minervini,2026-12-01T18:31:40Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46715790025
 Actualizar datos del dashboard,2026-12-01T17:39:10Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46705638592
