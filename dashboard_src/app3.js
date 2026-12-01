@@ -98,8 +98,8 @@
     const e = tb.dataset.est; const d = dash.data('posiciones');
     tb.replaceChildren();
     if (d.status !== 'ok') return;
-    const rows = d.data.filter((r) => r.estrategia === e).sort((a, b) => T.num(b.valor) - T.num(a.valor));
-    if (!rows.length) { T.vacio(tb, 10, 'Sin posiciones abiertas (100% en caja).'); return; }
+    const rows = d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo).sort((a, b) => T.num(b.valor) - T.num(a.valor));
+    if (!rows.length) { T.vacio(tb, 10, T.modo === 'paper' ? 'Sin posiciones abiertas en vivo (100% en caja o aún no arranca).' : 'Sin posiciones al cierre del backtest (100% en caja).'); return; }
     rows.forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = e + ',' + r.ticker;
       T.td(tr, r.ticker, 'txt', 'tk'); T.td(tr, r.sector); T.td(tr, r.acciones, 'num'); T.td(tr, r.precio_prom, 'px'); T.td(tr, r.precio, 'px');
@@ -108,11 +108,13 @@
     });
   });
 
+  dash.draw('pos-titulo', (el) => { el.textContent = T.modo === 'paper' ? 'Posiciones actuales (en vivo)' : 'Posiciones al cierre del backtest'; });
+
   dash.draw('sec-exp', (el) => {
     const e = el.dataset.est; const d = dash.data('posiciones');
     if (!T.ready(el, d)) return;
     el.replaceChildren();
-    const rows = d.data.filter((r) => r.estrategia === e);
+    const rows = d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo);
     if (!rows.length) { el.textContent = 'Sin posiciones.'; return; }
     const g = Array.from(d3.rollup(rows, (v) => d3.sum(v, (r) => +r.peso), (r) => r.sector), ([s, p]) => ({ s, p })).sort((a, b) => b.p - a.p);
     const max = d3.max(g, (x) => x.p) || 1;
@@ -150,7 +152,7 @@
   const opsFiltradas = (e) => {
     const d = dash.data('operaciones'); if (d.status !== 'ok') return [];
     const f = T.ops[e] || {};
-    return d.data.filter((r) => r.estrategia === e && (!f.desde || r.fecha >= f.desde) && (!f.ticker || r.ticker.includes(f.ticker)) && (!f.lado || r.lado === f.lado));
+    return d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo && (!f.desde || r.fecha >= f.desde) && (!f.ticker || r.ticker.includes(f.ticker)) && (!f.lado || r.lado === f.lado));
   };
   dash.draw('ops', (tb) => {
     const e = tb.dataset.est;

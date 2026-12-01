@@ -119,9 +119,9 @@
   // ---------- calcs
   dash.calc('concentracion', {
     inputs: ['posiciones'], title: 'Concentración por estrategia',
-    description: 'Peso de las 5 posiciones más grandes y número de posiciones, por estrategia.',
-    fn: (posiciones) => Array.from(d3.group(posiciones, (r) => r.estrategia), ([estrategia, rows]) => ({
-      estrategia,
+    description: 'Peso de las 5 posiciones más grandes y número de posiciones, por modo (en vivo o backtest) y estrategia.',
+    fn: (posiciones) => Array.from(d3.group(posiciones, (r) => (r.modo || 'paper') + '|' + r.estrategia), ([k, rows]) => ({
+      modo: k.split('|')[0], estrategia: k.split('|')[1],
       top5_peso: d3.sum(rows.map((r) => +r.peso).sort((a, b) => b - a).slice(0, 5)),
       n_posiciones: rows.length
     }))
@@ -137,7 +137,7 @@
     const d = dash.data(el.dataset.source);
     if (!T.ready(el, d)) return;
     const rows = d.data || [];
-    const row = el.dataset.row != null ? rows[+el.dataset.row] : T.find(rows, T.where(el.dataset.where));
+    const row = el.dataset.row != null ? rows[+el.dataset.row] : T.find(rows, T.where((el.dataset.where || '').replace('{modo}', T.modo)));
     const v = row ? row[el.dataset.field] : null;
     el.textContent = T.fmt(v, el.dataset.fmt);
     if (el.dataset.signo) T.signo(el, v);
@@ -204,6 +204,10 @@
     secs.forEach((s) => { s.hidden = s.id !== id; });
     document.querySelectorAll('.tt-tab').forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
     T.tab = id; dash.setLink(id);
+    // estrategia sin cartera en vivo todavía: mostrar su backtest
+    const sec = document.getElementById(id); const met = dash.data('metricas');
+    if (sec && sec.dataset.est && met.status === 'ok' && T.modo === 'paper' && T.setModo
+        && !met.data.some((r) => r.modo === 'paper' && r.estrategia === sec.dataset.est)) T.setModo('backtest');
   };
   document.querySelectorAll('.tt-tab').forEach((b) => b.addEventListener('click', () => T.irA(b.dataset.tab)));
   const h = (location.hash || '').slice(1);
@@ -222,11 +226,12 @@
     const hit = todos.find((r) => r.ticker === v) || todos.find((r) => (r.nombre || '').toUpperCase().includes(v));
     if (hit) { T.graficar(hit.ticker); inp.value = ''; } else { inp.classList.add('tt-no'); setTimeout(() => inp.classList.remove('tt-no'), 800); }
   }));
-  document.querySelectorAll('.tt-modo').forEach((b) => b.addEventListener('click', () => {
-    T.modo = b.dataset.modo;
+  T.setModo = (m) => {
+    T.modo = m;
     document.querySelectorAll('.tt-modo').forEach((x) => x.classList.toggle('on', x.dataset.modo === T.modo));
-    ['ranking', 'eq-all', 'dd-all', 'eq-one', 'dd-one', 'mensual'].forEach((n) => dash.draw(n));
-  }));
+    ['ranking', 'eq-all', 'dd-all', 'eq-one', 'dd-one', 'mensual', 'cell', 'pos', 'sec-exp', 'ops', 'pos-titulo'].forEach((n) => dash.draw(n));
+  };
+  document.querySelectorAll('.tt-modo').forEach((b) => b.addEventListener('click', () => T.setModo(b.dataset.modo)));
   // impresión: mostrar todas las pestañas
   window.addEventListener('beforeprint', () => document.querySelectorAll('.tt-sec').forEach((s) => { s.hidden = false; }));
   window.addEventListener('afterprint', () => T.irA(T.tab));
@@ -525,8 +530,8 @@
     const e = tb.dataset.est; const d = dash.data('posiciones');
     tb.replaceChildren();
     if (d.status !== 'ok') return;
-    const rows = d.data.filter((r) => r.estrategia === e).sort((a, b) => T.num(b.valor) - T.num(a.valor));
-    if (!rows.length) { T.vacio(tb, 10, 'Sin posiciones abiertas (100% en caja).'); return; }
+    const rows = d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo).sort((a, b) => T.num(b.valor) - T.num(a.valor));
+    if (!rows.length) { T.vacio(tb, 10, T.modo === 'paper' ? 'Sin posiciones abiertas en vivo (100% en caja o aún no arranca).' : 'Sin posiciones al cierre del backtest (100% en caja).'); return; }
     rows.forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = e + ',' + r.ticker;
       T.td(tr, r.ticker, 'txt', 'tk'); T.td(tr, r.sector); T.td(tr, r.acciones, 'num'); T.td(tr, r.precio_prom, 'px'); T.td(tr, r.precio, 'px');
@@ -535,11 +540,13 @@
     });
   });
 
+  dash.draw('pos-titulo', (el) => { el.textContent = T.modo === 'paper' ? 'Posiciones actuales (en vivo)' : 'Posiciones al cierre del backtest'; });
+
   dash.draw('sec-exp', (el) => {
     const e = el.dataset.est; const d = dash.data('posiciones');
     if (!T.ready(el, d)) return;
     el.replaceChildren();
-    const rows = d.data.filter((r) => r.estrategia === e);
+    const rows = d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo);
     if (!rows.length) { el.textContent = 'Sin posiciones.'; return; }
     const g = Array.from(d3.rollup(rows, (v) => d3.sum(v, (r) => +r.peso), (r) => r.sector), ([s, p]) => ({ s, p })).sort((a, b) => b.p - a.p);
     const max = d3.max(g, (x) => x.p) || 1;
@@ -577,7 +584,7 @@
   const opsFiltradas = (e) => {
     const d = dash.data('operaciones'); if (d.status !== 'ok') return [];
     const f = T.ops[e] || {};
-    return d.data.filter((r) => r.estrategia === e && (!f.desde || r.fecha >= f.desde) && (!f.ticker || r.ticker.includes(f.ticker)) && (!f.lado || r.lado === f.lado));
+    return d.data.filter((r) => r.estrategia === e && (r.modo || 'paper') === T.modo && (!f.desde || r.fecha >= f.desde) && (!f.ticker || r.ticker.includes(f.ticker)) && (!f.lado || r.lado === f.lado));
   };
   dash.draw('ops', (tb) => {
     const e = tb.dataset.est;

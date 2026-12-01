@@ -230,14 +230,14 @@ def exportar_estrategias(close, acc, amplio):
                              "spy_equity": spy_eq[f] * s.iloc[0]})
         ops_e = ops_all[ops_all["estrategia"] == e]
         ops_pnl, cerr, lotes = _trades(ops_e)
-        filas_ops += ops_pnl.to_dict("records")
+        filas_ops += [{**o, "modo": "paper"} for o in ops_pnl.to_dict("records")]
         st = json.loads((STATE_DIR / f"{e}.json").read_text())
         valor_pos = {t: a * precio.get(t, np.nan) for t, a in st["acciones"].items()}
         total = sum(valor_pos.values()) + st["caja"]
         for t, a in st["acciones"].items():
             l = lotes.get(t, [a, np.nan, st.get("fecha_inicio")])
             pm = l[1] / l[0] if l[0] else np.nan
-            filas_pos.append({"estrategia": e, "ticker": t, "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"),
+            filas_pos.append({"modo": "paper", "estrategia": e, "ticker": t, "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"),
                               "acciones": a, "precio_prom": pm, "precio": precio.get(t), "valor": valor_pos[t],
                               "peso": valor_pos[t] / total, "pnl": valor_pos[t] - a * pm,
                               "pnl_pct": precio.get(t) / pm - 1 if pm == pm else np.nan,
@@ -272,14 +272,30 @@ def exportar_estrategias(close, acc, amplio):
     px_bt = amplio.dropna(how="all").iloc[-252 * 6:]
     curvas = {}
     for e in EST:
-        eq_bt, ops_bt, _, _ = simular(px_bt, ESTRATEGIAS[e](px_bt, fund, params[e]))
+        eq_bt, ops_bt, sh_bt, caja_bt = simular(px_bt, ESTRATEGIAS[e](px_bt, fund, params[e]))
         curvas[e] = eq_bt
         a, b = _alpha_beta(eq_bt, px_bt[BENCHMARK])
         m = metricas(eq_bt, ops_bt)
-        filas_met.append({"modo": "backtest", "estrategia": e, "nombre": NOMBRES[e], "valor": eq_bt.iloc[-1],
-                          "pnl": eq_bt.iloc[-1] - 10_000, "pnl_pct": eq_bt.iloc[-1] / 10_000 - 1,
+        spy_bt = px_bt[BENCHMARK].dropna()
+        val_bt = eq_bt.iloc[-1]
+        filas_met.append({"modo": "backtest", "estrategia": e, "nombre": NOMBRES[e], "valor": val_bt,
+                          "pnl": val_bt - 10_000, "pnl_pct": val_bt / 10_000 - 1,
+                          "pnl_dia": eq_bt.iloc[-1] - eq_bt.iloc[-2], "caja": caja_bt,
+                          "exposicion": 1 - caja_bt / val_bt,
+                          "ret_spy_mismo_periodo": spy_bt.iloc[-1] / spy_bt.iloc[0] - 1,
                           "alpha": a, "beta": b, "inicio": eq_bt.index[0].date().isoformat(), **m})
-        _, cerr, _ = _trades(pd.DataFrame(ops_bt)) if ops_bt else (None, [], None)
+        ops_pnl_bt, cerr, lotes_bt = _trades(pd.DataFrame(ops_bt)) if ops_bt else (pd.DataFrame(), [], {})
+        filas_ops += [{**o, "estrategia": e, "modo": "backtest"} for o in ops_pnl_bt.to_dict("records")]
+        px_fin = px_bt.ffill().iloc[-1]
+        for t, a_ in sh_bt[sh_bt > 1e-9].items():
+            l = lotes_bt.get(t, [a_, np.nan, None])
+            pm = l[1] / l[0] if l[0] else np.nan
+            v = a_ * px_fin[t]
+            filas_pos.append({"modo": "backtest", "estrategia": e, "ticker": t,
+                              "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"), "acciones": a_,
+                              "precio_prom": pm, "precio": px_fin[t], "valor": v, "peso": v / val_bt,
+                              "pnl": v - a_ * pm, "pnl_pct": px_fin[t] / pm - 1 if pm == pm else np.nan,
+                              "dias": (px_bt.index[-1] - pd.Timestamp(l[2])).days if l[2] else np.nan})
         filas_stats.append({"modo": "backtest", "estrategia": e, **_stats(cerr)})
         filas_mens += _mensual(eq_bt, e, "backtest")
     bt = pd.DataFrame(curvas)
@@ -294,7 +310,8 @@ def exportar_estrategias(close, acc, amplio):
     _w(bt_l, "equity_backtest")
     _w(pd.DataFrame(filas_met), "metricas")
     _w(pd.DataFrame(filas_pos), "posiciones")
-    _w(pd.DataFrame(filas_ops).iloc[::-1] if filas_ops else pd.DataFrame(columns=["fecha"]), "operaciones")
+    _w(pd.DataFrame(filas_ops).sort_values("fecha", ascending=False, kind="stable") if filas_ops
+       else pd.DataFrame(columns=["fecha"]), "operaciones")
     _w(pd.DataFrame(filas_stats), "trade_stats")
     _w(pd.DataFrame(filas_mens), "mensual")
     _w(pd.DataFrame(filas_sen), "senales")

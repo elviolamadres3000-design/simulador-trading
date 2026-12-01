@@ -25,7 +25,7 @@ def modo_toggle():
 
 
 def seccion_estrategia(e, nombre):
-    w = f"modo=paper&estrategia={e}"
+    w = f"modo={{modo}}&estrategia={e}"
     alpaca = ""
     if e == "claude":
         alpaca = f'''
@@ -54,14 +54,14 @@ def seccion_estrategia(e, nombre):
   <div class="tt-head2"><h2>{nombre}</h2>{modo_toggle()}</div>
   <p class="tt-desc">{cell("estrategias", "descripcion", f"estrategia={e}", "txt", tag="span")}</p>
   <div class="tt-kpis">
-    {kpi("Valor actual", "metricas", "valor", w, "usd")}
+    {kpi("Valor", "metricas", "valor", w, "usd")}
     {kpi("P&amp;L total", "metricas", "pnl", w, "usd", True, '<div class="tt-kpi-s">' + cell("metricas", "pnl_pct", w, "pct", True, "span") + '</div>')}
     {kpi("P&amp;L del día", "metricas", "pnl_dia", w, "usd", True)}
     {kpi("Caja", "metricas", "caja", w, "usd")}
     {kpi("Exposición", "metricas", "exposicion", w, "pct0")}
     {kpi("SPY mismo periodo", "metricas", "ret_spy_mismo_periodo", w, "pct", True, '<div class="tt-kpi-s">desde ' + cell("metricas", "inicio", w, "fecha", tag="span") + '</div>')}
-    {kpi("Sharpe (vivo)", "metricas", "sharpe", w, "num")}
-    {kpi("Máx. drawdown (vivo)", "metricas", "max_drawdown", w, "pct", True)}
+    {kpi("Sharpe", "metricas", "sharpe", w, "num")}
+    {kpi("Máx. drawdown", "metricas", "max_drawdown", w, "pct", True)}
   </div>
   <div class="tt-grid2">
     <div class="tt-card"><h3 id="{e}-eq-t">Equity vs SPY</h3>
@@ -70,14 +70,14 @@ def seccion_estrategia(e, nombre):
       <div class="tt-chart tt-chart-s" data-draw="dd-one" data-est="{e}" data-source="equity_paper equity_backtest" role="img" aria-label="Drawdown de {nombre}"></div></div>
   </div>
   <div class="tt-card" id="{e}-posiciones">
-    <h3>Posiciones actuales</h3>
+    <h3 data-draw="pos-titulo" data-source="posiciones">Posiciones actuales</h3>
     <div class="tt-tw"><table class="tt-t" data-source="posiciones" data-row-key="estrategia,ticker">
       <thead><tr><th data-field="ticker">Ticker</th><th data-field="sector">Sector</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio_prom" class="n">P. prom.</th><th data-field="precio" class="n">Precio</th><th data-field="valor" class="n">Valor</th><th data-field="peso" class="n">Peso</th><th data-field="pnl" class="n">P&amp;L</th><th data-field="pnl_pct" class="n">P&amp;L %</th><th data-field="dias" class="n">Días</th></tr></thead>
       <tbody data-draw="pos" data-est="{e}"></tbody></table></div>
   </div>
   <div class="tt-grid2">
     <div class="tt-card"><h3>Exposición por sector</h3>
-      <p class="tt-muted">Top 5 posiciones = {cell("concentracion", "top5_peso", f"estrategia={e}", "pct0", tag="b")} de la cartera · {cell("concentracion", "n_posiciones", f"estrategia={e}", "int", tag="b")} posiciones</p>
+      <p class="tt-muted">Top 5 posiciones = {cell("concentracion", "top5_peso", w, "pct0", tag="b")} de la cartera · {cell("concentracion", "n_posiciones", w, "int", tag="b")} posiciones</p>
       <div class="tt-bars" data-draw="sec-exp" data-est="{e}" data-source="posiciones" role="img" aria-label="Exposición por sector"></div></div>
     <div class="tt-card"><h3>Estadísticas de trades</h3>
       <div class="tt-tw"><table class="tt-t" data-source="trade_stats" data-row-key="modo,estrategia">
