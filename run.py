@@ -23,10 +23,15 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
     if sintetico:
         return data.datos_sinteticos()
     precios = data.descargar_precios()
+    if not fund_fresco:
+        try:
+            return precios, data.cargar_fundamentales()
+        except FileNotFoundError:
+            pass                       # primera vez: no hay snapshot, se descarga
     try:
-        fund = data.descargar_fundamentales() if fund_fresco else data.cargar_fundamentales()
+        fund = data.descargar_fundamentales()
     except Exception as e:  # noqa: BLE001
-        print(f"[fund] usando último snapshot: {e}")
+        print(f"[fund] falló la descarga, uso último snapshot: {e}")
         fund = data.cargar_fundamentales()
     return precios, fund
 
