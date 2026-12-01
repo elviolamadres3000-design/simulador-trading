@@ -278,7 +278,9 @@ def exportar_estrategias(close, acc, amplio):
     for e in EST:
         # señales con toda la historia (así el año de calentamiento de las medias queda antes de la ventana)
         w_full = ESTRATEGIAS[e](todo, fund, params[e])
-        w_bt = w_full.loc[px_bt.index]
+        w_bt = w_full.loc[px_bt.index].copy()
+        if e != "minervini":            # carteras por rebalanceo: arrancan la ventana con la cartera vigente
+            w_bt.iloc[0] = w_full.ffill().loc[px_bt.index[0]]
         if "px_ejec" in w_full.attrs:
             w_bt.attrs["px_ejec"] = w_full.attrs["px_ejec"].loc[px_bt.index]
         eq_bt, ops_bt, sh_bt, caja_bt = simular(px_bt, w_bt)
