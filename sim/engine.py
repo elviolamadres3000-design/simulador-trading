@@ -45,7 +45,8 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
                                 "lado": "COMPRA" if delta[j] > 0 else "VENTA",
                                 "acciones": round(float(abs(delta[j])), 4),
                                 "precio": round(float(px[j]), 2),
-                                "monto": round(float(negociado[j]), 2)})
+                                "monto": round(float(negociado[j]), 2),
+                                "hora": ("intradía" if PE is not None and not np.isnan(PE[i][j]) else "16:00 cierre")})
             valor = caja + float(sh @ np.nan_to_num(P[i]))
         equity.append(valor)
     return (pd.Series(equity, index=precios.index, name="equity"), ops,

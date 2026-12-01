@@ -379,10 +379,14 @@
       })
       .on('pointerleave', () => { tip.hidden = true; })
       .on('click', (ev, l) => T.graficar(l.data.ticker));
-    g.filter((l) => l.x1 - l.x0 > 34 && l.y1 - l.y0 > 22).append('text').attr('x', 4).attr('y', 12).attr('fill', '#e6edf3').attr('font-size', 10).attr('font-weight', 600).text((l) => l.data.ticker);
-    g.filter((l) => l.x1 - l.x0 > 40 && l.y1 - l.y0 > 34).append('text').attr('x', 4).attr('y', 24).attr('fill', '#c9d1d9').attr('font-size', 9).text((l) => T.fmt(l.data.var_dia, 'pct'));
+    // tamaño de letra según la caja: todos los tickers que quepan (mín. 7px)
+    const fs = (l) => Math.max(7, Math.min(11, (l.x1 - l.x0 - 4) / (l.data.ticker.length * 0.62), (l.y1 - l.y0 - 3) * 0.8));
+    g.filter((l) => l.x1 - l.x0 >= 14 && l.y1 - l.y0 >= 9).append('text').attr('x', 2).attr('y', (l) => fs(l) + 1)
+      .attr('fill', '#e6edf3').attr('font-size', fs).attr('font-weight', 600).style('pointer-events', 'none').text((l) => l.data.ticker);
+    g.filter((l) => l.x1 - l.x0 > 40 && l.y1 - l.y0 >= 2 * fs(l) + 6).append('text').attr('x', 2).attr('y', (l) => 2 * fs(l) + 3)
+      .attr('fill', '#c9d1d9').attr('font-size', (l) => Math.min(9, fs(l) - 1)).style('pointer-events', 'none').text((l) => T.fmt(l.data.var_dia, 'pct'));
     // quita textos que no caben en su recuadro o franja de sector
-    g.selectAll('text').each(function (l) { if (this.getComputedTextLength() > l.x1 - l.x0 - 6) this.remove(); });
+    g.selectAll('text').each(function (l) { if (this.getComputedTextLength() > l.x1 - l.x0 - 3) this.remove(); });
     svg.selectAll('text.sec-lbl').each(function (s) { if (this.getComputedTextLength() > s.x1 - s.x0 - 6) this.remove(); });
   });
 
@@ -591,10 +595,10 @@
     tb.replaceChildren();
     if (dash.data('operaciones').status !== 'ok') return;
     const rows = opsFiltradas(e);
-    if (!rows.length) { T.vacio(tb, 7, 'Sin operaciones con estos filtros.'); return; }
+    if (!rows.length) { T.vacio(tb, 8, 'Sin operaciones con estos filtros.'); return; }
     rows.forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = [r.fecha, e, r.ticker, r.lado].join(',');
-      T.td(tr, r.fecha, 'fecha'); const l = T.td(tr, r.lado); l.className = r.lado === 'COMPRA' ? 'up' : 'down';
+      T.td(tr, r.fecha, 'fecha'); T.td(tr, r.hora || '16:00 cierre'); const l = T.td(tr, r.lado); l.className = r.lado === 'COMPRA' ? 'up' : 'down';
       T.td(tr, r.ticker, 'txt', 'tk'); T.td(tr, r.acciones, 'num'); T.td(tr, r.precio, 'px'); T.td(tr, r.monto, 'num'); T.signo(T.td(tr, r.pnl_realizado, 'num'), r.pnl_realizado);
       tb.appendChild(tr);
     });
@@ -605,7 +609,7 @@
   document.querySelectorAll('.tt-f-lado').forEach((i) => i.addEventListener('change', () => setF(i.dataset.est, 'lado', i.value)));
   document.querySelectorAll('.tt-csv').forEach((b) => b.addEventListener('click', async () => {
     const e = b.dataset.est; const rows = opsFiltradas(e);
-    const cols = ['fecha', 'estrategia', 'lado', 'ticker', 'acciones', 'precio', 'monto', 'pnl_realizado'];
+    const cols = ['fecha', 'hora', 'estrategia', 'lado', 'ticker', 'acciones', 'precio', 'monto', 'pnl_realizado'];
     const esc = (v) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
     try {

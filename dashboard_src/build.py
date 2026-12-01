@@ -98,7 +98,7 @@ def seccion_estrategia(e, nombre):
         <button type="button" class="tt-btn tt-csv" data-est="{e}">Exportar CSV</button>
       </div></div>
     <div class="tt-tw tt-tw-alta"><table class="tt-t" data-source="operaciones" data-row-key="fecha,estrategia,ticker,lado">
-      <thead><tr><th data-field="fecha">Fecha</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
+      <thead><tr><th data-field="fecha">Fecha</th><th data-field="hora">Hora</th><th data-field="lado">Lado</th><th data-field="ticker">Ticker</th><th data-field="acciones" class="n">Acciones</th><th data-field="precio" class="n">Precio</th><th data-field="monto" class="n">Monto</th><th data-field="pnl_realizado" class="n">P&amp;L realizado</th></tr></thead>
       <tbody data-draw="ops" data-est="{e}"></tbody></table></div>
   </div>
   <div class="tt-card"><h3>Retorno mensual</h3>

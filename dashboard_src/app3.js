@@ -159,10 +159,10 @@
     tb.replaceChildren();
     if (dash.data('operaciones').status !== 'ok') return;
     const rows = opsFiltradas(e);
-    if (!rows.length) { T.vacio(tb, 7, 'Sin operaciones con estos filtros.'); return; }
+    if (!rows.length) { T.vacio(tb, 8, 'Sin operaciones con estos filtros.'); return; }
     rows.forEach((r) => {
       const tr = document.createElement('tr'); tr.dataset.key = [r.fecha, e, r.ticker, r.lado].join(',');
-      T.td(tr, r.fecha, 'fecha'); const l = T.td(tr, r.lado); l.className = r.lado === 'COMPRA' ? 'up' : 'down';
+      T.td(tr, r.fecha, 'fecha'); T.td(tr, r.hora || '16:00 cierre'); const l = T.td(tr, r.lado); l.className = r.lado === 'COMPRA' ? 'up' : 'down';
       T.td(tr, r.ticker, 'txt', 'tk'); T.td(tr, r.acciones, 'num'); T.td(tr, r.precio, 'px'); T.td(tr, r.monto, 'num'); T.signo(T.td(tr, r.pnl_realizado, 'num'), r.pnl_realizado);
       tb.appendChild(tr);
     });
@@ -173,7 +173,7 @@
   document.querySelectorAll('.tt-f-lado').forEach((i) => i.addEventListener('change', () => setF(i.dataset.est, 'lado', i.value)));
   document.querySelectorAll('.tt-csv').forEach((b) => b.addEventListener('click', async () => {
     const e = b.dataset.est; const rows = opsFiltradas(e);
-    const cols = ['fecha', 'estrategia', 'lado', 'ticker', 'acciones', 'precio', 'monto', 'pnl_realizado'];
+    const cols = ['fecha', 'hora', 'estrategia', 'lado', 'ticker', 'acciones', 'precio', 'monto', 'pnl_realizado'];
     const esc = (v) => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
     try {

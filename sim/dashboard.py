@@ -321,6 +321,10 @@ def exportar_estrategias(close, acc, amplio):
     _w(bt_l, "equity_backtest")
     _w(pd.DataFrame(filas_met), "metricas")
     _w(pd.DataFrame(filas_pos), "posiciones")
+    if filas_ops:
+        for o in filas_ops:
+            if not isinstance(o.get("hora"), str):
+                o["hora"] = "16:00 cierre"
     _w(pd.DataFrame(filas_ops).sort_values("fecha", ascending=False, kind="stable") if filas_ops
        else pd.DataFrame(columns=["fecha"]), "operaciones")
     _w(pd.DataFrame(filas_stats), "trade_stats")
