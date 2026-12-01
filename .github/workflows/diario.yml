@@ -48,4 +48,4 @@ jobs:
           git config user.email "simulador-bot@users.noreply.github.com"
           git add state reports data/fundamentales
           git diff --cached --quiet || git commit -m "Paper trading $(date -u +%F)"
-          git push
+          git pull --rebase --autostash -X theirs -q && git push
