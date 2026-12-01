@@ -48,7 +48,9 @@ for k, c in enumerate(combos):
                   "sharpe_hold": ho["sharpe"], "cagr_hold": ho["cagr"], "dd_hold": ho["max_drawdown"]})
     print(k, f"{time.time()-t0:.0f}s", c, f"CAGR {m['cagr']:+.1%} Sh {m['sharpe']:.2f} DD {m['max_drawdown']:.1%} "
           f"train {tr['sharpe']:.2f} hold {ho['sharpe']:.2f}", flush=True)
-df = pd.DataFrame(filas).sort_values("sharpe_train", ascending=False)
+df = pd.DataFrame(filas)
+if len(df):
+    df = df.sort_values("sharpe_train", ascending=False)
 df.to_csv(f"reports/barrido_minervini_{SH}.csv", index=False, float_format="%.4f")
 pd.set_option("display.width", 250)
 print(df.head(25).to_string())

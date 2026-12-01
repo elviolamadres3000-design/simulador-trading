@@ -27,7 +27,7 @@ GRILLAS = {
                   "rs_min": [85, 90], "estrechez": [0.08, 0.10], "fund_min": [2, 3],
                   "vol_ruptura": [1.0, 1.2, 1.5], "dias_sin_avance": [15, 30],
                   "max_bases": [0, 3], "piloto": [0.0, 0.5], "max_distribucion": [0, 5],
-                  "venta_parcial": [0.0, 0.2], "progresivo": [False, True]},
+                  "venta_parcial": [0.0, 0.2], "progresivo": [False, True], "caja_spy": [True, False]},
     "fundamental": {"top_n": [10, 15, 25], "peso_value": [0.3, 0.5, 0.7]},
     "claude": {"top_n": [10, 15, 20], "peso_mom": [0.3, 0.5, 0.7], "lookback_mom": [126, 252],
                "filtro_regimen": [True, False]},

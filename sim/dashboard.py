@@ -21,7 +21,9 @@ EST = ["minervini", "fundamental", "claude", "benchmark"]
 DESCRIPCION = {
     "minervini": "SEPA de Mark Minervini: solo acciones que cumplen los 8 criterios del Trend Template (etapa 2 y fuerza "
                  "relativa alta), con mercado alcista, utilidades creciendo +20% y una base que se estrecha (VCP). Compra en "
-                 "la ruptura con volumen; stop de 7%, breakeven al ganar 3 veces el riesgo y salida si pierde la media de 50 días.",
+                 "la ruptura con volumen (máx. 4 posiciones de 25%, mitad de tamaño tras 2 pérdidas de 3); stop de 7%, vende la "
+                 "mitad a +20% y el resto sale si pierde la media de 50 días. La caja sin usar se estaciona en SPY mientras "
+                 "el mercado esté alcista.",
     "fundamental": "Ordena el S&P 100 por un score de valor (P/E, FCF yield, P/B) y calidad (ROE, margen, deuda) "
                    "y compra las 15 mejores a igual peso. Rebalancea cada ~21 días hábiles.",
     "claude": "Combina momentum 12-1 meses, baja volatilidad y calidad; compra las 15 mejores a igual peso cada mes. "
