@@ -245,6 +245,9 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
                 vendidas.discard(j)
                 ultimos = (ultimos + [precio > ent])[-3:]
                 bitacora.append((cols[j], dias, ent, precio, motivo, idx[i]))
+                if motivo in ("media", "tiempo"):     # se vende al cierre: sin precio intradía
+                    fila[j] = (0.0, np.nan)
+                    continue
                 fila[j] = (0.0, precio)
                 continue
             if A[i, j] >= ent * (1 + 3 * sl):
