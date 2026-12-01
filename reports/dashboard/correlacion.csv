@@ -1,17 +1,17 @@
 a,b,correlacion
-Minervini SEPA,Minervini SEPA,
-Minervini SEPA,Fundamentales (value+quality),
-Minervini SEPA,Claude multifactor,
-Minervini SEPA,Buy & hold SPY,
-Fundamentales (value+quality),Minervini SEPA,
+Minervini SEPA,Minervini SEPA,1
+Minervini SEPA,Fundamentales (value+quality),0.332845
+Minervini SEPA,Claude multifactor,0.602554
+Minervini SEPA,Buy & hold SPY,0.340127
+Fundamentales (value+quality),Minervini SEPA,0.332845
 Fundamentales (value+quality),Fundamentales (value+quality),1
-Fundamentales (value+quality),Claude multifactor,0.657183
-Fundamentales (value+quality),Buy & hold SPY,0.903453
-Claude multifactor,Minervini SEPA,
-Claude multifactor,Fundamentales (value+quality),0.657183
+Fundamentales (value+quality),Claude multifactor,0.591881
+Fundamentales (value+quality),Buy & hold SPY,0.922049
+Claude multifactor,Minervini SEPA,0.602554
+Claude multifactor,Fundamentales (value+quality),0.591881
 Claude multifactor,Claude multifactor,1
-Claude multifactor,Buy & hold SPY,0.626248
-Buy & hold SPY,Minervini SEPA,
-Buy & hold SPY,Fundamentales (value+quality),0.903453
-Buy & hold SPY,Claude multifactor,0.626248
+Claude multifactor,Buy & hold SPY,0.578175
+Buy & hold SPY,Minervini SEPA,0.340127
+Buy & hold SPY,Fundamentales (value+quality),0.922049
+Buy & hold SPY,Claude multifactor,0.578175
 Buy & hold SPY,Buy & hold SPY,1
