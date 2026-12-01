@@ -1,5 +1,4 @@
 estrategia,ticker,sector,acciones,precio_prom,precio,valor,peso,pnl,pnl_pct,dias
-swing,MDT,Healthcare,10.2826,94.7397,94.74,974.172,0.0974219,0.00350203,3.59489e-06,0
 fundamental,AAPL,Technology,1.93056,353.994,354,683.42,0.0683762,0.0123998,1.8144e-05,0
 fundamental,ADBE,Technology,2.8874,226.429,226.43,653.793,0.065412,0.00396085,6.05829e-06,0
 fundamental,AVGO,Technology,1.98727,324.294,324.3,644.472,0.0644794,0.0113656,1.76358e-05,0
