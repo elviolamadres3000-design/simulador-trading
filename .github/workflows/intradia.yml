@@ -7,7 +7,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: simulador
+  group: intradia
   cancel-in-progress: false
 jobs:
   intradia:

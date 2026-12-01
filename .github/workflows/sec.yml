@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: simulador
+  group: sec
   cancel-in-progress: false
 jobs:
   sec:

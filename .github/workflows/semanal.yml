@@ -11,7 +11,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: simulador
+  group: aprendizaje
   cancel-in-progress: false
 
 jobs:
