@@ -2,7 +2,7 @@ modo,estrategia,trades_cerrados,win_rate,ganancia_prom,perdida_prom,profit_facto
 paper,fundamental,0,,,,,,,
 paper,claude,0,,,,,,,
 paper,benchmark,0,,,,,,,
-backtest,minervini,202,0.292079,437.31,-119.491,1.50998,11514.4,-434.606,43.7426
-backtest,fundamental,494,0.894737,33.8804,-9.83527,29.2807,550.906,-95.6114,1096.3
-backtest,claude,525,0.668571,39.4393,-40.5658,1.96123,845.871,-250.804,284.002
+backtest,minervini,239,0.246862,214.503,-81.8125,0.859395,1505.94,-302.282,29.0962
+backtest,fundamental,503,0.87674,40.243,-16.4639,17.3862,561.436,-97.1184,1097
+backtest,claude,535,0.671028,37.86,-39.4864,1.95576,886.837,-253.4,264.464
 backtest,benchmark,0,,,,,,,
