@@ -384,10 +384,13 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
     for o in ordenes:
         if o["estado"].strip() != "ok":
             alertas.append({"nivel": "error", "mensaje": f"Alpaca: falló la orden {o['lado']} {o['ticker']}"})
-    for c in corr[:6]:
+    vistos = set()
+    for c in corr:                      # solo la última corrida terminada de cada workflow
+        if c["estado"] != "completed" or c["workflow"] in vistos:
+            continue
+        vistos.add(c["workflow"])
         if c["resultado"] == "failure":
-            alertas.append({"nivel": "error", "mensaje": f"Falló la corrida «{c['workflow']}» del {c['inicio'][:10]}"})
-            break
+            alertas.append({"nivel": "error", "mensaje": f"Falló la última corrida «{c['workflow']}» ({c['inicio'][:10]})"})
     if sin_datos:
         alertas.append({"nivel": "info", "mensaje": f"Sin datos de precio: {', '.join(sin_datos)}"})
     _w(pd.DataFrame(alertas, columns=["nivel", "mensaje"]), "alertas")
