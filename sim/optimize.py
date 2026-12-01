@@ -69,7 +69,7 @@ def _peores_trades(ops: list, n: int = 5) -> list:
 def optimizar(precios: pd.DataFrame, fund: pd.DataFrame, seed: int = 0) -> dict:
     params = cargar_params()
     corte = precios.index[-HOLDOUT_DIAS]
-    log = [f"\n## {dt.date.today().isoformat()} — re-optimización semanal\n",
+    log = [f"\n## {dt.date.today().isoformat()} — re-optimización diaria\n",
            f"Entrenamiento: {precios.index[0].date()} → {corte.date()} · Holdout: {corte.date()} → {precios.index[-1].date()}\n"]
     rng = random.Random(seed)
     for nombre, grilla in GRILLAS.items():

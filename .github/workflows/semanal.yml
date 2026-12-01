@@ -1,8 +1,9 @@
-name: Backtest y aprendizaje semanal
+name: Backtest y aprendizaje diario
 
 on:
   schedule:
-    - cron: "0 14 * * 6"      # sábados 09:00 Lima
+    - cron: "15 23 * * 1-5"   # L-V 18:15 Lima, después del cierre y del paper diario
+    - cron: "0 14 * * 6"      # sábados 09:00 Lima: además rehace todo el histórico de precios
   workflow_dispatch:
 
 permissions:
@@ -16,12 +17,12 @@ concurrency:
 jobs:
   optimizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
       ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      PRECIOS_COMPLETO: "1"
+      PRECIOS_COMPLETO: ${{ github.event.schedule == '0 14 * * 6' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -453,7 +453,7 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
         {"clave": "generado_en", "valor": ahora.strftime("%Y-%m-%d %H:%M") + " (Lima)"},
         {"clave": "datos_al_cierre", "valor": spy.index[-1].date().isoformat()},
         {"clave": "proxima_diaria", "valor": proxima({0, 1, 2, 3, 4}, 17, 30)},
-        {"clave": "proxima_semanal", "valor": proxima({5}, 9, 0)},
+        {"clave": "proxima_semanal", "valor": proxima({0, 1, 2, 3, 4}, 18, 15)},
         {"clave": "tickers_sin_datos", "valor": ", ".join(sin_datos) or "ninguno"},
         {"clave": "regimen_mercado", "valor": "ALCISTA (SPY > SMA200)" if spy.iloc[-1] > sma else "BAJISTA (SPY < SMA200)"},
         {"clave": "spy_vs_sma200", "valor": f"{spy.iloc[-1] / sma - 1:+.2%}"},
