@@ -20,13 +20,11 @@ print("datos", precios.shape, flush=True)
 
 base = dict(PARAMS["minervini"])
 GRILLA = {
-    "rs_min": [85, 90],
-    "estrechez": [0.08, 0.10],
-    "fund_min": [2, 3],
-    "max_posiciones": [4, 6],
-    "salida_ma": [20, 50],
-    "trailing": [0.0, 0.15],
-    "regimen": ["sma50", "sma200"],
+    "max_bases": [0, 3, 4],
+    "sector_min": [0.0, 0.5],
+    "bono_ipo": [0, 10],
+    "piloto": [0.0, 0.5],
+    "max_distribucion": [0, 5, 6],
 }
 filas = []
 combos = list(itertools.product(*GRILLA.values()))

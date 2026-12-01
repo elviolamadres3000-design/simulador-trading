@@ -102,6 +102,64 @@ def _setup_minervini(precios: pd.DataFrame, p: dict):
     return res
 
 
+_SECTOR_NORM = {"Finance": "Financials", "Technology": "Information Technology",
+                "Basic Materials": "Materials", "Telecommunications": "Communication Services"}
+_CACHE_EXTRA: dict = {}
+
+
+def _extras_minervini(precios: pd.DataFrame, rs: pd.DataFrame):
+    """Conteo de bases en la etapa 2, ranking del sector, edad desde el IPO y días de distribución del SPY."""
+    clave = (id(precios), precios.shape, precios.index[-1])
+    if clave in _CACHE_EXTRA:
+        return _CACHE_EXTRA[clave]
+    acc = precios.drop(columns=[BENCHMARK], errors="ignore")
+    idx, cols = acc.index, acc.columns
+    A = acc.to_numpy()
+    S200 = acc.rolling(200).mean().to_numpy()
+    # bases: cada nuevo máximo tras una corrección >= 12% cuenta una base; se reinicia bajo la SMA200
+    n = len(cols)
+    cuenta, pico, en_base = np.zeros(n), np.full(n, np.nan), np.zeros(n, bool)
+    bases = np.zeros_like(A)
+    for i in range(len(idx)):
+        a = A[i]
+        bajo = ~(a >= S200[i])                       # NaN cuenta como "bajo" (sin historia)
+        cuenta[bajo], pico[bajo], en_base[bajo] = 0, a[bajo], False
+        sube = ~bajo & (a > np.nan_to_num(pico, nan=-1))
+        cuenta[sube & en_base] += 1
+        en_base[sube] = False
+        pico[sube] = a[sube]
+        en_base |= ~bajo & (a <= 0.88 * pico)
+        bases[i] = cuenta
+    bases = pd.DataFrame(bases, index=idx, columns=cols)
+    # liderazgo de sector: mediana del RS de sus acciones, rankeada 0-1 (1 = sector líder)
+    from .config import DATA_DIR
+    try:
+        u = pd.read_csv(DATA_DIR / "universo_amplio.csv").drop_duplicates("ticker").set_index("ticker")["sector"]
+        sector = u.replace(_SECTOR_NORM).reindex(cols).fillna("Otro")
+        med = rs.T.groupby(sector).median().T
+        rank_sec = med.rank(axis=1, pct=True)
+        sec_rank = pd.DataFrame({c: rank_sec[sector[c]] for c in cols}, index=idx) if len(cols) < 50 else \
+            rank_sec.reindex(columns=sector.values).set_axis(cols, axis=1)
+    except FileNotFoundError:
+        sec_rank = pd.DataFrame(1.0, index=idx, columns=cols)
+    # IPO joven: primer precio disponible dentro de los últimos 3 años (y no al inicio de los datos)
+    primero = acc.apply(lambda c: c.first_valid_index())
+    inicio = idx[0] + pd.Timedelta(days=30)
+    joven = pd.DataFrame({c: (idx - primero[c]).days < 3 * 365 if (pd.notna(primero[c]) and primero[c] > inicio)
+                          else np.zeros(len(idx), bool) for c in cols}, index=idx)
+    # días de distribución del SPY (baja >= 0.2% con más volumen que ayer) en las últimas 25 sesiones
+    spy = precios[BENCHMARK]
+    if VOLUMEN is not None and BENCHMARK in VOLUMEN:
+        v = VOLUMEN[BENCHMARK].reindex(idx)
+        dist = ((spy.pct_change() <= -0.002) & (v > v.shift(1))).astype(int).rolling(25).sum()
+    else:
+        dist = pd.Series(0, index=idx)
+    res = (bases, sec_rank, joven, dist)
+    _CACHE_EXTRA.clear()
+    _CACHE_EXTRA[clave] = res
+    return res
+
+
 def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     """SEPA de Mark Minervini (Trade Like a Stock Market Wizard), versión automatizable.
 
@@ -127,6 +185,12 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     ma_sal = acc.rolling(p["salida_ma"]).mean()
     spy = precios[BENCHMARK]
     regimen_ok = (spy > spy.rolling(200 if p["regimen"] == "sma200" else 50).mean()) | (p["regimen"] == "ninguno")
+    bases, sec_rank, joven, dist = _extras_minervini(precios, rs)
+    if p.get("max_distribucion", 0):
+        regimen_ok &= dist < p["max_distribucion"]
+    BASES, SEC, JOV = bases.to_numpy(), sec_rank.to_numpy(), joven.to_numpy()
+    max_bases, sec_min = p.get("max_bases", 0), p.get("sector_min", 0.0)
+    bono_ipo, piloto = p.get("bono_ipo", 0), p.get("piloto", 0.0)
     modo = p.get("fund_modo", "pit")
     FPIT = None
     if modo == "pit":                         # fundamentales históricos de la SEC (sin look-ahead)
@@ -148,6 +212,7 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     px_ejec = np.full_like(pesos, np.nan)
     pcol = {c: j for j, c in enumerate(precios.columns)}
     abiertas: dict[int, list] = {}           # j -> [entrada, stop, dias, pico]
+    completas: set = set()                   # posiciones piloto ya completadas
     tr = p.get("trailing", 0.0)
     bitacora = []                            # (ticker, fecha_ent, fecha_sal, ent, salida, motivo, dias)
     n_pend = np.zeros(len(idx))
@@ -172,11 +237,15 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
                 precio, motivo = A[i, j], "tiempo"
             if precio is not None:
                 del abiertas[j]
+                completas.discard(j)
                 bitacora.append((cols[j], dias, ent, precio, motivo, idx[i]))
                 fila[j] = (0.0, precio)
                 continue
             if A[i, j] >= ent * (1 + 3 * sl):
                 stop = max(stop, ent)                   # breakeven tras ganar 3R
+            if piloto and j not in completas and A[i, j] >= ent * 1.03 and dias <= 10:
+                completas.add(j)                        # la piloto funciona: se completa la posición
+                fila[j] = (w, A[i, j])
             pico = max(pico, A[i, j])
             if tr and pico >= ent * (1 + 2 * sl):       # trailing stop una vez que gana 2R
                 stop = max(stop, pico * (1 - tr))
@@ -193,7 +262,7 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
             stop0 = ent * (1 - sl)
             # si el mismo día tocó el stop, se marca (stop negativo) y se vende al stop en la próxima fila
             abiertas[j] = [ent, -stop0 if Lo[i, j] <= stop0 else stop0, 0, ent]
-            fila[j] = (w, ent)
+            fila[j] = (w * piloto if piloto else w, ent)
         # 3) órdenes para mañana con los setups de hoy (ordenadas por fuerza relativa)
         pend = []
         if i >= 252 and regimen_ok.iloc[i]:
@@ -202,8 +271,11 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
                 js = js[FPIT[i, js]]
             elif idx[i] >= desde_fund:
                 js = js[FOK[js]]
-            js = [j for j in js if j not in abiertas and A[i, j] < PIV[i, j]]
-            pend = [(j, PIV[i, j]) for j in sorted(js, key=lambda j: -RS[i, j])[:2 * p["max_posiciones"]]]
+            js = [j for j in js if j not in abiertas and A[i, j] < PIV[i, j]
+                  and (not max_bases or BASES[i, j] < max_bases)
+                  and (not sec_min or SEC[i, j] >= sec_min)]
+            orden = sorted(js, key=lambda j: -(RS[i, j] + bono_ipo * JOV[i, j]))
+            pend = [(j, PIV[i, j]) for j in orden[:2 * p["max_posiciones"]]]
             n_pend[i] = len(js)
         for j, (wt, px) in fila.items():
             if not np.isnan(wt):
