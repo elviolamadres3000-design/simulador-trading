@@ -70,5 +70,8 @@ def paso_diario(precios: pd.DataFrame, fund: pd.DataFrame, params: dict) -> dict
     eq_hist.sort_index().to_csv(EQ_FILE)
     if nuevas_ops:
         df = pd.DataFrame(nuevas_ops)
-        df.to_csv(OPS_FILE, mode="a", header=not OPS_FILE.exists(), index=False)
+        if OPS_FILE.exists():
+            # reescribe completo: si cambian las columnas (p. ej. "hora"), el encabezado se mantiene consistente
+            df = pd.concat([pd.read_csv(OPS_FILE), df], ignore_index=True)
+        df.to_csv(OPS_FILE, index=False)
     return resumen

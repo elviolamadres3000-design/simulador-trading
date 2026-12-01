@@ -86,7 +86,7 @@ def optimizar(precios: pd.DataFrame, fund: pd.DataFrame, seed: int = 0) -> dict:
         _, ho_new, _ = _evaluar(nombre, mejor, precios, fund, corte)
         adoptar = (ho_new.get("sharpe", -9) > ho_act.get("sharpe", -9) + MARGEN
                    and ho_new.get("max_drawdown", -1) >= ho_act.get("max_drawdown", -1) - 0.05)
-        cambios = {k: (actual[k], mejor[k]) for k in mejor if mejor[k] != actual.get(k)}
+        cambios = {k: (actual.get(k), mejor[k]) for k in mejor if mejor[k] != actual.get(k)}
         log.append(f"\n### {nombre}\n")
         log.append(f"- Actual → Sharpe holdout {ho_act.get('sharpe', 0):.2f}, MaxDD {ho_act.get('max_drawdown', 0):.1%}\n")
         log.append(f"- Candidato (mejor en entrenamiento, Sharpe {mejor_tr:.2f}) → Sharpe holdout "
