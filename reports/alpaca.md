@@ -1,24 +1,22 @@
 # Alpaca paper — estrategia `claude`
 
-Equity de la cuenta: US$ 99,934.80
+Equity de la cuenta: US$ 99,446.59
 
 Órdenes enviadas (se ejecutan en la próxima apertura):
 
 | Lado | Ticker | Monto US$ | Estado |
 |---|---|---:|---|
-| SELL | BTCUSD | 915.50 | ok |
-| BUY | CVX | 6,740.88 | ok |
-| BUY | V | 6,751.63 | ok |
-| BUY | GOOGL | 6,841.41 | ok |
-| BUY | JNJ | 6,460.17 | ok |
-| BUY | LLY | 6,492.36 | ok |
-| BUY | MO | 6,668.93 | ok |
-| BUY | KO | 6,594.41 | ok |
-| BUY | UNP | 6,626.51 | ok |
-| BUY | AAPL | 6,771.15 | ok |
-| BUY | TGT | 7,040.29 | ok |
-| BUY | TXN | 6,304.66 | ok |
-| BUY | SPG | 6,625.86 | ok |
-| BUY | COP | 6,847.82 | ok |
-| BUY | CSCO | 6,659.72 | ok |
-| BUY | XOM | 6,582.08 | ok |
+| SELL | MO | 16.67 | ok |
+| SELL | V | 56.20 | ok |
+| SELL | KO | 99.10 | ok |
+| SELL | JNJ | 18.81 | ok |
+| SELL | TGT | 73.91 | ok |
+| SELL | SPG | 47.96 | ok |
+| SELL | UNP | 50.65 | ok |
+| SELL | AAPL | 165.55 | ok |
+| BUY | COP | 119.81 | ok |
+| BUY | GOOGL | 39.13 | ok |
+| BUY | CSCO | 7.61 | ok |
+| BUY | CVX | 115.06 | ok |
+| BUY | XOM | 81.11 | ok |
+| BUY | TXN | 161.12 | ok |

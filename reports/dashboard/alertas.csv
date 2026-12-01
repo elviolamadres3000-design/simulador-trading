@@ -1,3 +1,5 @@
 nivel,mensaje
+error,Falló la última corrida «Paper trading diario» (2026-12-01)
+error,Falló la última corrida «Backtest y aprendizaje diario» (2026-12-01)
 error,Falló la última corrida «Barrido Minervini» (2026-12-01)
 info,Sin datos de precio: BK

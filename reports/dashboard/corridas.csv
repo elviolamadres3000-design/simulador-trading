@@ -1,7 +1,10 @@
 workflow,inicio,estado,resultado,url
-Backtest y aprendizaje diario,2026-12-01T22:48:13Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46763535443
+Backtest y aprendizaje diario,2026-12-01T23:28:24Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46770088770
+Paper trading diario,2026-12-01T23:28:14Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46770063465
+Paper trading diario,2026-12-01T23:04:30Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46766217525
+Backtest y aprendizaje diario,2026-12-01T22:48:13Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46763535443
 Backtest y aprendizaje diario,2026-12-01T22:45:51Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46763135893
-Dashboard intradía,2026-12-01T22:39:06Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46761963703
+Dashboard intradía,2026-12-01T22:39:06Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46761963703
 Actualizar datos del dashboard,2026-12-01T22:12:06Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46757179704
 Diagnóstico Dip Buying,2026-12-01T22:12:03Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46757172936
 Actualizar datos del dashboard,2026-12-01T21:56:11Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46754328301
@@ -26,6 +29,3 @@ Barrido Minervini,2026-12-01T18:31:40Z,completed,success,https://github.com/elvi
 Actualizar datos del dashboard,2026-12-01T17:39:10Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46705638592
 Barrido Minervini,2026-12-01T17:35:09Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46704854474
 Diagnóstico Minervini,2026-12-01T17:33:01Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46704441146
-Barrido Minervini,2026-12-01T17:28:28Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46703540580
-Barrido Minervini,2026-12-01T17:17:58Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46701485844
-Fundamentales SEC (point-in-time),2026-12-01T16:52:40Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46696470546

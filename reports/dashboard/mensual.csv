@@ -1,10 +1,14 @@
 modo,estrategia,anio,mes,retorno
+paper,minervini,2026,12,0
 paper,fundamental,2026,11,0
-paper,fundamental,2026,12,0.00652692
+paper,fundamental,2026,12,0.00652726
 paper,claude,2026,11,0
-paper,claude,2026,12,0.0028716
+paper,claude,2026,12,0.00287144
+paper,hqdb,2026,12,0
+paper,canasta,2026,12,0
+paper,qqq,2026,12,0
 paper,benchmark,2026,11,0
-paper,benchmark,2026,12,0.00836963
+paper,benchmark,2026,12,0.00836918
 backtest,minervini,2016,11,0
 backtest,minervini,2016,12,-0.0143085
 backtest,minervini,2017,1,0.0130075

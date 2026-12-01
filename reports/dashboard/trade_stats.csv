@@ -1,6 +1,10 @@
 modo,estrategia,trades_cerrados,win_rate,ganancia_prom,perdida_prom,profit_factor,mejor_trade,peor_trade,holding_prom_dias
+paper,minervini,0,,,,,,,
 paper,fundamental,0,,,,,,,
 paper,claude,0,,,,,,,
+paper,hqdb,0,,,,,,,
+paper,canasta,0,,,,,,,
+paper,qqq,0,,,,,,,
 paper,benchmark,0,,,,,,,
 backtest,minervini,351,0.575499,189.963,-145.624,1.76848,1985.03,-1116.2,909.681
 backtest,fundamental,1013,0.730503,42.3236,-57.3409,2.00073,649.927,-568.827,480.954
