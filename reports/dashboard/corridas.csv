@@ -1,5 +1,6 @@
 workflow,inicio,estado,resultado,url
-Actualizar datos del dashboard,2026-12-01T13:57:36Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661960579
+Actualizar datos del dashboard,2026-12-01T14:02:14Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46662832768
+Actualizar datos del dashboard,2026-12-01T13:57:36Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661960579
 Paper trading diario,2026-12-01T13:53:29Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46661201434
 Verificar conexión Alpaca (solo lectura),2026-12-01T13:48:26Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46660270970
 Backtest y aprendizaje semanal,2026-12-01T13:09:13Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46653349287
