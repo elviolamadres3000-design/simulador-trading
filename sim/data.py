@@ -9,7 +9,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from .config import BENCHMARK, DATA_DIR, HISTORIA_AÑOS, UNIVERSO
+from .config import BENCHMARK, DATA_DIR, HISTORIA_AÑOS, UNIVERSO, UNIVERSO_AMPLIO
 
 PRECIOS_FILE = DATA_DIR / "precios.csv"
 VOLUMEN_FILE = DATA_DIR / "volumen.csv"
@@ -26,7 +26,7 @@ CAMPOS_FUND = {
 
 def descargar_precios() -> pd.DataFrame:
     import yfinance as yf
-    tickers = UNIVERSO + [BENCHMARK]
+    tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK})
     inicio = (dt.date.today() - dt.timedelta(days=365 * HISTORIA_AÑOS + 30)).isoformat()
     raw = yf.download(tickers, start=inicio, auto_adjust=True, progress=False, threads=True)
     precios = raw["Close"].dropna(how="all").ffill()
@@ -40,10 +40,10 @@ def cargar_volumen():
     return pd.read_csv(VOLUMEN_FILE, index_col=0, parse_dates=True) if VOLUMEN_FILE.exists() else None
 
 
-def descargar_fundamentales() -> pd.DataFrame:
+def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
     import yfinance as yf
     filas = []
-    for t in UNIVERSO:
+    for t in (tickers if tickers is not None else UNIVERSO):
         try:
             info = yf.Ticker(t).info
             fila = {"ticker": t}
@@ -57,17 +57,26 @@ def descargar_fundamentales() -> pd.DataFrame:
             print(f"[fund] {t}: {e}")
         time.sleep(0.2)
     df = pd.DataFrame(filas).set_index("ticker")
+    if guardar:
+        guardar_fundamentales(df)
+    return df
+
+
+def guardar_fundamentales(df: pd.DataFrame):
     FUND_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(FUND_DIR / f"{dt.date.today().isoformat()}.csv")
-    return df
 
 
 def cargar_precios() -> pd.DataFrame:
     return pd.read_csv(PRECIOS_FILE, index_col=0, parse_dates=True)
 
 
+def precios_de_hoy() -> bool:
+    return PRECIOS_FILE.exists() and dt.date.fromtimestamp(PRECIOS_FILE.stat().st_mtime) == dt.date.today()
+
+
 def cargar_fundamentales() -> pd.DataFrame:
-    archivos = sorted(FUND_DIR.glob("*.csv"))
+    archivos = sorted(FUND_DIR.glob("20*.csv"))
     if not archivos:
         raise FileNotFoundError("No hay snapshots de fundamentales")
     return pd.read_csv(archivos[-1], index_col=0)

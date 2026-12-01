@@ -22,6 +22,11 @@ PYPL QCOM RTX SBUX SCHW SO SPG T TGT TMO TMUS TSLA TXN UBER UNH UNP UPS USB V VZ
 WFC WMT XOM
 """.split()
 
+# Universo amplio para Minervini (S&P 500 + 400 + 600), lo arma tools/universo.py
+_AMPLIO = DATA_DIR / "universo_amplio.csv"
+UNIVERSO_AMPLIO = (sorted(set(__import__("pandas").read_csv(_AMPLIO)["ticker"].dropna()) | set(UNIVERSO))
+                   if _AMPLIO.exists() else list(UNIVERSO))
+
 # Parámetros por defecto (el optimizador los sobrescribe en params.json)
 PARAMS_DEFAULT = {
     "minervini": {"rs_min": 70, "dias_sma200_sube": 21, "base_dias": 40, "prof_max": 0.35,

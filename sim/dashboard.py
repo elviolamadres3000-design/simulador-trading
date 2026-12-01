@@ -57,9 +57,19 @@ def _rsi(s: pd.Series, n=14):
     return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
 
+def _tenencias_extra():
+    extra = set()
+    for f in STATE_DIR.glob("*.json"):
+        try:
+            extra |= set(json.loads(f.read_text()).get("acciones", {}))
+        except Exception:  # noqa: BLE001
+            pass
+    return sorted(extra - set(UNIVERSO) - {BENCHMARK})
+
+
 def descargar_ohlc():
     import yfinance as yf
-    tickers = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES]
+    tickers = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES] + _tenencias_extra()
     raw = yf.download(tickers, period="5y", auto_adjust=True, progress=False, threads=True)
     return raw
 
@@ -103,7 +113,7 @@ def exportar_mercado(raw, fund):
     _w(pd.DataFrame(sec).sort_values("market_cap", ascending=False), "sectores")
 
     # precios para el gráfico: OHLCV diario 1 año + cierre diario 5 años
-    tick_graf = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES]
+    tick_graf = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES] + _tenencias_extra()
     largo, smas = [], {}
     for t in tick_graf:
         if t not in close:
@@ -175,16 +185,20 @@ def _mensual(eq: pd.Series, estrategia, modo):
     return [{"modo": modo, "estrategia": estrategia, "anio": d.year, "mes": d.month, "retorno": v} for d, v in r.items()]
 
 
-def exportar_estrategias(close, acc):
+def exportar_estrategias(close, acc, amplio):
     params = cargar_params()
-    sector = acc.set_index("ticker")["sector"].to_dict()
-    precio = close.ffill().iloc[-1]
+    sector = {}
+    ua = ROOT / "data" / "universo_amplio.csv"
+    if ua.exists():
+        sector = pd.read_csv(ua).set_index("ticker")["sector"].dropna().to_dict()
+    sector.update(acc.set_index("ticker")["sector"].to_dict())
+    precio = amplio.ffill().iloc[-1].combine_first(close.ffill().iloc[-1])
 
     # ---- paper en vivo
     eq = pd.read_csv(STATE_DIR / "equity.csv", index_col=0, parse_dates=True)
     ops_all = pd.read_csv(STATE_DIR / "operaciones.csv") if (STATE_DIR / "operaciones.csv").exists() else pd.DataFrame(
         columns=["fecha", "ticker", "lado", "acciones", "precio", "monto", "estrategia"])
-    spy_px = close[BENCHMARK].reindex(eq.index).ffill()
+    spy_px = amplio[BENCHMARK].reindex(eq.index).ffill()
     spy_eq = spy_px / spy_px.iloc[0]
 
     filas_eq, filas_met, filas_pos, filas_ops, filas_stats, filas_mens, filas_sen, filas_earn = [], [], [], [], [], [], [], []
@@ -237,7 +251,7 @@ def exportar_estrategias(close, acc):
     # ---- backtest 6 años (mismos parámetros vigentes)
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
-    px_bt = close[[c for c in UNIVERSO + [BENCHMARK] if c in close]].dropna(how="all").iloc[-252 * 6:]
+    px_bt = amplio.dropna(how="all").iloc[-252 * 6:]
     curvas = {}
     for e in EST:
         eq_bt, ops_bt, _, _ = simular(px_bt, ESTRATEGIAS[e](px_bt, fund, params[e]))
@@ -410,10 +424,13 @@ def exportar():
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
     raw = descargar_ohlc()
-    from . import strategies
-    strategies.VOLUMEN = raw["Volume"].loc[raw["Close"][BENCHMARK].dropna().index]
+    from . import data as _data, strategies
+    if not _data.precios_de_hoy():
+        _data.descargar_precios()
+    amplio = _data.cargar_precios()
+    strategies.VOLUMEN = _data.cargar_volumen()
     acc, sin_datos, close = exportar_mercado(raw, fund)
-    mets, eq = exportar_estrategias(close, acc)
+    mets, eq = exportar_estrategias(close, acc, amplio)
     exportar_aprendizaje()
     ordenes = exportar_alpaca(eq)
     exportar_sistema(sin_datos, mets, close, ordenes)

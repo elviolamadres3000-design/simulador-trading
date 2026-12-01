@@ -25,8 +25,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Refrescar fundamentales (sector, nombre, earnings)
-        run: python -c "from sim.data import descargar_fundamentales; descargar_fundamentales()"
+      - name: Bajar precios y fundamentales (incluye candidatos Minervini)
+        run: python -c "import run; run.obtener_datos(False)"
       - name: Exportar datos del dashboard
         run: python run.py dashboard
       - name: Guardar resultados

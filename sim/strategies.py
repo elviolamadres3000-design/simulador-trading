@@ -7,7 +7,7 @@ La suma de pesos <= 1; lo que falta queda en caja.
 import numpy as np
 import pandas as pd
 
-from .config import BENCHMARK
+from .config import BENCHMARK, UNIVERSO
 
 
 def _rsi(precios: pd.DataFrame, n: int) -> pd.DataFrame:
@@ -175,6 +175,29 @@ def benchmark(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     return pesos
 
 
-ESTRATEGIAS = {"minervini": minervini, "fundamental": fundamental, "claude": claude, "benchmark": benchmark}
+def _solo_sp100(fn):
+    """Las estrategias originales operan solo sobre el S&P 100 aunque los precios traigan el universo amplio."""
+    def envuelta(precios, fund, p):
+        cols = [c for c in precios.columns if c in _SP100]
+        return fn(precios[cols], fund, p).reindex(columns=precios.columns)
+    envuelta.__name__ = fn.__name__
+    return envuelta
+
+
+_SP100 = set(UNIVERSO) | {BENCHMARK}
+
+
+def candidatos_minervini(precios: pd.DataFrame, dias: int = 5) -> list[str]:
+    """Tickers que cumplen la parte de precio del Trend Template en los últimos `dias` (para pedir sus fundamentales)."""
+    acc = precios.drop(columns=[BENCHMARK], errors="ignore").iloc[-300:]
+    sma50, sma150, sma200 = (acc.rolling(n).mean() for n in (50, 150, 200))
+    hi52, lo52 = acc.rolling(252, min_periods=200).max(), acc.rolling(252, min_periods=200).min()
+    ok = ((acc > sma150) & (acc > sma200) & (sma150 > sma200) & (sma50 > sma150) & (acc > sma50)
+          & (acc >= 1.3 * lo52) & (acc >= 0.75 * hi52))
+    return list(ok.iloc[-dias:].any()[lambda x: x].index)
+
+
+ESTRATEGIAS = {"minervini": minervini, "fundamental": _solo_sp100(fundamental), "claude": _solo_sp100(claude),
+               "benchmark": benchmark}
 NOMBRES = {"minervini": "Minervini SEPA", "fundamental": "Fundamentales (value+quality)",
            "claude": "Claude multifactor", "benchmark": "Buy & hold SPY"}

@@ -31,10 +31,16 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
         except FileNotFoundError:
             pass                       # primera vez: no hay snapshot, se descarga
     try:
-        fund = data.descargar_fundamentales()
+        fund = data.descargar_fundamentales(guardar=False)
     except Exception as e:  # noqa: BLE001
         print(f"[fund] falló la descarga, uso último snapshot: {e}")
-        fund = data.cargar_fundamentales()
+        return precios, data.cargar_fundamentales()
+    # Minervini opera en el universo amplio: fundamentales solo de sus candidatos (cumplen el Trend Template)
+    extra = [t for t in strategies.candidatos_minervini(precios) if t not in fund.index]
+    print(f"[fund] candidatos Minervini fuera del S&P 100: {len(extra)}")
+    if extra:
+        fund = pd.concat([fund, data.descargar_fundamentales(extra, guardar=False)])
+    data.guardar_fundamentales(fund)
     return precios, fund
 
 
