@@ -25,6 +25,7 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
     precios = data.descargar_precios()
     from sim import strategies
     strategies.VOLUMEN = data.cargar_volumen()
+    strategies.OHLC = data.cargar_ohlc()
     if not fund_fresco:
         try:
             return precios, data.cargar_fundamentales()
@@ -36,10 +37,14 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
         print(f"[fund] falló la descarga, uso último snapshot: {e}")
         return precios, data.cargar_fundamentales()
     # Minervini opera en el universo amplio: fundamentales solo de sus candidatos (cumplen el Trend Template)
-    extra = [t for t in strategies.candidatos_minervini(precios) if t not in fund.index]
-    print(f"[fund] candidatos Minervini fuera del S&P 100: {len(extra)}")
+    cand = strategies.candidatos_minervini(precios)
+    extra = [t for t in cand if t not in fund.index]
+    print(f"[fund] candidatos Minervini: {len(cand)} ({len(extra)} fuera del S&P 100)")
     if extra:
         fund = pd.concat([fund, data.descargar_fundamentales(extra, guardar=False)])
+    if cand:
+        mas = data.fundamentales_minervini(cand)
+        fund = fund.join(mas, how="left") if len(mas.columns) else fund
     data.guardar_fundamentales(fund)
     return precios, fund
 

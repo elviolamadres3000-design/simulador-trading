@@ -35,6 +35,7 @@ def paso_diario(precios: pd.DataFrame, fund: pd.DataFrame, params: dict) -> dict
             hoy = precios.index[-1]
             fechas = precios.index[precios.index >= hoy]
             pw = pesos.loc[fechas].copy()
+            pw.attrs = {}                   # la entrada inicial es al cierre
             # Cartera objetivo vigente = la que tendría la estrategia hoy según su historia
             eq_h, _, sh_h, _ = simular(precios, pesos)
             px_hoy = precios.loc[hoy].fillna(0)
@@ -47,6 +48,7 @@ def paso_diario(precios: pd.DataFrame, fund: pd.DataFrame, params: dict) -> dict
                 resumen[nombre] = {"sin_cambios": True}
                 continue
             pw = pesos.loc[fechas]
+            pw.attrs = dict(pesos.attrs)
             acciones, caja = pd.Series(st["acciones"], dtype=float), st["caja"]
         eq, ops, acc_fin, caja_fin = simular(precios.loc[fechas], pw, acciones_ini=acciones, caja_ini=caja)
         for o in ops:

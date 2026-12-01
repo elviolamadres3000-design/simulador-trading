@@ -429,6 +429,7 @@ def exportar():
         _data.descargar_precios()
     amplio = _data.cargar_precios()
     strategies.VOLUMEN = _data.cargar_volumen()
+    strategies.OHLC = _data.cargar_ohlc()
     acc, sin_datos, close = exportar_mercado(raw, fund)
     mets, eq = exportar_estrategias(close, acc, amplio)
     exportar_aprendizaje()

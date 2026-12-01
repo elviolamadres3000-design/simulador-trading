@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 data/precios.csv
 data/volumen.csv
+data/*.parquet

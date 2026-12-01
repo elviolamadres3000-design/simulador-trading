@@ -16,6 +16,8 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
     equity, ops = [], []
     P = precios.to_numpy()
     W = pesos.reindex(index=precios.index, columns=cols).to_numpy()
+    pe = pesos.attrs.get("px_ejec")                 # precio de ejecución intradía (opcional)
+    PE = pe.reindex(index=precios.index, columns=cols).to_numpy() if pe is not None else None
     sh = acciones.to_numpy().copy()
     for i, fecha in enumerate(precios.index):
         px = np.nan_to_num(P[i])
@@ -25,6 +27,8 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
             mantener = np.isnan(fila)       # NaN dentro de una fila = no tocar esa posición
             objetivo = np.nan_to_num(fila)
             objetivo[px == 0] = 0.0
+            if PE is not None:              # operaciones a precio intradía donde lo haya
+                px = np.where(np.isnan(PE[i]), px, PE[i])
             sh_obj = np.where(px > 0, objetivo * valor * (1 - 2 * COSTO_TRANSACCION) / np.where(px > 0, px, 1), 0.0)
             sh_obj[mantener] = sh[mantener]
             delta = sh_obj - sh
@@ -40,7 +44,7 @@ def simular(precios: pd.DataFrame, pesos: pd.DataFrame, capital: float = CAPITAL
                                 "acciones": round(float(abs(delta[j])), 4),
                                 "precio": round(float(px[j]), 2),
                                 "monto": round(float(negociado[j]), 2)})
-            valor = caja + float(sh @ px)
+            valor = caja + float(sh @ np.nan_to_num(P[i]))
         equity.append(valor)
     return (pd.Series(equity, index=precios.index, name="equity"), ops,
             pd.Series(sh, index=cols), caja)

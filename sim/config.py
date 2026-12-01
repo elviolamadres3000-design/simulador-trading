@@ -29,9 +29,10 @@ UNIVERSO_AMPLIO = (sorted(set(__import__("pandas").read_csv(_AMPLIO)["ticker"].d
 
 # Parámetros por defecto (el optimizador los sobrescribe en params.json)
 PARAMS_DEFAULT = {
-    "minervini": {"rs_min": 70, "dias_sma200_sube": 21, "base_dias": 40, "prof_max": 0.35,
-                  "estrechez": 0.10, "vol_ruptura": 1.4, "eps_min": 0.20, "stop_loss": 0.07,
-                  "max_posiciones": 6},
+    "minervini": {"rs_min": 70, "estrechez": 0.10, "prof_max": 0.35, "precio_min": 10, "liquidez_min": 5e6,
+                  "eps_min": 0.20, "fund_min": 3, "vol_ruptura": 1.2, "max_persecucion": 0.05,
+                  "stop_loss": 0.07, "objetivo": 0.0, "salida_ma": 50, "dias_sin_avance": 15,
+                  "regimen": "sma200", "max_posiciones": 6},
     "fundamental": {"top_n": 15, "peso_value": 0.5, "rebalanceo_dias": 21},
     "claude": {"lookback_mom": 252, "skip_mom": 21, "lookback_vol": 63, "top_n": 15,
                "peso_mom": 0.5, "peso_lowvol": 0.25, "peso_calidad": 0.25,

@@ -30,88 +30,169 @@ def _fechas_rebalanceo(index, cada: int):
 
 # ---------------- 1. Minervini SEPA ----------------
 VOLUMEN: pd.DataFrame | None = None   # volumen diario (lo carga run.py / dashboard.py)
+OHLC: dict = {}                       # {"Open": df, "High": df, "Low": df} del universo amplio
+_CACHE: dict = {}
 
 
-def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
-    """SEPA de Mark Minervini (Trade Like a Stock Market Wizard), versión automatizable.
+def score_fundamental_minervini(fund: pd.DataFrame | None, cols, eps_min: float) -> pd.DataFrame:
+    """Puntaje 0-5 del capítulo 7-8: EPS >= eps_min (obligatorio), ventas >= 10%, aceleración de EPS,
+    sorpresa positiva y margen neto mayor que hace un año."""
+    out = pd.DataFrame(index=cols)
+    if fund is None or "crec_utilidades" not in fund:
+        out["ok_eps"], out["score"] = False, 0
+        return out
+    f = fund.reindex(cols)
+    num = lambda c: pd.to_numeric(f[c], errors="coerce") if c in f else pd.Series(np.nan, index=cols)
+    out["ok_eps"] = num("crec_utilidades") >= eps_min
+    out["score"] = (out["ok_eps"].astype(int) + (num("crec_ventas") >= 0.10).astype(int)
+                    + (num("eps_acelera") > 0).astype(int) + (num("sorpresa") > 0).astype(int)
+                    + (num("margen_sube") > 0).astype(int))
+    return out
 
-    Entrada (todas a la vez):
-      - Trend Template completo (8 criterios) con fuerza relativa tipo IBD >= rs_min.
-      - Régimen: SPY sobre su SMA200 (no abre posiciones en mercado bajista).
-      - Base tipo VCP: base de `base_dias` con corrección <= prof_max, último tramo de 10 días
-        con rango <= estrechez, volatilidad de los últimos 10 días menor que la de los 30 previos
-        y volumen seco (promedio 10d < promedio 50d).
-      - Ruptura: cierre por encima del máximo de la base con volumen >= vol_ruptura x promedio 50d.
-      - Fundamentales: EPS trimestral interanual >= eps_min y ventas creciendo. Solo se exige en los
-        últimos 63 días de la serie (cuando el snapshot de fundamentales es válido) para no meter
-        look-ahead en el backtest.
-    Salida: stop inicial stop_loss bajo la entrada; stop a breakeven cuando gana 3x el riesgo;
-      salida si cierra bajo la SMA50. Máximo max_posiciones a igual peso.
-    """
+
+def _setup_minervini(precios: pd.DataFrame, p: dict):
+    """Señales de setup (independientes de los parámetros de salida), cacheadas para el optimizador."""
+    clave = (id(precios), precios.shape, precios.index[-1], p["rs_min"], p["estrechez"], p["prof_max"],
+             p["precio_min"], p["liquidez_min"])
+    if clave in _CACHE:
+        return _CACHE[clave]
     acc = precios.drop(columns=[BENCHMARK], errors="ignore")
-    vol = VOLUMEN.reindex(index=acc.index, columns=acc.columns) if VOLUMEN is not None else None
+    idx, cols = acc.index, acc.columns
+    vol = VOLUMEN.reindex(index=idx, columns=cols) if VOLUMEN is not None else None
+    high = OHLC["High"].reindex(index=idx, columns=cols) if "High" in OHLC else acc
     sma50, sma150, sma200 = (acc.rolling(n).mean() for n in (50, 150, 200))
     hi52 = acc.rolling(252, min_periods=200).max()
     lo52 = acc.rolling(252, min_periods=200).min()
     fuerza = (0.4 * acc.pct_change(63) + 0.2 * acc.pct_change(126)
               + 0.2 * acc.pct_change(189) + 0.2 * acc.pct_change(252))
     rs = fuerza.rank(axis=1, pct=True) * 100
-    template = ((acc > sma150) & (acc > sma200) & (sma150 > sma200)
-                & (sma200 > sma200.shift(p["dias_sma200_sube"])) & (sma50 > sma150) & (sma50 > sma200)
-                & (acc > sma50) & (acc >= 1.3 * lo52) & (acc >= 0.75 * hi52) & (rs >= p["rs_min"]))
-    prev = acc.shift(1)
-    pivote = prev.rolling(p["base_dias"]).max()
-    prof = (pivote - prev.rolling(p["base_dias"]).min()) / pivote
-    tramo_max, tramo_min = prev.rolling(10).max(), prev.rolling(10).min()
-    estrecho = (tramo_max - tramo_min) / tramo_max <= p["estrechez"]
-    ret = acc.pct_change()
-    contrae = ret.shift(1).rolling(10).std() < ret.shift(11).rolling(30).std()
-    setup = template & (prof <= p["prof_max"]) & estrecho & contrae & (acc > pivote)
+    # Trend Template (los 8 criterios)
+    template = ((acc > sma150) & (acc > sma200) & (sma150 > sma200) & (sma200 > sma200.shift(21))
+                & (sma50 > sma150) & (sma50 > sma200) & (acc > sma50)
+                & (acc >= 1.3 * lo52) & (acc >= 0.75 * hi52) & (rs >= p["rs_min"]))
+    # liquidez: precio mínimo y volumen en dólares (50 días)
+    liquido = acc >= p["precio_min"]
+    v50 = None
     if vol is not None:
-        v50 = vol.shift(1).rolling(50).mean()
-        setup &= (vol >= p["vol_ruptura"] * v50) & (vol.shift(1).rolling(10).mean() < v50)
+        v50 = vol.rolling(50).mean()
+        liquido &= (acc * vol).rolling(50).mean() >= p["liquidez_min"]
+    # VCP: base de 5, 9 o 18 semanas dividida en 3 tramos; cada tramo corrige menos que el anterior,
+    # el último es estrecho, con volumen seco, y el pivote está cerca del máximo de la base.
+    setup = pd.DataFrame(False, index=idx, columns=cols)
+    pivote = pd.DataFrame(np.nan, index=idx, columns=cols)
+    for L in (90, 45, 24):                      # el más corto que valga gana (se escribe al final)
+        seg = L // 3
+        rng = []
+        for k in (2, 1, 0):
+            mx = acc.shift(k * seg).rolling(seg).max()
+            mn = acc.shift(k * seg).rolling(seg).min()
+            rng.append((mx - mn) / mx)
+        d1, d2, d3 = rng
+        ok = ((d1 >= 0.08) & (d1 <= p["prof_max"]) & (d2 <= 0.8 * d1) & (d3 <= 0.8 * d2) & (d3 <= p["estrechez"]))
+        piv = high.rolling(seg).max()
+        ok &= piv >= 0.95 * high.rolling(L).max()
+        if v50 is not None:
+            ok &= vol.rolling(seg).mean() < v50
+        setup = setup | ok
+        pivote = pivote.mask(ok, piv)
+    setup &= template & liquido
+    res = (setup, pivote, rs, v50)
+    _CACHE.clear()
+    _CACHE[clave] = res
+    return res
+
+
+def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
+    """SEPA de Mark Minervini (Trade Like a Stock Market Wizard), versión automatizable.
+
+    Setup al cierre del día t: Trend Template completo + RS >= rs_min, liquidez (precio y US$ negociado),
+      base VCP (3 contracciones decrecientes, la última <= estrechez, volumen seco) y fundamentales
+      (EPS >= eps_min obligatorio y puntaje >= fund_min de 5; solo en los últimos 63 días, cuando el
+      snapshot de fundamentales es válido, para no meter look-ahead).
+    Entrada el día t+1 (orden buy-stop en el pivote): compra si el máximo supera el pivote, a
+      max(apertura, pivote); no persigue si abre más de max_persecucion por encima; exige volumen del día
+      >= vol_ruptura x promedio 50d. Solo con mercado en régimen permitido (SPY sobre su SMA 200 o 50).
+    Salida: stop intradía stop_loss bajo la entrada; stop a breakeven tras ganar 3x el riesgo; objetivo
+      opcional (venta límite); salida al cierre bajo la SMA salida_ma; salida si tras dias_sin_avance
+      sigue en pérdida. Máximo max_posiciones a igual peso.
+    Devuelve pesos con pesos.attrs["px_ejec"] = precio de ejecución de cada operación.
+    """
+    setup, pivote, rs, v50 = _setup_minervini(precios, p)
+    acc = precios.drop(columns=[BENCHMARK], errors="ignore")
+    idx, cols = acc.index, acc.columns
+    opn = OHLC["Open"].reindex(index=idx, columns=cols) if "Open" in OHLC else acc
+    high = OHLC["High"].reindex(index=idx, columns=cols) if "High" in OHLC else acc
+    low = OHLC["Low"].reindex(index=idx, columns=cols) if "Low" in OHLC else acc
+    vol = VOLUMEN.reindex(index=idx, columns=cols) if VOLUMEN is not None else None
+    ma_sal = acc.rolling(p["salida_ma"]).mean()
     spy = precios[BENCHMARK]
-    regimen_ok = spy > spy.rolling(200).mean()
+    regimen_ok = spy > spy.rolling(200 if p["regimen"] == "sma200" else 50).mean()
+    fs = score_fundamental_minervini(fund, cols, p["eps_min"])
+    fund_ok = fs["ok_eps"] & (fs["score"] >= p["fund_min"])
+    desde_fund = idx[max(0, len(idx) - 63)]
 
-    # filtro fundamental (solo en el tramo reciente)
-    fund_ok = pd.Series(True, index=acc.columns)
-    if fund is not None and "crec_utilidades" in fund:
-        eps = pd.to_numeric(fund["crec_utilidades"], errors="coerce").reindex(acc.columns)
-        ventas = pd.to_numeric(fund.get("crec_ventas"), errors="coerce").reindex(acc.columns)
-        fund_ok = (eps >= p["eps_min"]) & (ventas > 0)
-    desde_fund = acc.index[max(0, len(acc.index) - 63)]
-
-    pesos = pd.DataFrame(np.nan, index=acc.index, columns=precios.columns)
-    abiertas: dict[str, list[float]] = {}     # ticker -> [entrada, stop]
-    w = 1.0 / p["max_posiciones"]
-    sl = p["stop_loss"]
-    for i, fecha in enumerate(acc.index):
-        if i < 252:
-            continue
-        px, s50 = acc.iloc[i], sma50.iloc[i]
-        salen, entran = [], []
-        for t, (entrada, stop) in list(abiertas.items()):
-            if px[t] >= entrada * (1 + 3 * sl):
-                stop = max(stop, entrada)                 # breakeven tras ganar 3R
-                abiertas[t][1] = stop
-            if np.isnan(px[t]) or px[t] <= stop or px[t] < s50[t]:
-                del abiertas[t]
-                salen.append(t)
-        cupos = p["max_posiciones"] - len(abiertas)
-        if cupos > 0 and regimen_ok.iloc[i]:
-            cand = setup.iloc[i]
-            cand = cand[cand].index.difference(list(abiertas))
-            if fecha >= desde_fund:
-                cand = [t for t in cand if fund_ok.get(t, False)]
-            for t in rs.iloc[i].reindex(cand).sort_values(ascending=False).index[:cupos]:
-                abiertas[t] = [px[t], px[t] * (1 - sl)]
-                entran.append(t)
-        if salen or entran:
-            fila = pd.Series(np.nan, index=precios.columns)
-            fila[salen] = 0.0
-            fila[entran] = w
-            pesos.loc[fecha] = fila
-    return pesos
+    A, O, H, Lo = acc.to_numpy(), opn.to_numpy(), high.to_numpy(), low.to_numpy()
+    MA, PIV, SET = ma_sal.to_numpy(), pivote.to_numpy(), setup.to_numpy()
+    VOL = vol.to_numpy() if vol is not None else None
+    V50 = v50.to_numpy() if v50 is not None else None
+    RS = rs.to_numpy()
+    FOK = fund_ok.reindex(cols).fillna(False).to_numpy()
+    col_i = {c: j for j, c in enumerate(cols)}
+    pesos = np.full((len(idx), len(precios.columns)), np.nan)
+    px_ejec = np.full_like(pesos, np.nan)
+    pcol = {c: j for j, c in enumerate(precios.columns)}
+    abiertas: dict[int, list] = {}           # j -> [entrada, stop, dias]
+    w, sl = 1.0 / p["max_posiciones"], p["stop_loss"]
+    pend: list[tuple[int, float]] = []       # órdenes buy-stop para hoy (j, pivote)
+    for i in range(len(idx)):
+        fila = {}
+        # 1) salidas intradía (stop, objetivo) y al cierre (media, tiempo)
+        for j, (ent, stop, dias) in list(abiertas.items()):
+            dias += 1
+            precio = None
+            if dias == 1 and stop < 0:                     # tocó el stop el mismo día de la compra
+                precio = -stop                              # se registra hoy al precio del stop
+            elif not np.isnan(Lo[i, j]) and Lo[i, j] <= stop:
+                precio = min(O[i, j], stop) if not np.isnan(O[i, j]) else stop
+            elif p["objetivo"] and H[i, j] >= ent * (1 + p["objetivo"]):
+                precio = max(O[i, j], ent * (1 + p["objetivo"]))
+            elif A[i, j] < MA[i, j] or (dias >= p["dias_sin_avance"] and A[i, j] < ent) or np.isnan(A[i, j]):
+                precio = A[i, j]
+            if precio is not None:
+                del abiertas[j]
+                fila[j] = (0.0, precio)
+                continue
+            if A[i, j] >= ent * (1 + 3 * sl):
+                stop = max(stop, ent)                   # breakeven tras ganar 3R
+            abiertas[j] = [ent, stop, dias]
+        # 2) entradas: órdenes buy-stop colocadas ayer
+        for j, piv in pend:
+            if len(abiertas) >= p["max_posiciones"] or j in abiertas or j in fila:
+                continue
+            if np.isnan(H[i, j]) or H[i, j] < piv or O[i, j] > piv * (1 + p["max_persecucion"]):
+                continue
+            if VOL is not None and not (VOL[i, j] >= p["vol_ruptura"] * V50[i - 1, j]):
+                continue
+            ent = min(max(O[i, j], piv), H[i, j])
+            stop0 = ent * (1 - sl)
+            # si el mismo día tocó el stop, se marca (stop negativo) y se vende al stop en la próxima fila
+            abiertas[j] = [ent, -stop0 if Lo[i, j] <= stop0 else stop0, 0]
+            fila[j] = (w, ent)
+        # 3) órdenes para mañana con los setups de hoy (ordenadas por fuerza relativa)
+        pend = []
+        if i >= 252 and regimen_ok.iloc[i]:
+            js = np.where(SET[i])[0]
+            if idx[i] >= desde_fund:
+                js = js[FOK[js]]
+            js = [j for j in js if j not in abiertas and A[i, j] < PIV[i, j]]
+            pend = [(j, PIV[i, j]) for j in sorted(js, key=lambda j: -RS[i, j])[:2 * p["max_posiciones"]]]
+        for j, (wt, px) in fila.items():
+            if not np.isnan(wt):
+                pesos[i, pcol[cols[j]]] = wt
+                px_ejec[i, pcol[cols[j]]] = px
+    out = pd.DataFrame(pesos, index=idx, columns=precios.columns)
+    out.attrs["px_ejec"] = pd.DataFrame(px_ejec, index=idx, columns=precios.columns)
+    return out
 
 
 # ---------------- 2. Fundamentales (value + quality) ----------------
@@ -194,6 +275,10 @@ def candidatos_minervini(precios: pd.DataFrame, dias: int = 5) -> list[str]:
     hi52, lo52 = acc.rolling(252, min_periods=200).max(), acc.rolling(252, min_periods=200).min()
     ok = ((acc > sma150) & (acc > sma200) & (sma150 > sma200) & (sma50 > sma150) & (acc > sma50)
           & (acc >= 1.3 * lo52) & (acc >= 0.75 * hi52))
+    if VOLUMEN is not None:
+        v = VOLUMEN.reindex(index=acc.index, columns=acc.columns)
+        ok &= (acc >= 10) & ((acc * v).rolling(50).mean() >= 5e6)
+    ok &= acc >= 0.85 * hi52                      # cerca de máximos: donde se forman las bases
     return list(ok.iloc[-dias:].any()[lambda x: x].index)
 
 

@@ -11,8 +11,9 @@ import pandas as pd
 
 from .config import BENCHMARK, DATA_DIR, HISTORIA_AÑOS, UNIVERSO, UNIVERSO_AMPLIO
 
-PRECIOS_FILE = DATA_DIR / "precios.csv"
-VOLUMEN_FILE = DATA_DIR / "volumen.csv"
+PRECIOS_FILE = DATA_DIR / "precios.parquet"
+VOLUMEN_FILE = DATA_DIR / "volumen.parquet"
+OHLC_FILES = {k: DATA_DIR / f"{k.lower()}.parquet" for k in ("Open", "High", "Low")}
 FUND_DIR = DATA_DIR / "fundamentales"
 
 CAMPOS_FUND = {
@@ -29,15 +30,23 @@ def descargar_precios() -> pd.DataFrame:
     tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK})
     inicio = (dt.date.today() - dt.timedelta(days=365 * HISTORIA_AÑOS + 30)).isoformat()
     raw = yf.download(tickers, start=inicio, auto_adjust=True, progress=False, threads=True)
-    precios = raw["Close"].dropna(how="all").ffill()
+    habiles = raw["Close"][BENCHMARK].dropna().index          # solo días hábiles de NY
+    precios = raw["Close"].loc[habiles].dropna(axis=1, how="all").ffill()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    precios.to_csv(PRECIOS_FILE)
-    raw["Volume"].reindex(precios.index).to_csv(VOLUMEN_FILE)
+    precios.to_parquet(PRECIOS_FILE)
+    raw["Volume"].reindex(index=precios.index, columns=precios.columns).to_parquet(VOLUMEN_FILE)
+    for k, f in OHLC_FILES.items():
+        raw[k].reindex(index=precios.index, columns=precios.columns).to_parquet(f)
+    print(f"[precios] {precios.shape[1]} tickers, {len(precios)} días")
     return precios
 
 
 def cargar_volumen():
-    return pd.read_csv(VOLUMEN_FILE, index_col=0, parse_dates=True) if VOLUMEN_FILE.exists() else None
+    return pd.read_parquet(VOLUMEN_FILE) if VOLUMEN_FILE.exists() else None
+
+
+def cargar_ohlc() -> dict:
+    return {k: pd.read_parquet(f) for k, f in OHLC_FILES.items() if f.exists()}
 
 
 def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
@@ -62,13 +71,43 @@ def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
     return df
 
 
+def fundamentales_minervini(tickers) -> pd.DataFrame:
+    """Datos extra del capítulo 7-8 para los candidatos: aceleración de EPS, sorpresa y margen vs. hace un año."""
+    import yfinance as yf
+    filas = []
+    for t in tickers:
+        fila = {"ticker": t}
+        try:
+            tk = yf.Ticker(t)
+            q = tk.quarterly_income_stmt
+            if q is not None and not q.empty:
+                q = q.loc[:, sorted(q.columns, reverse=True)]
+                fila_eps = next((r for r in ("Diluted EPS", "Basic EPS", "Net Income") if r in q.index), None)
+                if fila_eps and q.shape[1] >= 6:
+                    e = q.loc[fila_eps].astype(float)
+                    g0 = e.iloc[0] / abs(e.iloc[4]) - 1 if e.iloc[4] else np.nan
+                    g1 = e.iloc[1] / abs(e.iloc[5]) - 1 if e.iloc[5] else np.nan
+                    fila["eps_acelera"] = float(g0 > g1) if not (np.isnan(g0) or np.isnan(g1)) else np.nan
+                if {"Net Income", "Total Revenue"} <= set(q.index) and q.shape[1] >= 5:
+                    m = (q.loc["Net Income"].astype(float) / q.loc["Total Revenue"].astype(float))
+                    fila["margen_sube"] = float(m.iloc[0] > m.iloc[4])
+            h = tk.earnings_history
+            if h is not None and len(h) and "surprisePercent" in h:
+                fila["sorpresa"] = float(pd.to_numeric(h["surprisePercent"], errors="coerce").dropna().iloc[-1])
+        except Exception as e:  # noqa: BLE001
+            print(f"[fund+] {t}: {e}")
+        filas.append(fila)
+        time.sleep(0.15)
+    return pd.DataFrame(filas).set_index("ticker")
+
+
 def guardar_fundamentales(df: pd.DataFrame):
     FUND_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(FUND_DIR / f"{dt.date.today().isoformat()}.csv")
 
 
 def cargar_precios() -> pd.DataFrame:
-    return pd.read_csv(PRECIOS_FILE, index_col=0, parse_dates=True)
+    return pd.read_parquet(PRECIOS_FILE)
 
 
 def precios_de_hoy() -> bool:
@@ -105,4 +144,7 @@ def datos_sinteticos(seed: int = 7, años: int = 6):
     volumen *= 1 + 2 * (precios.pct_change().abs() > 0.02)        # más volumen en días de movimiento fuerte
     from . import strategies
     strategies.VOLUMEN = volumen
+    ruido = pd.DataFrame(np.abs(rng.normal(0, 0.008, precios.shape)), index=precios.index, columns=precios.columns)
+    strategies.OHLC = {"Open": precios.shift(1).fillna(precios) * (1 + rng.normal(0, 0.003, precios.shape)),
+                       "High": precios * (1 + ruido), "Low": precios * (1 - ruido)}
     return precios, fund
