@@ -21,12 +21,19 @@ jobs:
       ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
       ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PRECIOS_COMPLETO: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - name: Caché de precios
+        uses: actions/cache@v4
+        with:
+          path: data/*.parquet
+          key: precios-${{ github.run_id }}
+          restore-keys: precios-
       - run: pip install -r requirements.txt
       - name: Re-optimizar con holdout
         run: python run.py optimizar

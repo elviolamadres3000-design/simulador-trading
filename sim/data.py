@@ -25,20 +25,90 @@ CAMPOS_FUND = {
 }
 
 
-def descargar_precios() -> pd.DataFrame:
+def _reintentar(fn, intentos=4, espera=30):
+    for k in range(intentos):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if k == intentos - 1:
+                raise
+            print(f"[yahoo] reintento {k + 1} en {espera * 2 ** k}s: {e}")
+            time.sleep(espera * 2 ** k)
+
+
+def _descargar(tickers, **kw) -> pd.DataFrame:
+    """yf.download por tandas de 200 con pausas y reintentos (Yahoo limita el ritmo de pedidos)."""
     import yfinance as yf
-    tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK})
-    inicio = (dt.date.today() - dt.timedelta(days=365 * HISTORIA_AÑOS + 30)).isoformat()
-    raw = yf.download(tickers, start=inicio, auto_adjust=True, progress=False, threads=True)
-    habiles = raw["Close"][BENCHMARK].dropna().index          # solo días hábiles de NY
-    precios = raw["Close"].loc[habiles].dropna(axis=1, how="all").ffill()
+    partes, tickers = [], list(tickers)
+    for i in range(0, len(tickers), 200):
+        lote = tickers[i:i + 200]
+        def bajar():
+            r = yf.download(lote, auto_adjust=True, progress=False, threads=True, group_by="column", **kw)
+            if r is None or r.empty or r["Close"].dropna(how="all", axis=1).shape[1] < 0.5 * len(lote):
+                raise RuntimeError(f"tanda incompleta ({0 if r is None or r.empty else r['Close'].dropna(how='all', axis=1).shape[1]}/{len(lote)})")
+            return r
+        try:
+            partes.append(_reintentar(bajar))
+        except Exception as e:  # noqa: BLE001
+            print(f"[yahoo] tanda {i // 200} sin datos: {e}")
+        time.sleep(3)
+    return pd.concat(partes, axis=1) if partes else pd.DataFrame()
+
+
+def _guardar_campos(campos: dict):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    precios.to_parquet(PRECIOS_FILE)
-    raw["Volume"].reindex(index=precios.index, columns=precios.columns).to_parquet(VOLUMEN_FILE)
+    campos["Close"].to_parquet(PRECIOS_FILE)
+    campos["Volume"].to_parquet(VOLUMEN_FILE)
     for k, f in OHLC_FILES.items():
-        raw[k].reindex(index=precios.index, columns=precios.columns).to_parquet(f)
-    print(f"[precios] {precios.shape[1]} tickers, {len(precios)} días")
-    return precios
+        campos[k].to_parquet(f)
+
+
+def descargar_precios(completo: bool | None = None) -> pd.DataFrame:
+    """Precios OHLCV del universo amplio. Si hay caché reciente baja solo el último mes y rehace
+    el histórico de los tickers cuyo precio ajustado cambió (dividendos, splits)."""
+    import os
+    tickers = sorted(set(UNIVERSO_AMPLIO) | {BENCHMARK})
+    campos = ("Open", "High", "Low", "Close", "Volume")
+    if completo is None:
+        completo = os.environ.get("PRECIOS_COMPLETO") == "1" or not PRECIOS_FILE.exists()
+    if not completo:
+        viejo = {k: pd.read_parquet(f) for k, f in [("Close", PRECIOS_FILE), ("Volume", VOLUMEN_FILE),
+                                                    *OHLC_FILES.items()]}
+        if (pd.Timestamp.today() - viejo["Close"].index[-1]).days > 10:
+            completo = True
+    if completo:
+        inicio = (dt.date.today() - dt.timedelta(days=365 * HISTORIA_AÑOS + 30)).isoformat()
+        raw = _descargar(tickers, start=inicio)
+        nuevo = {k: raw[k] for k in campos}
+    else:
+        raw = _descargar(tickers, period="1mo")
+        rec = {k: raw[k] for k in campos}
+        comunes = rec["Close"].index.intersection(viejo["Close"].index)[-5:]
+        a, b = rec["Close"].reindex(index=comunes), viejo["Close"].reindex(index=comunes, columns=rec["Close"].columns)
+        cambio = ((a / b - 1).abs() > 0.01).any() | b.isna().all()
+        rehacer = [t for t in cambio[cambio].index if t in tickers]
+        print(f"[precios] incremental; {len(rehacer)} tickers con ajuste o nuevos se bajan completos")
+        nuevo = {}
+        for k in campos:
+            base = viejo[k].combine_first(rec[k]) if k != "Close" else viejo[k].combine_first(rec[k])
+            base.update(rec[k])
+            nuevo[k] = base
+        if rehacer:
+            inicio = viejo["Close"].index[0].date().isoformat()
+            r2 = _descargar(rehacer, start=inicio)
+            for k in campos:
+                if k in r2:
+                    cols = r2[k].columns
+                    nuevo[k] = nuevo[k].drop(columns=[c for c in cols if c in nuevo[k].columns]).join(r2[k], how="outer")
+    habiles = nuevo["Close"][BENCHMARK].dropna().index if BENCHMARK in nuevo["Close"] else nuevo["Close"].index
+    close = nuevo["Close"].loc[habiles].dropna(axis=1, how="all").sort_index()
+    if len(close.columns) < 0.5 * len(tickers) or BENCHMARK not in close:
+        raise RuntimeError(f"Descarga insuficiente: {len(close.columns)} de {len(tickers)} tickers")
+    campos_out = {k: nuevo[k].reindex(index=close.index, columns=close.columns) for k in campos}
+    campos_out["Close"] = close.ffill()
+    _guardar_campos(campos_out)
+    print(f"[precios] {close.shape[1]} tickers, {len(close)} días, último {close.index[-1].date()}")
+    return campos_out["Close"]
 
 
 def cargar_volumen():
@@ -54,7 +124,7 @@ def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
     filas = []
     for t in (tickers if tickers is not None else UNIVERSO):
         try:
-            info = yf.Ticker(t).info
+            info = _reintentar(lambda: yf.Ticker(t).info, intentos=3, espera=20)
             fila = {"ticker": t}
             fila.update({v: info.get(k) for k, v in CAMPOS_FUND.items()})
             ts = [info.get(k) for k in ("earningsTimestampStart", "earningsTimestamp")]

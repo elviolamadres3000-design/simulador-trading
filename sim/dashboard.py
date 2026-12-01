@@ -68,10 +68,18 @@ def _tenencias_extra():
 
 
 def descargar_ohlc():
-    import yfinance as yf
-    tickers = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES] + _tenencias_extra()
-    raw = yf.download(tickers, period="5y", auto_adjust=True, progress=False, threads=True)
-    return raw
+    """Acciones desde el caché del universo amplio; Yahoo solo para índices y lo que falte."""
+    from . import data as _data
+    acciones = UNIVERSO + [BENCHMARK] + _tenencias_extra()
+    campos = {"Close": _data.cargar_precios(), "Volume": _data.cargar_volumen(), **_data.cargar_ohlc()}
+    desde = campos["Close"].index[-1] - pd.Timedelta(days=365 * 5)
+    loc = {k: v.loc[v.index >= desde, [t for t in acciones if t in v.columns]] for k, v in campos.items()}
+    faltan = [t for _, t in INDICES] + [t for t in acciones if t not in campos["Close"].columns]
+    ext = _data._descargar(faltan, period="5y")
+    for k in loc:
+        if k in ext:
+            loc[k] = loc[k].join(ext[k], how="outer")
+    return pd.concat(loc, axis=1)
 
 
 # ------------------------------------------------------------------ mercado
@@ -423,10 +431,10 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
 def exportar():
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
-    raw = descargar_ohlc()
     from . import data as _data, strategies
     if not _data.precios_de_hoy():
         _data.descargar_precios()
+    raw = descargar_ohlc()
     amplio = _data.cargar_precios()
     strategies.VOLUMEN = _data.cargar_volumen()
     strategies.OHLC = _data.cargar_ohlc()

@@ -268,7 +268,7 @@ def _solo_sp100(fn):
 _SP100 = set(UNIVERSO) | {BENCHMARK}
 
 
-def candidatos_minervini(precios: pd.DataFrame, dias: int = 5) -> list[str]:
+def candidatos_minervini(precios: pd.DataFrame, dias: int = 5, maximo: int = 150) -> list[str]:
     """Tickers que cumplen la parte de precio del Trend Template en los últimos `dias` (para pedir sus fundamentales)."""
     acc = precios.drop(columns=[BENCHMARK], errors="ignore").iloc[-300:]
     sma50, sma150, sma200 = (acc.rolling(n).mean() for n in (50, 150, 200))
@@ -279,7 +279,9 @@ def candidatos_minervini(precios: pd.DataFrame, dias: int = 5) -> list[str]:
         v = VOLUMEN.reindex(index=acc.index, columns=acc.columns)
         ok &= (acc >= 10) & ((acc * v).rolling(50).mean() >= 5e6)
     ok &= acc >= 0.85 * hi52                      # cerca de máximos: donde se forman las bases
-    return list(ok.iloc[-dias:].any()[lambda x: x].index)
+    sel = ok.iloc[-dias:].any()
+    fuerza = acc.iloc[-1] / acc.iloc[-252] - 1 if len(acc) > 252 else acc.iloc[-1] / acc.iloc[0] - 1
+    return list(fuerza[sel[sel].index].sort_values(ascending=False).index[:maximo])
 
 
 ESTRATEGIAS = {"minervini": minervini, "fundamental": _solo_sp100(fundamental), "claude": _solo_sp100(claude),
