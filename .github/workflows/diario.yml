@@ -1,0 +1,33 @@
+name: Paper trading diario
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"   # 22:30 UTC = 17:30 Lima, después del cierre de NY
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulador
+  cancel-in-progress: false
+
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Paso diario de paper trading
+        run: python run.py diario
+      - name: Guardar resultados
+        run: |
+          git config user.name "simulador-bot"
+          git config user.email "simulador-bot@users.noreply.github.com"
+          git add state reports data/fundamentales
+          git diff --cached --quiet || git commit -m "Paper trading $(date -u +%F)"
+          git push

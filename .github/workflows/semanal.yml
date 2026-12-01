@@ -1,0 +1,36 @@
+name: Backtest y aprendizaje semanal
+
+on:
+  schedule:
+    - cron: "0 14 * * 6"      # sábados 09:00 Lima
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulador
+  cancel-in-progress: false
+
+jobs:
+  optimizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Re-optimizar con holdout
+        run: python run.py optimizar
+      - name: Backtest con parámetros vigentes
+        run: python run.py backtest
+      - name: Guardar resultados
+        run: |
+          git config user.name "simulador-bot"
+          git config user.email "simulador-bot@users.noreply.github.com"
+          git add params.json reports data/fundamentales
+          git diff --cached --quiet || git commit -m "Aprendizaje semanal $(date -u +%F)"
+          git push

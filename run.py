@@ -1,0 +1,73 @@
+"""Punto de entrada.
+
+  python run.py backtest   [--sintetico]   # backtest histórico de las 4 estrategias
+  python run.py diario     [--sintetico]   # paso de paper trading (GitHub Actions, L-V)
+  python run.py optimizar  [--sintetico]   # re-optimización con holdout (GitHub Actions, sábados)
+"""
+import argparse
+import json
+
+import pandas as pd
+
+from sim import data
+from sim.config import PARAMS_FILE, REPORTS_DIR
+from sim.engine import simular
+from sim.metrics import metricas
+from sim.optimize import cargar_params, optimizar
+from sim.paper import EQ_FILE, OPS_FILE, paso_diario
+from sim.report import reporte_backtest, reporte_paper
+from sim.strategies import ESTRATEGIAS
+
+
+def obtener_datos(sintetico: bool, fund_fresco: bool = True):
+    if sintetico:
+        return data.datos_sinteticos()
+    precios = data.descargar_precios()
+    try:
+        fund = data.descargar_fundamentales() if fund_fresco else data.cargar_fundamentales()
+    except Exception as e:  # noqa: BLE001
+        print(f"[fund] usando último snapshot: {e}")
+        fund = data.cargar_fundamentales()
+    return precios, fund
+
+
+def backtest(sintetico):
+    precios, fund = obtener_datos(sintetico)
+    params = cargar_params()
+    curvas, mets = {}, {}
+    for nombre, fn in ESTRATEGIAS.items():
+        eq, ops, _, _ = simular(precios, fn(precios, fund, params[nombre]))
+        curvas[nombre], mets[nombre] = eq, metricas(eq, ops)
+        print(f"{nombre:12s} CAGR {mets[nombre]['cagr']:+.1%}  Sharpe {mets[nombre]['sharpe']:.2f}  "
+              f"MaxDD {mets[nombre]['max_drawdown']:.1%}  ops {len(ops)}")
+    reporte_backtest(pd.DataFrame(curvas), mets, sintetico)
+    (REPORTS_DIR / "backtest_metricas.json").write_text(json.dumps(mets, indent=2, default=float))
+
+
+def diario(sintetico):
+    precios, fund = obtener_datos(sintetico)
+    resumen = paso_diario(precios, fund, cargar_params())
+    eq = pd.read_csv(EQ_FILE, index_col=0, parse_dates=True)
+    ops = pd.read_csv(OPS_FILE) if OPS_FILE.exists() else pd.DataFrame()
+    mets = {}
+    if len(eq) > 5:
+        for c in eq.columns:
+            o = ops[ops["estrategia"] == c].to_dict("records") if len(ops) else []
+            mets[c] = metricas(eq[c], o)
+    reporte_paper(eq, resumen, mets)
+    for k, v in resumen.items():
+        print(k, v.get("equity"), f"{len(v.get('ops_hoy', []))} ops")
+
+
+def optimizar_cmd(sintetico):
+    precios, fund = obtener_datos(sintetico, fund_fresco=False) if not sintetico else data.datos_sinteticos()
+    optimizar(precios, fund)
+    print(PARAMS_FILE.read_text())
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("modo", choices=["backtest", "diario", "optimizar"])
+    ap.add_argument("--sintetico", action="store_true")
+    a = ap.parse_args()
+    {"backtest": backtest, "diario": diario, "optimizar": optimizar_cmd}[a.modo](a.sintetico)
