@@ -1,35 +1,44 @@
-"""Diagnóstico: cuántas veces se cumple cada condición de la estrategia Minervini con datos reales."""
+"""Diagnóstico de Minervini: motivos de salida, exposición, setups por día, retornos por año."""
 import sys
-sys.path.insert(0, ".")
-import numpy as np
-from sim import data, strategies
-from sim.config import BENCHMARK, PARAMS_DEFAULT
 
-precios = data.descargar_precios()
-vol = data.cargar_volumen()
-p = PARAMS_DEFAULT["minervini"]
-acc = precios.drop(columns=[BENCHMARK]); vol = vol.reindex(index=acc.index, columns=acc.columns)
-print("vol nulos %:", round(vol.isna().mean().mean() * 100, 1), "filas", len(acc))
-sma50, sma150, sma200 = (acc.rolling(n).mean() for n in (50, 150, 200))
-hi52 = acc.rolling(252, min_periods=200).max(); lo52 = acc.rolling(252, min_periods=200).min()
-f = 0.4 * acc.pct_change(63) + 0.2 * acc.pct_change(126) + 0.2 * acc.pct_change(189) + 0.2 * acc.pct_change(252)
-rs = f.rank(axis=1, pct=True) * 100
-conds = {
-    "p>150&200": (acc > sma150) & (acc > sma200), "150>200": sma150 > sma200,
-    "200 sube": sma200 > sma200.shift(21), "50>150&200": (sma50 > sma150) & (sma50 > sma200),
-    "p>50": acc > sma50, "30% sobre min": acc >= 1.3 * lo52, "25% de max": acc >= 0.75 * hi52, "rs>=70": rs >= 70,
+import pandas as pd
+
+sys.path.insert(0, ".")
+from sim import data, strategies  # noqa: E402
+from sim.config import PARAMS_DEFAULT  # noqa: E402
+from sim.engine import simular  # noqa: E402
+from sim.metrics import metricas  # noqa: E402
+
+precios = data.cargar_precios()
+strategies.VOLUMEN = data.cargar_volumen()
+strategies.OHLC = data.cargar_ohlc()
+fund = data.cargar_fundamentales()
+base = dict(PARAMS_DEFAULT["minervini"])
+VARIANTES = {
+    "base": {},
+    "sin_fund": {"fund_modo": "off"},
+    "sin_regimen": {"regimen": "ninguno"},
+    "10pos": {"max_posiciones": 10},
+    "laxo": {"fund_modo": "off", "regimen": "ninguno", "vol_ruptura": 1.0, "max_posiciones": 10},
+    "laxo_ma50_trail": {"fund_modo": "off", "regimen": "ninguno", "vol_ruptura": 1.0, "max_posiciones": 10,
+                        "salida_ma": 50, "dias_sin_avance": 40, "trailing": 0.15, "stop_loss": 0.08},
+    "rs90_estrecho": {"rs_min": 90, "estrechez": 0.08},
 }
-prev = acc.shift(1); piv = prev.rolling(40).max()
-conds["prof<=35%"] = (piv - prev.rolling(40).min()) / piv <= p["prof_max"]
-conds["estrecho10"] = (prev.rolling(10).max() - prev.rolling(10).min()) / prev.rolling(10).max() <= p["estrechez"]
-r = acc.pct_change(); conds["contrae"] = r.shift(1).rolling(10).std() < r.shift(11).rolling(30).std()
-conds["ruptura"] = acc > piv
-v50 = vol.shift(1).rolling(50).mean()
-conds["vol ruptura"] = vol >= p["vol_ruptura"] * v50
-conds["vol seco"] = vol.shift(1).rolling(10).mean() < v50
-acum = None
-for k, c in conds.items():
-    c = c.iloc[252:]
-    acum = c if acum is None else acum & c
-    print(f"{k:15s} solo {c.values.mean()*100:6.2f}%   acumulado {acum.values.sum():7d}")
-spy = precios[BENCHMARK]; print("regimen ok %", round((spy > spy.rolling(200).mean()).iloc[252:].mean() * 100, 1))
+pd.set_option("display.width", 250)
+anual = {"SPY": precios["SPY"].resample("YE").last().pct_change()}
+for nombre, c in VARIANTES.items():
+    p = {**base, **c}
+    w = strategies.minervini(precios, fund, p)
+    eq, ops, _, _ = simular(precios, w)
+    m = metricas(eq, ops)
+    b = w.attrs["bitacora"].copy()
+    b["ret"] = b["salida"] / b["entrada"] - 1
+    ns = w.attrs["n_setups"].iloc[252:]
+    expo = b["dias"].sum() / (len(precios) - 252) / p["max_posiciones"]
+    print(f"\n=== {nombre} {c}\nCAGR {m['cagr']:+.1%} Sharpe {m['sharpe']:.2f} MaxDD {m['max_drawdown']:.1%} "
+          f"trades {len(b)} win {(b.ret > 0).mean():.0%} ret medio {b.ret.mean():+.2%} exposición ~{expo:.0%} "
+          f"días sin setups {(ns == 0).mean():.0%} setups/día {ns.mean():.1f}")
+    print(b.groupby("motivo")["ret"].agg(["count", "mean", lambda r: (r > 0).mean()]).round(3).to_string())
+    print("top 5:", b.nlargest(5, "ret")[["ticker", "ret", "dias", "fecha"]].to_dict("records"))
+    anual[nombre] = eq.resample("YE").last().pct_change()
+print(pd.DataFrame(anual).round(3).to_string())

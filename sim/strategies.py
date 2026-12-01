@@ -126,7 +126,7 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     vol = VOLUMEN.reindex(index=idx, columns=cols) if VOLUMEN is not None else None
     ma_sal = acc.rolling(p["salida_ma"]).mean()
     spy = precios[BENCHMARK]
-    regimen_ok = spy > spy.rolling(200 if p["regimen"] == "sma200" else 50).mean()
+    regimen_ok = (spy > spy.rolling(200 if p["regimen"] == "sma200" else 50).mean()) | (p["regimen"] == "ninguno")
     modo = p.get("fund_modo", "pit")
     FPIT = None
     if modo == "pit":                         # fundamentales históricos de la SEC (sin look-ahead)
@@ -149,6 +149,8 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     pcol = {c: j for j, c in enumerate(precios.columns)}
     abiertas: dict[int, list] = {}           # j -> [entrada, stop, dias, pico]
     tr = p.get("trailing", 0.0)
+    bitacora = []                            # (ticker, fecha_ent, fecha_sal, ent, salida, motivo, dias)
+    n_pend = np.zeros(len(idx))
     w, sl = 1.0 / p["max_posiciones"], p["stop_loss"]
     pend: list[tuple[int, float]] = []       # órdenes buy-stop para hoy (j, pivote)
     for i in range(len(idx)):
@@ -156,17 +158,21 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
         # 1) salidas intradía (stop, objetivo) y al cierre (media, tiempo)
         for j, (ent, stop, dias, pico) in list(abiertas.items()):
             dias += 1
-            precio = None
+            precio = motivo = None
             if dias == 1 and stop < 0:                     # tocó el stop el mismo día de la compra
-                precio = -stop                              # se registra hoy al precio del stop
+                precio, motivo = -stop, "stop_dia1"         # se registra hoy al precio del stop
             elif not np.isnan(Lo[i, j]) and Lo[i, j] <= stop:
                 precio = min(O[i, j], stop) if not np.isnan(O[i, j]) else stop
+                motivo = "stop" if stop < ent * 0.999 else "stop_be_trailing"
             elif p["objetivo"] and H[i, j] >= ent * (1 + p["objetivo"]):
-                precio = max(O[i, j], ent * (1 + p["objetivo"]))
-            elif A[i, j] < MA[i, j] or (dias >= p["dias_sin_avance"] and A[i, j] < ent) or np.isnan(A[i, j]):
-                precio = A[i, j]
+                precio, motivo = max(O[i, j], ent * (1 + p["objetivo"])), "objetivo"
+            elif A[i, j] < MA[i, j] or np.isnan(A[i, j]):
+                precio, motivo = A[i, j], "media"
+            elif dias >= p["dias_sin_avance"] and A[i, j] < ent:
+                precio, motivo = A[i, j], "tiempo"
             if precio is not None:
                 del abiertas[j]
+                bitacora.append((cols[j], dias, ent, precio, motivo, idx[i]))
                 fila[j] = (0.0, precio)
                 continue
             if A[i, j] >= ent * (1 + 3 * sl):
@@ -198,12 +204,15 @@ def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
                 js = js[FOK[js]]
             js = [j for j in js if j not in abiertas and A[i, j] < PIV[i, j]]
             pend = [(j, PIV[i, j]) for j in sorted(js, key=lambda j: -RS[i, j])[:2 * p["max_posiciones"]]]
+            n_pend[i] = len(js)
         for j, (wt, px) in fila.items():
             if not np.isnan(wt):
                 pesos[i, pcol[cols[j]]] = wt
                 px_ejec[i, pcol[cols[j]]] = px
     out = pd.DataFrame(pesos, index=idx, columns=precios.columns)
     out.attrs["px_ejec"] = pd.DataFrame(px_ejec, index=idx, columns=precios.columns)
+    out.attrs["bitacora"] = pd.DataFrame(bitacora, columns=["ticker", "dias", "entrada", "salida", "motivo", "fecha"])
+    out.attrs["n_setups"] = pd.Series(n_pend, index=idx)
     return out
 
 
