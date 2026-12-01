@@ -1,0 +1,17 @@
+a,b,correlacion
+Swing técnico (RSI-2),Swing técnico (RSI-2),1
+Swing técnico (RSI-2),Fundamentales (value+quality),0.521352
+Swing técnico (RSI-2),Claude multifactor,0.579115
+Swing técnico (RSI-2),Buy & hold SPY,0.585637
+Fundamentales (value+quality),Swing técnico (RSI-2),0.521352
+Fundamentales (value+quality),Fundamentales (value+quality),1
+Fundamentales (value+quality),Claude multifactor,0.657183
+Fundamentales (value+quality),Buy & hold SPY,0.903453
+Claude multifactor,Swing técnico (RSI-2),0.579115
+Claude multifactor,Fundamentales (value+quality),0.657183
+Claude multifactor,Claude multifactor,1
+Claude multifactor,Buy & hold SPY,0.626248
+Buy & hold SPY,Swing técnico (RSI-2),0.585637
+Buy & hold SPY,Fundamentales (value+quality),0.903453
+Buy & hold SPY,Claude multifactor,0.626248
+Buy & hold SPY,Buy & hold SPY,1

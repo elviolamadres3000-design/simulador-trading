@@ -1,0 +1,9 @@
+modo,estrategia,trades_cerrados,win_rate,ganancia_prom,perdida_prom,profit_factor,mejor_trade,peor_trade,holding_prom_dias
+paper,swing,0,,,,,,,
+paper,fundamental,0,,,,,,,
+paper,claude,0,,,,,,,
+paper,benchmark,0,,,,,,,
+backtest,swing,2033,0.66306,28.6786,-41.4759,1.3607,388.052,-331.812,15.0566
+backtest,fundamental,508,0.964567,39.2722,-18.2216,58.6708,404.628,-133.859,756.744
+backtest,claude,528,0.75947,36.6933,-47.5569,2.43621,529.554,-234.763,241.062
+backtest,benchmark,0,,,,,,,

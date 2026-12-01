@@ -1,0 +1,4 @@
+fecha,estrategia,sharpe_actual_holdout,dd_actual_holdout,sharpe_candidato_entrenamiento,sharpe_candidato_holdout,cambios,decision,peores_trades
+2026-12-01,claude,0.99,-8.6%,1.15,0.56,"{'lookback_mom': (252, 126), 'top_n': (15, 10), 'peso_mom': (0.5, 0.3)}",se mantiene el actual,"LMT -15.9% (2026-05-12), CVS -9.3% (2026-09-11), TSLA -10.8% (2026-04-13), F -10.3% (2026-03-12), MO -8.5% (2026-08-12)"
+2026-12-01,fundamental,0.22,-14.4%,1.40,0.56,"{'peso_value': (0.5, 0.3)}",ADOPTADO,"HON -4.9% (2026-10-13), ADBE -5.6% (2026-07-15), PYPL -2.0% (2026-03-13), ADBE -7.6% (2026-03-13), NFLX -1.9% (2026-09-14)"
+2026-12-01,swing,1.06,-14.4%,0.66,1.06,ninguno,se mantiene el actual,"NOW -27.0% (2026-10-29), INTC -14.4% (2026-10-27), AMD -13.4% (2026-11-05), TMO -14.5% (2026-02-19), LMT -12.8% (2026-05-07)"
