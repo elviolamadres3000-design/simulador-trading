@@ -12,13 +12,15 @@ import pandas as pd
 from .config import BENCHMARK, DATA_DIR, HISTORIA_AÑOS, UNIVERSO
 
 PRECIOS_FILE = DATA_DIR / "precios.csv"
+VOLUMEN_FILE = DATA_DIR / "volumen.csv"
 FUND_DIR = DATA_DIR / "fundamentales"
 
 CAMPOS_FUND = {
     "trailingPE": "pe", "forwardPE": "pe_fwd", "priceToBook": "pb",
     "returnOnEquity": "roe", "debtToEquity": "deuda_patrimonio",
     "freeCashflow": "fcf", "marketCap": "market_cap", "profitMargins": "margen_neto",
-    "revenueGrowth": "crec_ventas", "sector": "sector", "shortName": "nombre",
+    "revenueGrowth": "crec_ventas", "earningsQuarterlyGrowth": "crec_utilidades",
+    "sector": "sector", "shortName": "nombre",
 }
 
 
@@ -30,7 +32,12 @@ def descargar_precios() -> pd.DataFrame:
     precios = raw["Close"].dropna(how="all").ffill()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     precios.to_csv(PRECIOS_FILE)
+    raw["Volume"].reindex(precios.index).to_csv(VOLUMEN_FILE)
     return precios
+
+
+def cargar_volumen():
+    return pd.read_csv(VOLUMEN_FILE, index_col=0, parse_dates=True) if VOLUMEN_FILE.exists() else None
 
 
 def descargar_fundamentales() -> pd.DataFrame:
@@ -83,5 +90,10 @@ def datos_sinteticos(seed: int = 7, años: int = 6):
         "roe": rng.uniform(-0.05, 0.6, n), "deuda_patrimonio": rng.uniform(0, 300, n),
         "fcf": rng.uniform(-1e9, 5e10, n), "market_cap": rng.uniform(5e10, 3e12, n),
         "margen_neto": rng.uniform(-0.05, 0.4, n), "crec_ventas": rng.uniform(-0.1, 0.4, n),
+        "crec_utilidades": rng.uniform(-0.2, 0.8, n),
     }, index=pd.Index(UNIVERSO, name="ticker"))
+    volumen = pd.DataFrame(rng.lognormal(15, 0.4, precios.shape), index=precios.index, columns=precios.columns)
+    volumen *= 1 + 2 * (precios.pct_change().abs() > 0.02)        # más volumen en días de movimiento fuerte
+    from . import strategies
+    strategies.VOLUMEN = volumen
     return precios, fund

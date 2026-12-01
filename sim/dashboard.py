@@ -17,10 +17,11 @@ from .optimize import cargar_params
 from .strategies import ESTRATEGIAS, NOMBRES
 
 OUT = REPORTS_DIR / "dashboard"
-EST = ["swing", "fundamental", "claude", "benchmark"]
+EST = ["minervini", "fundamental", "claude", "benchmark"]
 DESCRIPCION = {
-    "swing": "Compra acciones en tendencia alcista (precio > SMA200) cuando caen fuerte en pocos días (RSI-2 < umbral) "
-             "y vende al rebote (RSI alto), por stop-loss o por tiempo máximo. Hasta 10 posiciones de 10% cada una.",
+    "minervini": "SEPA de Mark Minervini: solo acciones que cumplen los 8 criterios del Trend Template (etapa 2 y fuerza "
+                 "relativa alta), con mercado alcista, utilidades creciendo +20% y una base que se estrecha (VCP). Compra en "
+                 "la ruptura con volumen; stop de 7%, breakeven al ganar 3 veces el riesgo y salida si pierde la media de 50 días.",
     "fundamental": "Ordena el S&P 100 por un score de valor (P/E, FCF yield, P/B) y calidad (ROE, margen, deuda) "
                    "y compra las 15 mejores a igual peso. Rebalancea cada ~21 días hábiles.",
     "claude": "Combina momentum 12-1 meses, baja volatilidad y calidad; compra las 15 mejores a igual peso cada mes. "
@@ -186,6 +187,8 @@ def exportar_estrategias(close, acc):
 
     filas_eq, filas_met, filas_pos, filas_ops, filas_stats, filas_mens, filas_sen, filas_earn = [], [], [], [], [], [], [], []
     for e in EST:
+        if e not in eq or not (STATE_DIR / f"{e}.json").exists():
+            continue                      # estrategia nueva: su cartera paper arranca en la próxima corrida
         s = eq[e].dropna()
         dd = s / s.cummax() - 1
         for f, v in s.items():
@@ -405,6 +408,8 @@ def exportar():
     from .data import cargar_fundamentales
     fund = cargar_fundamentales()
     raw = descargar_ohlc()
+    from . import strategies
+    strategies.VOLUMEN = raw["Volume"]
     acc, sin_datos, close = exportar_mercado(raw, fund)
     mets, eq = exportar_estrategias(close, acc)
     exportar_aprendizaje()

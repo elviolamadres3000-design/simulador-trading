@@ -23,6 +23,8 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
     if sintetico:
         return data.datos_sinteticos()
     precios = data.descargar_precios()
+    from sim import strategies
+    strategies.VOLUMEN = data.cargar_volumen()
     if not fund_fresco:
         try:
             return precios, data.cargar_fundamentales()

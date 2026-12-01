@@ -28,45 +28,89 @@ def _fechas_rebalanceo(index, cada: int):
     return index[::cada]
 
 
-# ---------------- 1. Swing trading técnico ----------------
-def swing(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
-    """Reversión a la media en tendencia alcista (estilo Connors RSI-2).
-    Entra si precio > SMA(tendencia) y RSI corto < umbral. Sale por RSI alto, stop-loss o tiempo."""
-    acciones = precios.drop(columns=[BENCHMARK], errors="ignore")
-    sma = acciones.rolling(p["sma_tendencia"]).mean()
-    rsi = _rsi(acciones, p["rsi_len"])
-    pesos = pd.DataFrame(np.nan, index=acciones.index, columns=precios.columns)
-    abiertas: dict[str, tuple[float, int]] = {}   # ticker -> (precio entrada, días)
+# ---------------- 1. Minervini SEPA ----------------
+VOLUMEN: pd.DataFrame | None = None   # volumen diario (lo carga run.py / dashboard.py)
+
+
+def minervini(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
+    """SEPA de Mark Minervini (Trade Like a Stock Market Wizard), versión automatizable.
+
+    Entrada (todas a la vez):
+      - Trend Template completo (8 criterios) con fuerza relativa tipo IBD >= rs_min.
+      - Régimen: SPY sobre su SMA200 (no abre posiciones en mercado bajista).
+      - Base tipo VCP: base de `base_dias` con corrección <= prof_max, último tramo de 10 días
+        con rango <= estrechez, volatilidad de los últimos 10 días menor que la de los 30 previos
+        y volumen seco (promedio 10d < promedio 50d).
+      - Ruptura: cierre por encima del máximo de la base con volumen >= vol_ruptura x promedio 50d.
+      - Fundamentales: EPS trimestral interanual >= eps_min y ventas creciendo. Solo se exige en los
+        últimos 63 días de la serie (cuando el snapshot de fundamentales es válido) para no meter
+        look-ahead en el backtest.
+    Salida: stop inicial stop_loss bajo la entrada; stop a breakeven cuando gana 3x el riesgo;
+      salida si cierra bajo la SMA50. Máximo max_posiciones a igual peso.
+    """
+    acc = precios.drop(columns=[BENCHMARK], errors="ignore")
+    vol = VOLUMEN.reindex(index=acc.index, columns=acc.columns) if VOLUMEN is not None else None
+    sma50, sma150, sma200 = (acc.rolling(n).mean() for n in (50, 150, 200))
+    hi52 = acc.rolling(252, min_periods=200).max()
+    lo52 = acc.rolling(252, min_periods=200).min()
+    fuerza = (0.4 * acc.pct_change(63) + 0.2 * acc.pct_change(126)
+              + 0.2 * acc.pct_change(189) + 0.2 * acc.pct_change(252))
+    rs = fuerza.rank(axis=1, pct=True) * 100
+    template = ((acc > sma150) & (acc > sma200) & (sma150 > sma200)
+                & (sma200 > sma200.shift(p["dias_sma200_sube"])) & (sma50 > sma150) & (sma50 > sma200)
+                & (acc > sma50) & (acc >= 1.3 * lo52) & (acc >= 0.75 * hi52) & (rs >= p["rs_min"]))
+    prev = acc.shift(1)
+    pivote = prev.rolling(p["base_dias"]).max()
+    prof = (pivote - prev.rolling(p["base_dias"]).min()) / pivote
+    tramo_max, tramo_min = prev.rolling(10).max(), prev.rolling(10).min()
+    estrecho = (tramo_max - tramo_min) / tramo_max <= p["estrechez"]
+    ret = acc.pct_change()
+    contrae = ret.shift(1).rolling(10).std() < ret.shift(11).rolling(30).std()
+    setup = template & (prof <= p["prof_max"]) & estrecho & contrae & (acc > pivote)
+    if vol is not None:
+        v50 = vol.shift(1).rolling(50).mean()
+        setup &= (vol >= p["vol_ruptura"] * v50) & (vol.shift(1).rolling(10).mean() < v50)
+    spy = precios[BENCHMARK]
+    regimen_ok = spy > spy.rolling(200).mean()
+
+    # filtro fundamental (solo en el tramo reciente)
+    fund_ok = pd.Series(True, index=acc.columns)
+    if fund is not None and "crec_utilidades" in fund:
+        eps = pd.to_numeric(fund["crec_utilidades"], errors="coerce").reindex(acc.columns)
+        ventas = pd.to_numeric(fund.get("crec_ventas"), errors="coerce").reindex(acc.columns)
+        fund_ok = (eps >= p["eps_min"]) & (ventas > 0)
+    desde_fund = acc.index[max(0, len(acc.index) - 63)]
+
+    pesos = pd.DataFrame(np.nan, index=acc.index, columns=precios.columns)
+    abiertas: dict[str, list[float]] = {}     # ticker -> [entrada, stop]
     w = 1.0 / p["max_posiciones"]
-    for i, fecha in enumerate(acciones.index):
-        if i < p["sma_tendencia"]:
+    sl = p["stop_loss"]
+    for i, fecha in enumerate(acc.index):
+        if i < 252:
             continue
-        px, r, s = acciones.iloc[i], rsi.iloc[i], sma.iloc[i]
-        cambio = False
+        px, s50 = acc.iloc[i], sma50.iloc[i]
         salen, entran = [], []
-        for t in list(abiertas):
-            entrada, dias = abiertas[t]
-            dias += 1
-            if (r[t] > p["rsi_salida"] or px[t] < entrada * (1 - p["stop_loss"])
-                    or dias >= p["max_dias"] or np.isnan(px[t])):
+        for t, (entrada, stop) in list(abiertas.items()):
+            if px[t] >= entrada * (1 + 3 * sl):
+                stop = max(stop, entrada)                 # breakeven tras ganar 3R
+                abiertas[t][1] = stop
+            if np.isnan(px[t]) or px[t] <= stop or px[t] < s50[t]:
                 del abiertas[t]
                 salen.append(t)
-                cambio = True
-            else:
-                abiertas[t] = (entrada, dias)
         cupos = p["max_posiciones"] - len(abiertas)
-        if cupos > 0:
-            cand = r[(px > s) & (r < p["rsi_entrada"])].drop(list(abiertas), errors="ignore")
-            for t in cand.sort_values().index[:cupos]:
-                abiertas[t] = (px[t], 0)
+        if cupos > 0 and regimen_ok.iloc[i]:
+            cand = setup.iloc[i]
+            cand = cand[cand].index.difference(list(abiertas))
+            if fecha >= desde_fund:
+                cand = [t for t in cand if fund_ok.get(t, False)]
+            for t in rs.iloc[i].reindex(cand).sort_values(ascending=False).index[:cupos]:
+                abiertas[t] = [px[t], px[t] * (1 - sl)]
                 entran.append(t)
-                cambio = True
-        if cambio:
-            # Solo se tocan las que entran/salen; las demás quedan NaN (se mantienen sin rebalancear)
+        if salen or entran:
             fila = pd.Series(np.nan, index=precios.columns)
             fila[salen] = 0.0
             fila[entran] = w
-            pesos.iloc[i] = fila
+            pesos.loc[fecha] = fila
     return pesos
 
 
@@ -131,6 +175,6 @@ def benchmark(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     return pesos
 
 
-ESTRATEGIAS = {"swing": swing, "fundamental": fundamental, "claude": claude, "benchmark": benchmark}
-NOMBRES = {"swing": "Swing técnico (RSI-2)", "fundamental": "Fundamentales (value+quality)",
+ESTRATEGIAS = {"minervini": minervini, "fundamental": fundamental, "claude": claude, "benchmark": benchmark}
+NOMBRES = {"minervini": "Minervini SEPA", "fundamental": "Fundamentales (value+quality)",
            "claude": "Claude multifactor", "benchmark": "Buy & hold SPY"}

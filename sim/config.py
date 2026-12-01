@@ -24,8 +24,9 @@ WFC WMT XOM
 
 # Parámetros por defecto (el optimizador los sobrescribe en params.json)
 PARAMS_DEFAULT = {
-    "swing": {"sma_tendencia": 200, "rsi_len": 2, "rsi_entrada": 10, "rsi_salida": 70,
-              "max_posiciones": 10, "stop_loss": 0.08, "max_dias": 10},
+    "minervini": {"rs_min": 70, "dias_sma200_sube": 21, "base_dias": 40, "prof_max": 0.35,
+                  "estrechez": 0.10, "vol_ruptura": 1.4, "eps_min": 0.20, "stop_loss": 0.07,
+                  "max_posiciones": 6},
     "fundamental": {"top_n": 15, "peso_value": 0.5, "rebalanceo_dias": 21},
     "claude": {"lookback_mom": 252, "skip_mom": 21, "lookback_vol": 63, "top_n": 15,
                "peso_mom": 0.5, "peso_lowvol": 0.25, "peso_calidad": 0.25,

@@ -9,7 +9,7 @@ import pandas as pd
 from .config import REPORTS_DIR
 from .strategies import NOMBRES
 
-COLORES = {"swing": "#1f4e79", "fundamental": "#7f7f7f", "claude": "#c55a11", "benchmark": "#000000"}
+COLORES = {"minervini": "#1f4e79", "fundamental": "#7f7f7f", "claude": "#c55a11", "benchmark": "#000000"}
 
 
 def _grafico(curvas: pd.DataFrame, archivo, titulo):

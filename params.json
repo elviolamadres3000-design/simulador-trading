@@ -1,13 +1,4 @@
 {
-  "swing": {
-    "sma_tendencia": 200,
-    "rsi_len": 2,
-    "rsi_entrada": 10,
-    "rsi_salida": 70,
-    "max_posiciones": 10,
-    "stop_loss": 0.08,
-    "max_dias": 10
-  },
   "fundamental": {
     "top_n": 15,
     "peso_value": 0.3,
