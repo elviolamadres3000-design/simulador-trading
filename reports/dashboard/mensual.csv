@@ -32,8 +32,8 @@ backtest,minervini,2023,1,0
 backtest,minervini,2023,2,-0.0152092
 backtest,minervini,2023,3,-0.0816824
 backtest,minervini,2023,4,0.00331131
-backtest,minervini,2023,5,0.00592042
-backtest,minervini,2023,6,0.0464026
+backtest,minervini,2023,5,0.00592034
+backtest,minervini,2023,6,0.0464027
 backtest,minervini,2023,7,0.0889112
 backtest,minervini,2023,8,-0.0381005
 backtest,minervini,2023,9,-0.0276668
@@ -75,12 +75,12 @@ backtest,minervini,2026,8,0.103093
 backtest,minervini,2026,9,-0.11697
 backtest,minervini,2026,10,-0.0257468
 backtest,minervini,2026,11,-0.0384374
-backtest,minervini,2026,12,-0.00515001
-backtest,fundamental,2020,11,0.00949161
+backtest,minervini,2026,12,-0.00561875
+backtest,fundamental,2020,11,0.00949162
 backtest,fundamental,2020,12,0.0387127
-backtest,fundamental,2021,1,0.0288923
+backtest,fundamental,2021,1,0.0288924
 backtest,fundamental,2021,2,0.0102602
-backtest,fundamental,2021,3,0.00705167
+backtest,fundamental,2021,3,0.00705168
 backtest,fundamental,2021,4,0.051216
 backtest,fundamental,2021,5,0.0184161
 backtest,fundamental,2021,6,0.0601229
@@ -95,7 +95,7 @@ backtest,fundamental,2022,2,-0.0350914
 backtest,fundamental,2022,3,0.0413488
 backtest,fundamental,2022,4,-0.138672
 backtest,fundamental,2022,5,0.0068551
-backtest,fundamental,2022,6,-0.0886613
+backtest,fundamental,2022,6,-0.0886614
 backtest,fundamental,2022,7,0.106426
 backtest,fundamental,2022,8,-0.073313
 backtest,fundamental,2022,9,-0.0951131
@@ -103,14 +103,14 @@ backtest,fundamental,2022,10,0.11361
 backtest,fundamental,2022,11,0.0756127
 backtest,fundamental,2022,12,-0.0597159
 backtest,fundamental,2023,1,0.104234
-backtest,fundamental,2023,2,-0.030733
+backtest,fundamental,2023,2,-0.0307331
 backtest,fundamental,2023,3,0.0717835
 backtest,fundamental,2023,4,0.021183
 backtest,fundamental,2023,5,0.135101
 backtest,fundamental,2023,6,0.0760421
 backtest,fundamental,2023,7,0.056436
-backtest,fundamental,2023,8,-0.0041593
-backtest,fundamental,2023,9,-0.0474674
+backtest,fundamental,2023,8,-0.00415932
+backtest,fundamental,2023,9,-0.0474673
 backtest,fundamental,2023,10,-0.00151211
 backtest,fundamental,2023,11,0.117836
 backtest,fundamental,2023,12,0.0299005
@@ -134,9 +134,9 @@ backtest,fundamental,2025,5,0.0599008
 backtest,fundamental,2025,6,0.0461197
 backtest,fundamental,2025,7,-0.00438107
 backtest,fundamental,2025,8,0.030254
-backtest,fundamental,2025,9,0.0335287
+backtest,fundamental,2025,9,0.0335286
 backtest,fundamental,2025,10,0.033271
-backtest,fundamental,2025,11,-0.00332111
+backtest,fundamental,2025,11,-0.0033211
 backtest,fundamental,2025,12,0.0104259
 backtest,fundamental,2026,1,-0.0476923
 backtest,fundamental,2026,2,-0.00355786
@@ -149,7 +149,7 @@ backtest,fundamental,2026,8,0.0680973
 backtest,fundamental,2026,9,-0.029794
 backtest,fundamental,2026,10,0.0135646
 backtest,fundamental,2026,11,-0.0109732
-backtest,fundamental,2026,12,0.00744485
+backtest,fundamental,2026,12,0.00731373
 backtest,claude,2020,11,0
 backtest,claude,2020,12,0
 backtest,claude,2021,1,0
@@ -166,7 +166,7 @@ backtest,claude,2021,11,-0.040481
 backtest,claude,2021,12,0.0436737
 backtest,claude,2022,1,-0.0405415
 backtest,claude,2022,2,-0.00278512
-backtest,claude,2022,3,0.0011561
+backtest,claude,2022,3,0.00115609
 backtest,claude,2022,4,-0.0735111
 backtest,claude,2022,5,0.00309848
 backtest,claude,2022,6,-0.0196072
@@ -183,7 +183,7 @@ backtest,claude,2023,4,0.0491351
 backtest,claude,2023,5,0.0412343
 backtest,claude,2023,6,0.076171
 backtest,claude,2023,7,0.0378694
-backtest,claude,2023,8,-0.00514306
+backtest,claude,2023,8,-0.00514308
 backtest,claude,2023,9,-0.0569959
 backtest,claude,2023,10,-0.0264486
 backtest,claude,2023,11,0.0374285
@@ -197,7 +197,7 @@ backtest,claude,2024,6,0.045179
 backtest,claude,2024,7,-0.0179623
 backtest,claude,2024,8,0.0347752
 backtest,claude,2024,9,0.0287364
-backtest,claude,2024,10,0.00812435
+backtest,claude,2024,10,0.00812434
 backtest,claude,2024,11,0.094389
 backtest,claude,2024,12,0.00681323
 backtest,claude,2025,1,0.0749178
@@ -207,7 +207,7 @@ backtest,claude,2025,4,0.0134482
 backtest,claude,2025,5,0.0129413
 backtest,claude,2025,6,0.0114861
 backtest,claude,2025,7,-0.00422313
-backtest,claude,2025,8,0.0074056
+backtest,claude,2025,8,0.00740561
 backtest,claude,2025,9,0.0299626
 backtest,claude,2025,10,0.0159271
 backtest,claude,2025,11,-0.00252007
@@ -223,7 +223,7 @@ backtest,claude,2026,8,-0.00574269
 backtest,claude,2026,9,-0.029324
 backtest,claude,2026,10,0.0399898
 backtest,claude,2026,11,-0.0184251
-backtest,claude,2026,12,0.00547534
+backtest,claude,2026,12,0.00512389
 backtest,benchmark,2020,11,0.012862
 backtest,benchmark,2020,12,0.0370304
 backtest,benchmark,2021,1,-0.0101857
@@ -297,4 +297,4 @@ backtest,benchmark,2026,8,0.0267934
 backtest,benchmark,2026,9,-0.00329271
 backtest,benchmark,2026,10,-0.00905883
 backtest,benchmark,2026,11,-0.0301633
-backtest,benchmark,2026,12,0.00784356
+backtest,benchmark,2026,12,0.00781634
