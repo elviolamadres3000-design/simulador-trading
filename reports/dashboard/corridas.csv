@@ -1,6 +1,8 @@
 workflow,inicio,estado,resultado,url
+Paper trading diario,2026-12-02T00:03:42Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46775519910
+Barrido Minervini,2026-12-02T00:01:01Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46775111561
 Backtest y aprendizaje diario,2026-12-01T23:28:24Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46770088770
-Paper trading diario,2026-12-01T23:28:14Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46770063465
+Paper trading diario,2026-12-01T23:28:14Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46770063465
 Paper trading diario,2026-12-01T23:04:30Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46766217525
 Backtest y aprendizaje diario,2026-12-01T22:48:13Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46763535443
 Backtest y aprendizaje diario,2026-12-01T22:45:51Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46763135893
@@ -27,5 +29,3 @@ Dashboard intradía,2026-12-01T18:43:22Z,completed,success,https://github.com/el
 Dashboard intradía,2026-12-01T18:32:40Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46715986698
 Barrido Minervini,2026-12-01T18:31:40Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46715790025
 Actualizar datos del dashboard,2026-12-01T17:39:10Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46705638592
-Barrido Minervini,2026-12-01T17:35:09Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46704854474
-Diagnóstico Minervini,2026-12-01T17:33:01Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46704441146

@@ -1,6 +1,28 @@
 {
+  "minervini": {
+    "rs_min": 90,
+    "estrechez": 0.08,
+    "prof_max": 0.35,
+    "precio_min": 10,
+    "liquidez_min": 5000000.0,
+    "eps_min": 0.2,
+    "fund_min": 2,
+    "vol_ruptura": 1.2,
+    "max_persecucion": 0.05,
+    "stop_loss": 0.07,
+    "objetivo": 0.0,
+    "salida_ma": 50,
+    "dias_sin_avance": 15,
+    "regimen": "sma200",
+    "max_posiciones": 4,
+    "trailing": 0.0,
+    "fund_modo": "pit",
+    "venta_parcial": 0.2,
+    "progresivo": true,
+    "caja_spy": true
+  },
   "fundamental": {
-    "top_n": 15,
+    "top_n": 25,
     "peso_value": 0.3,
     "rebalanceo_dias": 21
   },
@@ -16,5 +38,16 @@
     "sma_regimen": 200,
     "rebalanceo_dias": 21
   },
+  "hqdb": {
+    "max_posiciones": 10,
+    "universo": 50,
+    "moat_min": 70,
+    "caida_min": 0.2,
+    "caja_spy": false
+  },
+  "canasta": {
+    "universo": 50
+  },
+  "qqq": {},
   "benchmark": {}
 }

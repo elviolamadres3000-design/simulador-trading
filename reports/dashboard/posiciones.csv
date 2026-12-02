@@ -93,21 +93,31 @@ paper,benchmark,SPY,ETF,13.6469,732.92,739.05,10085.7,1.0007,83.6612,0.00836439,
 backtest,minervini,CON,Health Care,45.7637,36.7747,42.42,1941.29,0.0756617,258.349,0.15351,54
 backtest,minervini,CROX,Consumer Discretionary,19.4325,165.32,162.03,3148.64,0.122718,-63.932,-0.0199005,0
 backtest,minervini,SPY,ETF,17.3876,732.92,739.05,12850.3,0.500839,106.58,0.00836336,3591
-backtest,fundamental,ADP,Industrials,5.34805,313.433,312.42,1670.84,0.0657502,-5.41782,-0.0032321,15
-backtest,fundamental,BABA,Consumer Discretionary,18.4974,90.6203,88.55,1637.95,0.064456,-38.2953,-0.0228459,15
-backtest,fundamental,GEV,Industrials,2.19527,991.054,802.72,1762.18,0.0693448,-413.444,-0.190034,197
-backtest,fundamental,GOOG,Communication Services,5.95975,337.487,296.6,1767.66,0.0695604,-243.677,-0.121152,105
-backtest,fundamental,GOOGL,Communication Services,5.90807,357.419,299.975,1772.27,0.069742,-339.386,-0.16072,167
-backtest,fundamental,GOOGM,Technology,40.2748,49.2568,43.53,1753.16,0.0689899,-230.648,-0.116265,167
-backtest,fundamental,GOOGN,Technology,40.333,49.148,43.4,1750.45,0.0688832,-231.835,-0.116953,167
-backtest,fundamental,LLY,Healthcare,1.17083,1019.73,1376.94,1612.16,0.0634411,418.231,0.350298,2581
-backtest,fundamental,MU,Information Technology,2.33128,866.285,731.58,1705.52,0.067115,-314.035,-0.155497,46
-backtest,fundamental,MUFG,Finance,79.0679,11.2387,20.45,1616.94,0.0636292,728.319,0.819607,1789
-backtest,fundamental,NFLX,Communication Services,27.5924,60.7502,61.02,1683.69,0.066256,7.44581,0.00444197,197
-backtest,fundamental,NVDA,Technology,10.7355,111.41,156.67,1681.93,0.0661867,485.892,0.406252,1086
-backtest,fundamental,PGR,Financials,7.0629,216.184,226.57,1600.24,0.0629722,73.3529,0.0480408,473
-backtest,fundamental,SCHW,Financial Services,18.0357,82.2852,93.5,1686.34,0.0663602,202.267,0.136292,3493
-backtest,fundamental,VZ,Communication Services,36.1726,46.34,46.8,1692.88,0.0666176,16.6377,0.00992558,15
+backtest,fundamental,AAPL,Technology,3.27634,309.798,351.19,1150.62,0.0394145,135.614,0.133609,3402
+backtest,fundamental,ADP,Industrials,3.68767,313.423,312.42,1152.1,0.0394654,-3.70039,-0.00320158,2518
+backtest,fundamental,ANET,Information Technology,6.18023,187.018,195.71,1209.53,0.0414327,53.7159,0.0464744,1055
+backtest,fundamental,BABA,Consumer Discretionary,12.7546,106.035,88.55,1129.42,0.0386885,-223.01,-0.164895,502
+backtest,fundamental,BAC,Financial Services,23.0796,51.604,48.7,1123.98,0.0385019,-67.0242,-0.0562756,383
+backtest,fundamental,CB,Financials,3.03144,300.841,373.67,1132.76,0.0388027,220.778,0.242086,383
+backtest,fundamental,COP,Energy,8.22535,140.52,140,1151.55,0.0394464,-4.27397,-0.00369778,15
+backtest,fundamental,GEV,Industrials,1.51371,983.807,802.72,1215.09,0.041623,-274.114,-0.184067,197
+backtest,fundamental,GOOG,Communication Services,4.10946,335.887,296.6,1218.87,0.0417524,-161.447,-0.116964,2121
+backtest,fundamental,GOOGL,Communication Services,4.07383,378.616,299.975,1222.05,0.0418613,-320.371,-0.207707,2121
+backtest,fundamental,GOOGM,Technology,27.7709,49.0086,43.53,1208.87,0.0414099,-152.146,-0.111788,167
+backtest,fundamental,GOOGN,Technology,27.811,48.9029,43.4,1207,0.0413459,-153.041,-0.112527,167
+backtest,fundamental,LLY,Healthcare,0.807327,1008.6,1376.94,1111.64,0.0380794,297.367,0.365192,383
+backtest,fundamental,MO,Consumer Defensive,14.6493,75.11,75.64,1108.07,0.037957,7.76402,0.00705624,46
+backtest,fundamental,MU,Information Technology,1.6075,850.958,731.58,1176.02,0.0402846,-191.901,-0.140287,2883
+backtest,fundamental,MUFG,Finance,54.5201,11.6019,20.45,1114.94,0.0381923,482.4,0.762644,1789
+backtest,fundamental,NFLX,Communication Services,19.0259,95.6342,61.02,1160.96,0.0397689,-658.569,-0.361944,502
+backtest,fundamental,NVDA,Technology,7.4025,111.414,156.67,1159.75,0.0397273,335.01,0.4062,3402
+backtest,fundamental,PGR,Financials,4.87012,216.185,226.57,1103.42,0.0377979,50.5755,0.0480368,932
+backtest,fundamental,PLTR,Technology,7.20635,136.233,180.55,1301.11,0.0445695,319.364,0.325304,197
+backtest,fundamental,QCOM,Technology,6.85869,168.521,170.67,1170.57,0.0400981,14.7411,0.0127536,2059
+backtest,fundamental,SCHW,Financial Services,12.4363,82.3435,93.5,1162.79,0.0398315,138.745,0.135487,3662
+backtest,fundamental,TJX,Consumer Discretionary,8.81705,138.458,136.33,1202.03,0.0411756,-18.766,-0.015372,1636
+backtest,fundamental,VZ,Communication Services,24.9423,36.8463,46.8,1167.3,0.039986,248.268,0.270141,3662
+backtest,fundamental,WFC,Financial Services,13.6236,84.84,81.49,1110.19,0.0380296,-45.6396,-0.0394865,1513
 backtest,claude,AAPL,Technology,7.27872,341.739,351.19,2556.21,0.0672739,68.7885,0.0276545,3403
 backtest,claude,ADP,Industrials,8.36701,309.931,312.42,2614.02,0.0687953,20.8283,0.0080319,18
 backtest,claude,AMAT,Information Technology,7.0097,369.943,345.56,2422.27,0.0637489,-170.919,-0.0659105,2062
