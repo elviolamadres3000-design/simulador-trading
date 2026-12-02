@@ -206,13 +206,23 @@ def _mensual(eq: pd.Series, estrategia, modo):
 AÑOS_BT = 10
 
 
+SECTOR_YAHOO = {
+    "Information Technology": "Technology", "Health Care": "Healthcare", "Consumer Discretionary": "Consumer Cyclical",
+    "Consumer Staples": "Consumer Defensive", "Financials": "Financial Services", "Finance": "Financial Services",
+    "Materials": "Basic Materials", "Telecommunications": "Communication Services",
+}
+
+
 def exportar_estrategias(close, acc, amplio):
     params = cargar_params()
     sector = {}
     ua = ROOT / "data" / "universo_amplio.csv"
     if ua.exists():
         sector = pd.read_csv(ua).set_index("ticker")["sector"].dropna().to_dict()
+        # el universo amplio mezcla nombres GICS/Nasdaq: se llevan a los de Yahoo que usa el S&P 100
+        sector = {t: SECTOR_YAHOO.get(s, s) for t, s in sector.items()}
     sector.update(acc.set_index("ticker")["sector"].to_dict())
+    sector.update({"SPY": "ETF", "QQQ": "ETF"})
     precio = amplio.ffill().iloc[-1].combine_first(close.ffill().iloc[-1])
 
     # ---- paper en vivo
