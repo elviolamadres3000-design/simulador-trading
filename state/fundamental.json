@@ -1,5 +1,5 @@
 {
-  "ultima_fecha": "2026-12-01",
+  "ultima_fecha": "2026-12-02",
   "acciones": {
     "AAPL": 1.930564496618554,
     "ADBE": 2.887396269424865,
@@ -19,7 +19,7 @@
   },
   "caja": -5.5264529182877595,
   "params": {
-    "top_n": 15,
+    "top_n": 25,
     "peso_value": 0.3,
     "rebalanceo_dias": 21
   },
