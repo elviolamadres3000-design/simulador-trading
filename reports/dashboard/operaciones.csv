@@ -1,5 +1,5 @@
 fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
-2026-12-04,SPY,VENTA,17.3876,732.23,12731.7,minervini,16:00 cierre,-12.0028,backtest
+2026-12-04,SPY,VENTA,17.3876,728.44,12665.8,minervini,16:00 cierre,-77.9018,backtest
 2026-12-01,CON,COMPRA,17.8185,42.42,755.86,minervini,16:00 cierre,,paper
 2026-12-01,CROX,COMPRA,7.5662,162.03,1225.95,minervini,16:00 cierre,,paper
 2026-12-01,SPY,COMPRA,6.77,739.05,5003.38,minervini,16:00 cierre,,paper
