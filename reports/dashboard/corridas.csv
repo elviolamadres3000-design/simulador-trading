@@ -1,5 +1,6 @@
 workflow,inicio,estado,resultado,url
-Dashboard intradía,2026-12-07T18:01:45Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47885765823
+Dashboard intradía,2026-12-07T19:06:50Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47898534755
+Dashboard intradía,2026-12-07T18:01:45Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47885765823
 Dashboard intradía,2026-12-07T17:01:35Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47873654655
 Dashboard intradía,2026-12-07T16:01:22Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47861205180
 Fundamentales SEC (point-in-time),2026-12-06T13:55:50Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/47657819860
@@ -28,4 +29,3 @@ Backtest y aprendizaje diario,2026-12-02T00:48:30Z,completed,success,https://git
 Actualizar datos del dashboard,2026-12-02T00:29:53Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46779380542
 Actualizar datos del dashboard,2026-12-02T00:07:22Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46776069397
 Paper trading diario,2026-12-02T00:03:42Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46775519910
-Barrido Minervini,2026-12-02T00:01:01Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/46775111561
