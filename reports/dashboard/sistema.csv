@@ -1,8 +1,8 @@
 clave,valor
-generado_en,2026-12-07 14:18 (Lima)
+generado_en,2026-12-07 16:03 (Lima)
 datos_al_cierre,2026-12-07
 proxima_diaria,2026-12-07 17:30
 proxima_semanal,2026-12-07 18:15
 tickers_sin_datos,BK
 regimen_mercado,BAJISTA (SPY < SMA200)
-spy_vs_sma200,-1.62%
+spy_vs_sma200,-1.65%
