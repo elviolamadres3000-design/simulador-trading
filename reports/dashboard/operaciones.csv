@@ -1,4 +1,5 @@
 fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
+2026-12-09,CROX,VENTA,7.5662,153.75,1163.29,minervini,intradía,-62.6467,paper
 2026-12-09,CROX,VENTA,20.8974,153.75,3212.92,minervini,intradía,-241.785,backtest
 2026-12-04,MGNI,COMPRA,42.9715,28.92,1242.74,minervini,intradía,,paper
 2026-12-04,SPY,VENTA,6.77,728.08,4929.12,minervini,16:00 cierre,-74.2784,paper

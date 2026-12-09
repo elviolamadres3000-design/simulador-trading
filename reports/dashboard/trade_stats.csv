@@ -1,5 +1,5 @@
 modo,estrategia,trades_cerrados,win_rate,ganancia_prom,perdida_prom,profit_factor,mejor_trade,peor_trade,holding_prom_dias
-paper,minervini,1,0,,-74.2784,0,-74.2784,-74.2784,3
+paper,minervini,2,0,,-68.4626,0,-62.6467,-74.2784,5.5
 paper,fundamental,0,,,,,,,
 paper,claude,0,,,,,,,
 paper,hqdb,0,,,,,,,

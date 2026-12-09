@@ -1,7 +1,6 @@
 modo,estrategia,ticker,sector,acciones,precio_prom,precio,valor,peso,pnl,pnl_pct,dias
-paper,minervini,CON,Healthcare,17.8185,42.42,44.04,784.726,0.07845,28.8667,0.0381906,8
-paper,minervini,CROX,Consumer Cyclical,7.56621,162.03,156.56,1184.57,0.118422,-41.3858,-0.0337581,8
-paper,minervini,MGNI,Technology,42.9715,28.9201,31.16,1338.99,0.13386,96.2519,0.0774514,5
+paper,minervini,CON,Healthcare,17.8185,42.42,44.04,784.726,0.0786218,28.8667,0.0381906,8
+paper,minervini,MGNI,Technology,42.9715,28.9201,31.16,1338.99,0.134154,96.2519,0.0774514,5
 paper,fundamental,AAPL,Technology,1.93056,353.994,352.27,680.08,0.0688573,-3.3275,-0.00486898,9
 paper,fundamental,ADBE,Technology,2.8874,226.429,208.1,600.867,0.0608371,-52.922,-0.0809465,9
 paper,fundamental,AVGO,Technology,1.98727,324.294,316.37,628.713,0.0636564,-15.7477,-0.0244354,9

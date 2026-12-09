@@ -92,3 +92,4 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora
 2026-12-01,QQQ,COMPRA,14.909,670.01,9989.21,qqq,16:00 cierre
 2026-12-04,MGNI,COMPRA,42.9715,28.92,1242.74,minervini,intradía
 2026-12-04,SPY,VENTA,6.77,728.08,4929.12,minervini,16:00 cierre
+2026-12-09,CROX,VENTA,7.5662,153.75,1163.29,minervini,intradía
