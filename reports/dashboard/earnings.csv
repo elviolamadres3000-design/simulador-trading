@@ -1,5 +1,4 @@
 estrategia,ticker,fecha
-canasta,COST,2026-12-10
 canasta,ORCL,2026-12-14
 canasta,UNH,2027-01-12
 canasta,JPM,2027-01-14
@@ -71,4 +70,7 @@ canasta,HD,2027-02-23
 fundamental,NVDA,2027-02-24
 hqdb,NVDA,2027-02-24
 canasta,NVDA,2027-02-24
+fundamental,AVGO,2027-03-03
 claude,TGT,2027-03-03
+canasta,AVGO,2027-03-03
+fundamental,ADBE,2027-03-11
