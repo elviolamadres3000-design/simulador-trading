@@ -22,11 +22,11 @@ minervini,caja_spy,true
 fundamental,top_n,25
 fundamental,peso_value,0.3
 fundamental,rebalanceo_dias,21
-claude,lookback_mom,252
+claude,lookback_mom,126
 claude,skip_mom,21
 claude,lookback_vol,63
-claude,top_n,15
-claude,peso_mom,0.5
+claude,top_n,10
+claude,peso_mom,0.3
 claude,peso_lowvol,0.25
 claude,peso_calidad,0.25
 claude,filtro_regimen,true

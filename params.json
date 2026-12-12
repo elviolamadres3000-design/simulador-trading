@@ -27,11 +27,11 @@
     "rebalanceo_dias": 21
   },
   "claude": {
-    "lookback_mom": 252,
+    "lookback_mom": 126,
     "skip_mom": 21,
     "lookback_vol": 63,
-    "top_n": 15,
-    "peso_mom": 0.5,
+    "top_n": 10,
+    "peso_mom": 0.3,
     "peso_lowvol": 0.25,
     "peso_calidad": 0.25,
     "filtro_regimen": true,
