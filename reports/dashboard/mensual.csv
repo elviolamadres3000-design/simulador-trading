@@ -1,14 +1,14 @@
 modo,estrategia,anio,mes,retorno
-paper,minervini,2026,12,-0.0065698
+paper,minervini,2026,12,-0.00802508
 paper,fundamental,2026,11,0
-paper,fundamental,2026,12,-0.0558289
+paper,fundamental,2026,12,-0.0627826
 paper,claude,2026,11,0
-paper,claude,2026,12,-0.0440706
-paper,hqdb,2026,12,-0.0247686
-paper,canasta,2026,12,-0.0523214
-paper,qqq,2026,12,-0.0575632
+paper,claude,2026,12,-0.0497853
+paper,hqdb,2026,12,-0.0281565
+paper,canasta,2026,12,-0.0584175
+paper,qqq,2026,12,-0.0648573
 paper,benchmark,2026,11,0
-paper,benchmark,2026,12,-0.0547202
+paper,benchmark,2026,12,-0.0605543
 backtest,minervini,2016,12,-0.0141458
 backtest,minervini,2017,1,0.0174038
 backtest,minervini,2017,2,0.00836295
@@ -129,7 +129,7 @@ backtest,minervini,2026,8,0.0664404
 backtest,minervini,2026,9,-0.077001
 backtest,minervini,2026,10,-0.0121914
 backtest,minervini,2026,11,-0.0379762
-backtest,minervini,2026,12,-0.0041037
+backtest,minervini,2026,12,-0.00556295
 backtest,fundamental,2016,12,0.011158
 backtest,fundamental,2017,1,0.00129353
 backtest,fundamental,2017,2,0.0466438
@@ -250,7 +250,7 @@ backtest,fundamental,2026,8,0.00295486
 backtest,fundamental,2026,9,-0.0172807
 backtest,fundamental,2026,10,-0.0527269
 backtest,fundamental,2026,11,-0.04317
-backtest,fundamental,2026,12,-0.0575131
+backtest,fundamental,2026,12,-0.0634189
 backtest,claude,2016,12,-0.014979
 backtest,claude,2017,1,-0.000683561
 backtest,claude,2017,2,0.0505998
@@ -371,7 +371,7 @@ backtest,claude,2026,8,-0.0241502
 backtest,claude,2026,9,0.0520237
 backtest,claude,2026,10,-0.0960407
 backtest,claude,2026,11,-0.0546898
-backtest,claude,2026,12,-0.0217135
+backtest,claude,2026,12,-0.0232277
 backtest,hqdb,2016,12,0
 backtest,hqdb,2017,1,0
 backtest,hqdb,2017,2,0
@@ -492,7 +492,7 @@ backtest,hqdb,2026,8,0.0791698
 backtest,hqdb,2026,9,-0.0223238
 backtest,hqdb,2026,10,0.0231705
 backtest,hqdb,2026,11,-0.0339773
-backtest,hqdb,2026,12,-0.0151334
+backtest,hqdb,2026,12,-0.0198776
 backtest,canasta,2016,12,0.00193157
 backtest,canasta,2017,1,0.00660153
 backtest,canasta,2017,2,0.0329054
@@ -613,7 +613,7 @@ backtest,canasta,2026,8,0.0228341
 backtest,canasta,2026,9,0.00771334
 backtest,canasta,2026,10,-0.0398978
 backtest,canasta,2026,11,-0.0281394
-backtest,canasta,2026,12,-0.0403155
+backtest,canasta,2026,12,-0.0464047
 backtest,qqq,2016,12,0.0166789
 backtest,qqq,2017,1,0.0513756
 backtest,qqq,2017,2,0.04373
@@ -734,7 +734,7 @@ backtest,qqq,2026,8,0.0418141
 backtest,qqq,2026,9,0.0331757
 backtest,qqq,2026,10,-0.0666104
 backtest,qqq,2026,11,-0.0468325
-backtest,qqq,2026,12,-0.0406105
+backtest,qqq,2026,12,-0.0480398
 backtest,benchmark,2016,12,0.01419
 backtest,benchmark,2017,1,0.0178859
 backtest,benchmark,2017,2,0.0392724
@@ -855,4 +855,4 @@ backtest,benchmark,2026,8,0.0267959
 backtest,benchmark,2026,9,-0.00329301
 backtest,benchmark,2026,10,-0.00905967
 backtest,benchmark,2026,11,-0.0301661
-backtest,benchmark,2026,12,-0.0546743
+backtest,benchmark,2026,12,-0.0605035
