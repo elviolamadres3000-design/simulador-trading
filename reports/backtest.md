@@ -1,16 +1,16 @@
-# Backtest — 2026-12-12
+# Backtest — 2026-12-15
 
-Periodo: 2015-11-16 → 2026-12-11 · Universo: S&P 100 · Costos: 5 bps por lado
+Periodo: 2015-11-16 → 2026-12-14 · Universo: S&P 100 · Costos: 5 bps por lado
 
 | Estrategia | Retorno total | CAGR | Sharpe | Max DD | Volatilidad | Operaciones | Win rate |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Claude multifactor | +347.7% | +14.5% | 0.91 | -23.3% | 16.4% | 1732 | 71% |
-| Buy & hold QQQ | +521.9% | +18.0% | 0.85 | -35.1% | 22.5% | 1 | - |
-| Buy & hold SPY | +310.1% | +13.6% | 0.81 | -33.7% | 17.8% | 1 | - |
-| Minervini SEPA | +197.4% | +10.4% | 0.78 | -20.9% | 13.8% | 697 | 57% |
-| Canasta megacaps (igual peso) | +225.7% | +11.3% | 0.68 | -31.5% | 18.0% | 7172 | 85% |
-| Fundamentales (value+quality) | +180.3% | +9.8% | 0.61 | -31.8% | 17.8% | 3656 | 73% |
-| High Quality Dip Buying | +80.6% | +5.5% | 0.61 | -19.0% | 9.5% | 65 | 72% |
+| Claude multifactor | +334.0% | +14.2% | 0.89 | -23.0% | 16.4% | 1723 | 71% |
+| Buy & hold QQQ | +513.3% | +17.8% | 0.84 | -35.1% | 22.5% | 1 | - |
+| Buy & hold SPY | +305.6% | +13.5% | 0.80 | -33.7% | 17.8% | 1 | - |
+| Minervini SEPA | +176.0% | +9.6% | 0.75 | -22.1% | 13.6% | 684 | 57% |
+| Fundamentales (value+quality) | +223.4% | +11.2% | 0.69 | -31.9% | 17.7% | 3645 | 76% |
+| High Quality Dip Buying | +89.9% | +6.0% | 0.66 | -18.3% | 9.5% | 61 | 74% |
+| Canasta megacaps (igual peso) | +207.1% | +10.7% | 0.66 | -32.0% | 18.0% | 7161 | 84% |
 
 ![backtest](backtest.png)
 

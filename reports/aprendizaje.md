@@ -310,3 +310,27 @@ Entrenamiento: 2015-11-16 → 2025-12-11 · Holdout: 2025-12-11 → 2026-12-11
 - Cambios propuestos: {'lookback_mom': (252, 126), 'top_n': (15, 10), 'peso_mom': (0.5, 0.3)}
 - **Decisión: ADOPTADO**
 - Peores trades del último año: INTC -41.9% (2026-11-25), WDC -33.1% (2026-11-25), MRVL -48.0% (2026-11-25), FTNT -23.5% (2026-11-25), AMAT -21.6% (2026-11-25)
+
+## 2026-12-15 — re-optimización diaria
+Entrenamiento: 2015-11-16 → 2025-12-12 · Holdout: 2025-12-12 → 2026-12-14
+
+### minervini
+- Actual → Sharpe holdout 0.63, MaxDD -13.6%
+- Candidato (mejor en entrenamiento, Sharpe 0.82) → Sharpe holdout -0.04, MaxDD -10.7%
+- Cambios propuestos: {'estrechez': (0.08, 0.1), 'fund_min': (2, 3), 'vol_ruptura': (1.2, 1.5), 'stop_loss': (0.07, 0.06), 'dias_sin_avance': (15, 30), 'max_posiciones': (4, 6), 'venta_parcial': (0.2, 0.0), 'max_bases': (None, 3), 'piloto': (None, 0.0), 'max_distribucion': (None, 0)}
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: SPY -5.8% (2026-11-19), SPY -5.1% (2026-03-20), RELY -15.2% (2026-11-05), PARR -7.0% (2026-09-21), LPG -7.0% (2026-09-23)
+
+### fundamental
+- Actual → Sharpe holdout -0.16, MaxDD -18.8%
+- Candidato (mejor en entrenamiento, Sharpe 0.75) → Sharpe holdout -0.16, MaxDD -18.8%
+- Cambios propuestos: ninguno
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: WDC -32.7% (2026-11-27), PLTR -16.9% (2026-07-30), FTNT -20.7% (2026-11-27), MPC -18.1% (2026-11-27), NEM -14.9% (2026-06-30)
+
+### claude
+- Actual → Sharpe holdout 0.54, MaxDD -23.0%
+- Candidato (mejor en entrenamiento, Sharpe 0.96) → Sharpe holdout 0.54, MaxDD -23.0%
+- Cambios propuestos: ninguno
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: FTNT -24.7% (2026-11-11), GOOGL -18.1% (2026-11-11), GEV -16.6% (2026-09-14), MPC -15.5% (2026-11-11), PANW -15.5% (2026-11-11)
