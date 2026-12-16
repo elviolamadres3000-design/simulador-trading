@@ -13,7 +13,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-12-11,PLTR,VENTA,19.0048,179.83,3417.64,claude,16:00 cierre,141.21,backtest
 2026-12-11,TMO,VENTA,6.3014,670.87,4227.43,claude,16:00 cierre,-295.16,backtest
 2026-12-09,CROX,VENTA,7.5662,153.75,1163.29,minervini,intradía,-62.6467,paper
-2026-12-09,CROX,VENTA,20.4528,153.75,3144.57,minervini,intradía,-236.632,backtest
+2026-12-09,CROX,VENTA,20.4528,153.75,3144.56,minervini,intradía,-236.632,backtest
 2026-12-08,AAPL,VENTA,0.0554,354.05,19.62,canasta,16:00 cierre,9.15762,backtest
 2026-12-08,ABBV,VENTA,0.0258,290.91,7.51,canasta,16:00 cierre,3.46625,backtest
 2026-12-08,AMAT,COMPRA,0.2593,316.38,82.04,canasta,16:00 cierre,,backtest
@@ -192,7 +192,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-11-27,VZ,VENTA,5.1654,47.54,245.57,fundamental,16:00 cierre,51.2178,backtest
 2026-11-27,WDC,VENTA,3.3295,291.95,972.07,fundamental,16:00 cierre,-472.245,backtest
 2026-11-27,WFC,COMPRA,14.6673,82.28,1206.82,fundamental,16:00 cierre,,backtest
-2026-11-19,SPY,VENTA,27.7532,715.87,19867.7,minervini,16:00 cierre,-1219.87,backtest
+2026-11-19,SPY,VENTA,27.7532,715.87,19867.7,minervini,16:00 cierre,-1219.88,backtest
 2026-11-11,AAPL,VENTA,2.0321,355.36,722.14,claude,16:00 cierre,29.1582,backtest
 2026-11-11,ABBV,COMPRA,15.3318,294.98,4522.58,claude,16:00 cierre,,backtest
 2026-11-11,ANET,COMPRA,22.9946,196.68,4522.58,claude,16:00 cierre,,backtest
@@ -264,11 +264,11 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-11-09,WFC,COMPRA,7.6595,85.49,654.81,canasta,16:00 cierre,,backtest
 2026-11-09,WMT,VENTA,0.9617,125.41,120.61,canasta,16:00 cierre,54.6636,backtest
 2026-11-09,XOM,VENTA,0.0788,163.7,12.91,canasta,16:00 cierre,0.443492,backtest
-2026-11-05,CON,VENTA,48.1656,44.13,2125.53,minervini,intradía,354.268,backtest
+2026-11-05,CON,VENTA,48.1656,44.13,2125.53,minervini,intradía,354.273,backtest
 2026-11-05,RELY,VENTA,133.862,22.62,3027.96,minervini,intradía,-544.819,backtest
 2026-11-05,SPY,COMPRA,9.116,733,6682.06,minervini,16:00 cierre,,backtest
 2026-11-04,RELY,COMPRA,133.862,26.69,3572.78,minervini,intradía,,backtest
-2026-11-04,SPY,VENTA,8.7746,766.81,6728.44,minervini,16:00 cierre,-53.8167,backtest
+2026-11-04,SPY,VENTA,8.7746,766.81,6728.44,minervini,16:00 cierre,-53.8242,backtest
 2026-10-28,AAPL,VENTA,0.2769,343.57,95.12,fundamental,16:00 cierre,22.9075,backtest
 2026-10-28,BABA,COMPRA,0.4903,100.96,49.5,fundamental,16:00 cierre,,backtest
 2026-10-28,BAC,COMPRA,1.298,50.51,65.56,fundamental,16:00 cierre,,backtest
@@ -366,15 +366,15 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-10-12,XOM,VENTA,0.0561,171.07,9.59,canasta,16:00 cierre,0.729192,backtest
 2026-10-09,HALO,VENTA,68.0464,110.42,7513.68,minervini,16:00 cierre,-31.2965,backtest
 2026-10-09,SPY,COMPRA,9.1234,778.57,7103.19,minervini,16:00 cierre,,backtest
-2026-10-08,CON,COMPRA,96.3312,36.77,3542.56,minervini,intradía,,backtest
-2026-10-08,SPY,VENTA,9.1053,773.93,7046.85,minervini,16:00 cierre,49.5496,backtest
+2026-10-08,CON,COMPRA,96.3312,36.77,3542.55,minervini,intradía,,backtest
+2026-10-08,SPY,VENTA,9.1053,773.93,7046.85,minervini,16:00 cierre,49.5271,backtest
 2026-10-06,ADBE,VENTA,2.857,238.12,680.31,hqdb,16:00 cierre,-711.921,backtest
 2026-10-05,FET,COMPRA,41.4666,85.3,3537.1,minervini,intradía,,backtest
-2026-10-05,SPY,VENTA,9.4238,774.83,7301.81,minervini,16:00 cierre,59.7642,backtest
+2026-10-05,SPY,VENTA,9.4238,774.83,7301.81,minervini,16:00 cierre,59.741,backtest
 2026-10-01,SPY,COMPRA,9.0828,763.99,6939.18,minervini,16:00 cierre,,backtest
-2026-10-01,ZETA,VENTA,110.791,29.77,3298.16,minervini,intradía,-248.171,backtest
+2026-10-01,ZETA,VENTA,110.791,29.77,3298.16,minervini,intradía,-248.174,backtest
 2026-09-30,ETON,VENTA,95.7816,51.49,4931.79,minervini,16:00 cierre,1527.72,backtest
-2026-09-30,SPY,VENTA,0.3082,762.63,235.07,minervini,16:00 cierre,-2.48223,backtest
+2026-09-30,SPY,VENTA,0.3082,762.63,235.07,minervini,16:00 cierre,-2.48337,backtest
 2026-09-30,ZETA,COMPRA,110.791,32.01,3546.41,minervini,intradía,,backtest
 2026-09-29,AAPL,VENTA,0.2191,329.15,72.1,fundamental,16:00 cierre,14.9664,backtest
 2026-09-29,BABA,COMPRA,0.9274,107.74,99.92,fundamental,16:00 cierre,,backtest
@@ -404,15 +404,15 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-09-29,TJX,VENTA,0.1241,133.33,16.55,fundamental,16:00 cierre,0.376667,backtest
 2026-09-29,VZ,COMPRA,1.8512,45.28,83.82,fundamental,16:00 cierre,,backtest
 2026-09-29,WDC,VENTA,0.0276,453.24,12.52,fundamental,16:00 cierre,0.418908,backtest
-2026-09-23,LPG,VENTA,135.012,51.52,6956.22,minervini,intradía,-524.015,backtest
-2026-09-23,SPY,COMPRA,9.3564,767.81,7183.9,minervini,16:00 cierre,,backtest
+2026-09-23,LPG,VENTA,135.011,51.52,6956.22,minervini,intradía,-524.01,backtest
+2026-09-23,SPY,COMPRA,9.3563,767.81,7183.9,minervini,16:00 cierre,,backtest
 2026-09-21,PARR,VENTA,86.7538,80.88,7016.83,minervini,intradía,-528.333,backtest
-2026-09-21,SPY,COMPRA,9.5528,773.5,7389.12,minervini,16:00 cierre,,backtest
+2026-09-21,SPY,COMPRA,9.5528,773.5,7389.11,minervini,16:00 cierre,,backtest
 2026-09-18,HALO,COMPRA,68.0464,110.88,7544.98,minervini,intradía,,backtest
 2026-09-18,PARR,COMPRA,86.7538,86.97,7544.98,minervini,intradía,,backtest
-2026-09-18,SPY,VENTA,19.8883,761.69,15148.7,minervini,16:00 cierre,404.594,backtest
-2026-09-16,LPG,COMPRA,135.012,55.4,7479.81,minervini,intradía,,backtest
-2026-09-16,SPY,VENTA,8.6788,752.18,6528.06,minervini,16:00 cierre,94.0202,backtest
+2026-09-18,SPY,VENTA,19.8883,761.69,15148.7,minervini,16:00 cierre,404.564,backtest
+2026-09-16,LPG,COMPRA,135.011,55.4,7479.8,minervini,intradía,,backtest
+2026-09-16,SPY,VENTA,8.6788,752.18,6528.06,minervini,16:00 cierre,94.007,backtest
 2026-09-14,AAPL,VENTA,16.7375,332.83,5570.71,claude,16:00 cierre,687.666,backtest
 2026-09-14,AMD,COMPRA,9.8156,493.41,4843.12,claude,16:00 cierre,,backtest
 2026-09-14,FTNT,COMPRA,28.4588,170.18,4843.12,claude,16:00 cierre,,backtest
@@ -592,7 +592,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-07-30,TJX,VENTA,0.2578,158.2,40.78,fundamental,16:00 cierre,7.41479,backtest
 2026-07-30,VZ,VENTA,2.5522,45.41,115.88,fundamental,16:00 cierre,21.4744,backtest
 2026-07-30,WDC,COMPRA,0.4653,532.59,247.81,fundamental,16:00 cierre,,backtest
-2026-07-17,ETON,VENTA,95.7816,42.65,4084.89,minervini,intradía,681.01,backtest
+2026-07-17,ETON,VENTA,95.7816,42.65,4084.89,minervini,intradía,681.008,backtest
 2026-07-17,SPY,COMPRA,0.8419,741.45,624.26,minervini,16:00 cierre,,backtest
 2026-07-17,AAPL,VENTA,0.3159,333.2,105.27,canasta,16:00 cierre,51.009,backtest
 2026-07-17,ABBV,VENTA,0.5002,252.94,126.53,canasta,16:00 cierre,51.199,backtest
@@ -688,8 +688,8 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-06-30,VZ,COMPRA,2.9801,40.99,122.17,fundamental,16:00 cierre,,backtest
 2026-06-30,WDC,VENTA,0.4874,638.18,311.02,fundamental,16:00 cierre,110.091,backtest
 2026-06-26,ETON,COMPRA,191.563,35.54,6808.15,minervini,intradía,,backtest
-2026-06-26,SPY,VENTA,9.1543,727.18,6656.86,minervini,16:00 cierre,-78.6271,backtest
-2026-06-24,CSTM,VENTA,103.008,32.66,3364.25,minervini,16:00 cierre,108.155,backtest
+2026-06-26,SPY,VENTA,9.1543,727.18,6656.86,minervini,16:00 cierre,-78.648,backtest
+2026-06-24,CSTM,VENTA,103.008,32.66,3364.24,minervini,16:00 cierre,108.155,backtest
 2026-06-24,SPY,COMPRA,9.2259,731.42,6748.01,minervini,16:00 cierre,,backtest
 2026-06-17,AAPL,COMPRA,0.1992,295.47,58.85,canasta,16:00 cierre,,backtest
 2026-06-17,ABBV,COMPRA,0.1381,218.33,30.16,canasta,16:00 cierre,,backtest
@@ -761,7 +761,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-06-12,TXN,COMPRA,17.1827,298.13,5122.69,claude,16:00 cierre,,backtest
 2026-06-12,WDC,VENTA,0.1556,562.45,87.5,claude,16:00 cierre,10.7225,backtest
 2026-06-05,CIEN,VENTA,7.3033,488.21,3565.53,minervini,16:00 cierre,2037.77,backtest
-2026-06-05,SPY,COMPRA,9.1767,733.83,6734.16,minervini,16:00 cierre,,backtest
+2026-06-05,SPY,COMPRA,9.1767,733.83,6734.15,minervini,16:00 cierre,,backtest
 2026-05-29,AAPL,VENTA,0.4479,311.55,139.53,fundamental,16:00 cierre,25.0622,backtest
 2026-05-29,ANET,COMPRA,0.8458,159.47,134.87,fundamental,16:00 cierre,,backtest
 2026-05-29,BABA,COMPRA,11.0979,123.09,1366.04,fundamental,16:00 cierre,,backtest
@@ -792,7 +792,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-05-29,VZ,COMPRA,0.6533,46.29,30.24,fundamental,16:00 cierre,,backtest
 2026-05-29,WDC,VENTA,0.5841,530.62,309.94,fundamental,16:00 cierre,69.1069,backtest
 2026-05-22,MTZ,VENTA,8.5521,382.11,3267.84,minervini,16:00 cierre,-55.2471,backtest
-2026-05-22,SPY,COMPRA,9.4765,741.88,7030.41,minervini,16:00 cierre,,backtest
+2026-05-22,SPY,COMPRA,9.4764,741.88,7030.41,minervini,16:00 cierre,,backtest
 2026-05-19,AAPL,VENTA,0.1399,298.49,41.76,canasta,16:00 cierre,19.3498,backtest
 2026-05-19,ABBV,COMPRA,0.0371,210.95,7.83,canasta,16:00 cierre,,backtest
 2026-05-19,AMAT,COMPRA,0.0345,405.36,14,canasta,16:00 cierre,,backtest
@@ -1064,7 +1064,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2026-03-13,PLD,VENTA,30.8143,128.73,3966.87,claude,16:00 cierre,-244.933,backtest
 2026-03-13,TJX,VENTA,1.6733,153.89,257.5,claude,16:00 cierre,14.9387,backtest
 2026-03-03,SPY,COMPRA,9.1381,675.06,6168.71,minervini,16:00 cierre,,backtest
-2026-03-03,STX,VENTA,5.2094,356.46,1856.94,minervini,16:00 cierre,309.583,backtest
+2026-03-03,STX,VENTA,5.2094,356.46,1856.93,minervini,16:00 cierre,309.583,backtest
 2026-02-27,AAPL,COMPRA,0.0531,263.51,14,fundamental,16:00 cierre,,backtest
 2026-02-27,ABT,VENTA,11.7889,114.1,1345.16,fundamental,16:00 cierre,-135.177,backtest
 2026-02-27,ADBE,VENTA,4.0927,262.41,1073.95,fundamental,16:00 cierre,-596.493,backtest
@@ -1662,7 +1662,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-09-26,VZ,COMPRA,1.99,40.2,79.99,fundamental,16:00 cierre,,backtest
 2025-09-25,AFRM,VENTA,18.9757,77.94,1478.96,minervini,16:00 cierre,128.277,backtest
 2025-09-25,SPY,COMPRA,9.0338,651.03,5881.24,minervini,16:00 cierre,,backtest
-2025-09-19,SPY,VENTA,8.9507,656.62,5877.15,minervini,16:00 cierre,236.171,backtest
+2025-09-19,SPY,VENTA,8.9507,656.62,5877.15,minervini,16:00 cierre,236.137,backtest
 2025-09-19,UI,COMPRA,9.5316,623.42,5942.26,minervini,intradía,,backtest
 2025-09-11,ANET,COMPRA,24.4041,153.04,3734.81,claude,16:00 cierre,,backtest
 2025-09-11,APH,VENTA,5.0065,59.24,296.58,claude,16:00 cierre,47.8184,backtest
@@ -1678,7 +1678,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-09-11,TJX,COMPRA,26.9383,138.64,3734.81,claude,16:00 cierre,,backtest
 2025-09-11,UBER,VENTA,1.6986,94.68,160.83,claude,16:00 cierre,13.4479,backtest
 2025-09-05,APH,COMPRA,102.008,56.03,5715.55,minervini,intradía,,backtest
-2025-09-05,SPY,VENTA,8.8791,638.56,5669.85,minervini,16:00 cierre,73.9255,backtest
+2025-09-05,SPY,VENTA,8.8791,638.56,5669.85,minervini,16:00 cierre,73.8941,backtest
 2025-09-02,DASH,VENTA,5.8079,244.1,1417.7,minervini,16:00 cierre,109.445,backtest
 2025-09-02,SPY,COMPRA,8.944,631.68,5649.77,minervini,16:00 cierre,,backtest
 2025-08-29,AFRM,VENTA,18.9757,92,1745.76,minervini,intradía,395.076,backtest
@@ -1771,8 +1771,8 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-08-12,SCHW,VENTA,2.097,97.1,203.63,claude,16:00 cierre,21.735,backtest
 2025-08-12,UBER,COMPRA,1.4612,91.73,134.04,claude,16:00 cierre,,backtest
 2025-08-11,LLY,COMPRA,2.607,629.09,1640.06,hqdb,16:00 cierre,,backtest
-2025-08-08,EYE,VENTA,64.0691,22.64,1450.53,minervini,16:00 cierre,159.21,backtest
-2025-08-08,SPY,COMPRA,8.7244,628.64,5484.44,minervini,16:00 cierre,,backtest
+2025-08-08,EYE,VENTA,64.0691,22.64,1450.52,minervini,16:00 cierre,159.209,backtest
+2025-08-08,SPY,COMPRA,8.7243,628.64,5484.44,minervini,16:00 cierre,,backtest
 2025-08-07,DASH,VENTA,5.8079,272.64,1583.46,minervini,intradía,275.205,backtest
 2025-08-04,AFRM,COMPRA,37.9513,71.18,2701.37,minervini,intradía,,backtest
 2025-08-04,SPY,VENTA,8.7817,622.71,5468.44,minervini,16:00 cierre,81.8824,backtest
@@ -1924,7 +1924,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-07-03,UNH,COMPRA,0.0241,296.75,7.16,canasta,16:00 cierre,,backtest
 2025-07-03,WFC,VENTA,0.3611,80.86,29.2,canasta,16:00 cierre,7.83396,backtest
 2025-07-03,WMT,COMPRA,0.297,97.12,28.85,canasta,16:00 cierre,,backtest
-2025-07-01,EYE,VENTA,64.0691,24.19,1549.58,minervini,intradía,258.518,backtest
+2025-07-01,EYE,VENTA,64.0691,24.19,1549.58,minervini,intradía,258.517,backtest
 2025-06-27,AAPL,COMPRA,0.155,199.96,30.99,fundamental,16:00 cierre,,backtest
 2025-06-27,ABT,COMPRA,0.1266,129.96,16.45,fundamental,16:00 cierre,,backtest
 2025-06-27,ADBE,COMPRA,0.2543,385.83,98.14,fundamental,16:00 cierre,,backtest
@@ -1972,10 +1972,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-06-11,SCHW,COMPRA,42.4379,86.74,3680.86,claude,16:00 cierre,,backtest
 2025-06-11,TJX,COMPRA,2.7089,122.21,331.05,claude,16:00 cierre,,backtest
 2025-06-11,UBER,COMPRA,42.514,86.58,3680.86,claude,16:00 cierre,,backtest
-2025-06-09,PLMR,VENTA,15.4146,154.17,2376.52,minervini,intradía,-178.921,backtest
+2025-06-09,PLMR,VENTA,15.4146,154.17,2376.51,minervini,intradía,-178.921,backtest
 2025-06-09,SPY,COMPRA,8.8017,589.9,5192.08,minervini,16:00 cierre,,backtest
 2025-06-05,BROS,COMPRA,35.2648,73.5,2591.96,minervini,intradía,,backtest
-2025-06-05,SPY,VENTA,8.8923,583.37,5187.52,minervini,16:00 cierre,87.9657,backtest
+2025-06-05,SPY,VENTA,8.8923,583.37,5187.52,minervini,16:00 cierre,87.9683,backtest
 2025-06-05,LLY,VENTA,2.2234,758.29,1685.96,hqdb,16:00 cierre,94.942,backtest
 2025-06-04,AAPL,COMPRA,0.0864,201.69,17.43,canasta,16:00 cierre,,backtest
 2025-06-04,ABBV,COMPRA,0.1539,179.05,27.56,canasta,16:00 cierre,,backtest
@@ -2028,12 +2028,12 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2025-06-04,VZ,VENTA,11.4796,39.22,450.26,canasta,16:00 cierre,-25.362,backtest
 2025-06-04,WFC,COMPRA,0.1859,72.91,13.55,canasta,16:00 cierre,,backtest
 2025-06-04,WMT,COMPRA,0.2362,98.1,23.17,canasta,16:00 cierre,,backtest
-2025-06-03,SPY,VENTA,8.8261,586.36,5175.31,minervini,16:00 cierre,113.702,backtest
+2025-06-03,SPY,VENTA,8.8261,586.36,5175.31,minervini,16:00 cierre,113.704,backtest
 2025-06-03,TPC,COMPRA,69.1827,37.68,2607.06,minervini,intradía,,backtest
 2025-06-02,EYE,COMPRA,128.138,20.16,2582.63,minervini,intradía,,backtest
-2025-06-02,SPY,VENTA,8.7271,583.04,5088.21,minervini,16:00 cierre,83.4526,backtest
+2025-06-02,SPY,VENTA,8.7271,583.04,5088.21,minervini,16:00 cierre,83.455,backtest
 2025-05-30,PLMR,COMPRA,15.4146,165.78,2555.39,minervini,intradía,,backtest
-2025-05-30,SPY,VENTA,8.833,579.77,5121.11,minervini,16:00 cierre,55.5813,backtest
+2025-05-30,SPY,VENTA,8.833,579.77,5121.11,minervini,16:00 cierre,55.5838,backtest
 2025-05-29,LLY,COMPRA,2.2234,715.6,1591.04,hqdb,16:00 cierre,,backtest
 2025-05-28,AAPL,COMPRA,0.4541,199.3,90.51,fundamental,16:00 cierre,,backtest
 2025-05-28,ABT,COMPRA,0.2313,127.67,29.53,fundamental,16:00 cierre,,backtest
@@ -2744,12 +2744,12 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-11-06,PANW,VENTA,18.8296,192.59,3626.39,claude,16:00 cierre,282.913,backtest
 2024-11-06,PM,VENTA,30.2281,116.67,3526.69,claude,16:00 cierre,282.029,backtest
 2024-11-06,TJX,COMPRA,0.2106,112.42,23.67,claude,16:00 cierre,,backtest
-2024-11-01,MCY,VENTA,38.6306,63.98,2471.71,minervini,intradía,-186.164,backtest
+2024-11-01,MCY,VENTA,38.6305,63.98,2471.71,minervini,intradía,-186.171,backtest
 2024-11-01,SPY,COMPRA,9.1175,558.16,5089.02,minervini,16:00 cierre,,backtest
 2024-10-31,HOOD,VENTA,107.697,23.49,2529.8,minervini,16:00 cierre,-68.9245,backtest
 2024-10-31,SPY,COMPRA,9.234,555.81,5132.4,minervini,16:00 cierre,,backtest
 2024-10-30,DUOL,COMPRA,8.9495,296.97,2657.75,minervini,intradía,,backtest
-2024-10-30,MCY,COMPRA,38.6306,68.8,2657.75,minervini,intradía,,backtest
+2024-10-30,MCY,COMPRA,38.6305,68.8,2657.75,minervini,intradía,,backtest
 2024-10-30,SPY,VENTA,18.6576,566.93,10577.5,minervini,16:00 cierre,259.678,backtest
 2024-10-23,ADBE,COMPRA,2.0123,485.03,976.04,fundamental,16:00 cierre,,backtest
 2024-10-23,ADP,VENTA,0.091,274.44,24.99,fundamental,16:00 cierre,7.35362,backtest
@@ -2854,7 +2854,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-10-08,PM,COMPRA,2.3045,110.61,254.9,claude,16:00 cierre,,backtest
 2024-10-08,TJX,COMPRA,1.524,110.3,168.09,claude,16:00 cierre,,backtest
 2024-10-07,ADBE,COMPRA,2.857,487.3,1392.23,hqdb,16:00 cierre,,backtest
-2024-10-02,LTH,VENTA,102.138,23.47,2397.5,minervini,intradía,-180.778,backtest
+2024-10-02,LTH,VENTA,102.138,23.47,2397.5,minervini,intradía,-180.781,backtest
 2024-10-02,SPY,COMPRA,9.1962,556.03,5113.33,minervini,16:00 cierre,,backtest
 2024-09-24,ADP,VENTA,0.0182,261.76,4.77,fundamental,16:00 cierre,1.23995,backtest
 2024-09-24,AMAT,COMPRA,0.2658,193.39,51.4,fundamental,16:00 cierre,,backtest
@@ -3443,7 +3443,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-04-19,SPY,COMPRA,9.1026,480.96,4377.96,minervini,16:00 cierre,,backtest
 2024-04-16,SPY,COMPRA,10.0497,489.09,4915.18,minervini,16:00 cierre,,backtest
 2024-04-16,TOL,VENTA,11.8261,112.13,1326.11,minervini,16:00 cierre,324.746,backtest
-2024-04-10,GFF,VENTA,37.472,66.04,2474.76,minervini,16:00 cierre,277.919,backtest
+2024-04-10,GFF,VENTA,37.472,66.04,2474.76,minervini,16:00 cierre,277.916,backtest
 2024-04-10,SPY,COMPRA,9.8316,499.38,4909.68,minervini,16:00 cierre,,backtest
 2024-04-09,DECK,VENTA,9.2204,144.63,1333.59,minervini,16:00 cierre,346.682,backtest
 2024-04-09,SPY,COMPRA,9.7643,504.43,4925.38,minervini,16:00 cierre,,backtest
@@ -3541,7 +3541,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-03-22,UNH,COMPRA,0.0815,460.64,37.54,canasta,16:00 cierre,,backtest
 2024-03-22,WFC,VENTA,0.3134,53.65,16.81,canasta,16:00 cierre,5.26538,backtest
 2024-03-22,WMT,VENTA,0.1613,59.29,9.56,canasta,16:00 cierre,3.48424,backtest
-2024-03-20,GFF,VENTA,37.472,70.35,2636.08,minervini,intradía,439.423,backtest
+2024-03-20,GFF,VENTA,37.472,70.35,2636.08,minervini,intradía,439.42,backtest
 2024-03-18,ADBE,COMPRA,2.4832,513.86,1276.02,hqdb,16:00 cierre,,backtest
 2024-03-08,ADP,COMPRA,13.7896,226.9,3128.89,claude,16:00 cierre,,backtest
 2024-03-08,ANET,VENTA,0.729,68.28,49.77,claude,16:00 cierre,4.96991,backtest
@@ -3655,10 +3655,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-02-07,TJX,COMPRA,0.6917,94.1,65.09,claude,16:00 cierre,,backtest
 2024-02-07,VZ,COMPRA,91.9504,33.8,3108.14,claude,16:00 cierre,,backtest
 2024-02-02,ABT,VENTA,10.752,105.76,1137.18,hqdb,16:00 cierre,90.2815,backtest
-2024-01-30,GFF,COMPRA,74.9441,58.62,4393.47,minervini,intradía,,backtest
-2024-01-30,SPY,VENTA,9.2328,475.33,4388.68,minervini,16:00 cierre,164.552,backtest
+2024-01-30,GFF,COMPRA,74.944,58.62,4393.47,minervini,intradía,,backtest
+2024-01-30,SPY,VENTA,9.2328,475.33,4388.68,minervini,16:00 cierre,164.557,backtest
 2024-01-29,DECK,VENTA,9.2204,128.44,1184.23,minervini,intradía,197.408,backtest
-2024-01-29,SPY,VENTA,0.0167,475.7,7.96,minervini,16:00 cierre,0.303816,backtest
+2024-01-29,SPY,VENTA,0.0167,475.7,7.96,minervini,16:00 cierre,0.303825,backtest
 2024-01-25,AAPL,COMPRA,0.021,191.69,4.02,canasta,16:00 cierre,,backtest
 2024-01-25,ABBV,VENTA,0.1677,150.88,25.3,canasta,16:00 cierre,8.09668,backtest
 2024-01-25,ABT,VENTA,0.0715,106.09,7.59,canasta,16:00 cierre,1.69141,backtest
@@ -3740,7 +3740,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-01-24,VZ,VENTA,1.8623,34.52,64.29,fundamental,16:00 cierre,2.23839,backtest
 2024-01-24,WFC,COMPRA,0.6015,46.15,27.76,fundamental,16:00 cierre,,backtest
 2024-01-08,NVDA,COMPRA,81.0964,50.21,4071.61,minervini,intradía,,backtest
-2024-01-08,SPY,VENTA,8.9156,459.56,4097.27,minervini,16:00 cierre,23.194,backtest
+2024-01-08,SPY,VENTA,8.9156,459.56,4097.27,minervini,16:00 cierre,23.199,backtest
 2024-01-08,AAPL,VENTA,14.1822,183.19,2597.98,claude,16:00 cierre,-94.5909,backtest
 2024-01-08,ADBE,COMPRA,0.4531,580.55,263.06,claude,16:00 cierre,,backtest
 2024-01-08,ADP,COMPRA,13.1028,220.35,2887.21,claude,16:00 cierre,,backtest
@@ -3759,7 +3759,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2024-01-04,QLYS,VENTA,10.7715,184.21,1984.22,minervini,16:00 cierre,-1.51199,backtest
 2024-01-04,SPY,COMPRA,8.8545,452.47,4006.41,minervini,16:00 cierre,,backtest
 2023-12-27,SNPS,VENTA,3.8854,518.1,2013.04,minervini,16:00 cierre,146.616,backtest
-2023-12-27,SPY,COMPRA,8.9209,461.41,4116.21,minervini,16:00 cierre,,backtest
+2023-12-27,SPY,COMPRA,8.9209,461.41,4116.2,minervini,16:00 cierre,,backtest
 2023-12-26,AAPL,COMPRA,0.108,190.58,20.59,canasta,16:00 cierre,,backtest
 2023-12-26,ABBV,VENTA,0.1081,139.94,15.12,canasta,16:00 cierre,4.03654,backtest
 2023-12-26,ABT,COMPRA,0.0301,102.55,3.09,canasta,16:00 cierre,,backtest
@@ -4010,7 +4010,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-10-27,UNH,VENTA,0.0583,489.54,28.55,canasta,16:00 cierre,11.1031,backtest
 2023-10-27,WFC,COMPRA,0.127,35.83,4.55,canasta,16:00 cierre,,backtest
 2023-10-27,WMT,VENTA,0.3221,51.95,16.73,canasta,16:00 cierre,5.43252,backtest
-2023-10-25,SPY,VENTA,36.4247,402.69,14667.7,minervini,16:00 cierre,-430.728,backtest
+2023-10-25,SPY,VENTA,36.4247,402.69,14667.7,minervini,16:00 cierre,-430.73,backtest
 2023-10-23,ADP,VENTA,0.1396,223.09,31.15,fundamental,16:00 cierre,5.35371,backtest
 2023-10-23,AMAT,VENTA,0.1182,130.92,15.47,fundamental,16:00 cierre,0.834001,backtest
 2023-10-23,BABA,COMPRA,0.498,75.76,37.73,fundamental,16:00 cierre,,backtest
@@ -4056,7 +4056,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-10-06,PG,VENTA,18.9214,132.27,2502.79,claude,16:00 cierre,-223.651,backtest
 2023-10-06,TJX,COMPRA,30.3009,84.87,2571.77,claude,16:00 cierre,,backtest
 2023-10-04,SPY,COMPRA,9.0817,409.54,3719.36,minervini,16:00 cierre,,backtest
-2023-10-04,WFRD,VENTA,23.2336,82.54,1917.77,minervini,16:00 cierre,-6.11866,backtest
+2023-10-04,WFRD,VENTA,23.2336,82.54,1917.77,minervini,16:00 cierre,-6.10866,backtest
 2023-09-29,AAPL,COMPRA,0.0923,168.8,15.58,canasta,16:00 cierre,,backtest
 2023-09-29,ABBV,VENTA,0.1745,133.57,23.31,canasta,16:00 cierre,5.86921,backtest
 2023-09-29,ABT,COMPRA,0.0475,90.43,4.29,canasta,16:00 cierre,,backtest
@@ -4139,7 +4139,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-09-22,VZ,VENTA,0.4793,26.8,12.85,fundamental,16:00 cierre,-3.16812,backtest
 2023-09-22,WFC,VENTA,0.0884,38.11,3.37,fundamental,16:00 cierre,-0.157642,backtest
 2023-09-19,HURN,COMPRA,18.9213,102.84,1945.86,minervini,intradía,,backtest
-2023-09-19,SPY,VENTA,8.9595,426.95,3825.25,minervini,16:00 cierre,10.4315,backtest
+2023-09-19,SPY,VENTA,8.9595,426.95,3825.25,minervini,16:00 cierre,10.4331,backtest
 2023-09-07,GE,VENTA,21.9019,87.64,1919.52,minervini,16:00 cierre,49.4225,backtest
 2023-09-07,LLY,COMPRA,3.4693,552.02,1915.11,minervini,intradía,,backtest
 2023-09-07,SPY,COMPRA,0.1376,427.51,58.83,minervini,16:00 cierre,,backtest
@@ -4210,7 +4210,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-08-31,WFC,COMPRA,0.8491,38.16,32.4,canasta,16:00 cierre,,backtest
 2023-08-31,WMT,VENTA,0.1754,52.42,9.19,canasta,16:00 cierre,3.04073,backtest
 2023-08-29,CRS,COMPRA,31.7743,59.92,1903.97,minervini,intradía,,backtest
-2023-08-29,SPY,VENTA,8.8652,431.65,3826.64,minervini,16:00 cierre,52.2312,backtest
+2023-08-29,SPY,VENTA,8.8652,431.65,3826.64,minervini,16:00 cierre,52.2329,backtest
 2023-08-23,EXTR,VENTA,67.5176,28.1,1897.24,minervini,16:00 cierre,-0.67544,backtest
 2023-08-23,IBP,VENTA,13.1245,138.62,1819.38,minervini,16:00 cierre,-78.6018,backtest
 2023-08-23,SPY,COMPRA,17.687,425.76,7530.39,minervini,16:00 cierre,,backtest
@@ -4241,7 +4241,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-08-23,TXN,COMPRA,0.2386,155.1,37.01,fundamental,16:00 cierre,,backtest
 2023-08-23,WFC,COMPRA,0.9039,38.46,34.76,fundamental,16:00 cierre,,backtest
 2023-08-09,SPY,VENTA,8.7749,428.37,3758.9,minervini,16:00 cierre,306.218,backtest
-2023-08-09,WFRD,COMPRA,23.2336,82.8,1923.82,minervini,intradía,,backtest
+2023-08-09,WFRD,COMPRA,23.2336,82.8,1923.81,minervini,intradía,,backtest
 2023-08-08,AAPL,COMPRA,1.1909,177.03,210.83,claude,16:00 cierre,,backtest
 2023-08-08,ADBE,COMPRA,5.0516,520.6,2629.88,claude,16:00 cierre,,backtest
 2023-08-08,AMAT,VENTA,18.5496,144.05,2672.08,claude,16:00 cierre,134.49,backtest
@@ -4313,7 +4313,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-08-03,WMT,COMPRA,0.1006,51.16,5.14,canasta,16:00 cierre,,backtest
 2023-08-02,EXTR,COMPRA,67.5176,28.11,1897.92,minervini,intradía,,backtest
 2023-08-02,IBP,COMPRA,13.1245,144.61,1897.92,minervini,intradía,,backtest
-2023-08-02,SPY,VENTA,17.5641,432.58,7597.88,minervini,16:00 cierre,686.88,backtest
+2023-08-02,SPY,VENTA,17.5641,432.58,7597.88,minervini,16:00 cierre,686.881,backtest
 2023-07-25,AAPL,COMPRA,0.1112,190.63,21.19,fundamental,16:00 cierre,,backtest
 2023-07-25,ADBE,VENTA,0.0223,525.34,11.71,fundamental,16:00 cierre,3.18418,backtest
 2023-07-25,ADP,VENTA,0.1831,221.36,40.53,fundamental,16:00 cierre,6.89814,backtest
@@ -4409,7 +4409,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-07-06,WFC,VENTA,0.3186,39.34,12.53,canasta,16:00 cierre,0.864965,backtest
 2023-07-06,WMT,VENTA,0.3167,50.47,15.98,canasta,16:00 cierre,4.94278,backtest
 2023-06-30,GE,COMPRA,21.9019,85.38,1870.06,minervini,intradía,,backtest
-2023-06-30,SPY,VENTA,8.7867,426,3743.12,minervini,16:00 cierre,285.805,backtest
+2023-06-30,SPY,VENTA,8.7867,426,3743.12,minervini,16:00 cierre,285.806,backtest
 2023-06-23,FRHC,VENTA,22.2349,78.9,1754.34,minervini,16:00 cierre,-91.1664,backtest
 2023-06-23,SPY,COMPRA,8.6405,416.32,3597.22,minervini,16:00 cierre,,backtest
 2023-06-23,AAPL,VENTA,0.2279,183.8,41.88,fundamental,16:00 cierre,4.84163,backtest
@@ -4738,8 +4738,8 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-03-23,VZ,COMPRA,0.3307,29.08,9.62,fundamental,16:00 cierre,,backtest
 2023-03-23,WFC,COMPRA,3.5219,33.32,117.34,fundamental,16:00 cierre,,backtest
 2023-03-16,SPY,COMPRA,35.7944,377.82,13523.7,minervini,16:00 cierre,,backtest
-2023-03-15,SPY,VENTA,36.4588,371.3,13537.2,minervini,16:00 cierre,-85.2281,backtest
-2023-03-14,SPY,COMPRA,36.4588,373.64,13622.4,minervini,16:00 cierre,,backtest
+2023-03-15,SPY,VENTA,36.4587,371.3,13537.2,minervini,16:00 cierre,-85.2658,backtest
+2023-03-14,SPY,COMPRA,36.4587,373.64,13622.4,minervini,16:00 cierre,,backtest
 2023-03-13,TITN,VENTA,39.0572,42.05,1642.35,minervini,intradía,-140.605,backtest
 2023-03-10,SPY,VENTA,28.134,368.09,10355.8,minervini,16:00 cierre,-312.601,backtest
 2023-03-10,AAPL,VENTA,0.1099,146.01,16.05,canasta,16:00 cierre,6.76747,backtest
@@ -4810,11 +4810,11 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-03-07,ELF,VENTA,23.7463,70.48,1673.53,minervini,intradía,-125.861,backtest
 2023-03-07,SPY,COMPRA,9.4633,379.88,3594.88,minervini,16:00 cierre,,backtest
 2023-03-03,ELF,COMPRA,23.7463,75.78,1799.5,minervini,intradía,,backtest
-2023-03-03,SPY,VENTA,9.363,385.52,3609.66,minervini,16:00 cierre,62.3658,backtest
-2023-02-24,IDYA,VENTA,101.57,17.04,1730.75,minervini,16:00 cierre,-106.652,backtest
+2023-03-03,SPY,VENTA,9.363,385.52,3609.66,minervini,16:00 cierre,62.3657,backtest
+2023-02-24,IDYA,VENTA,101.57,17.04,1730.75,minervini,16:00 cierre,-106.644,backtest
 2023-02-24,JXN,VENTA,43.6105,38.59,1683.05,minervini,intradía,-126.801,backtest
 2023-02-24,SPY,COMPRA,18.7027,378.07,7070.99,minervini,16:00 cierre,,backtest
-2023-02-23,SPY,VENTA,9.2577,382.16,3537.89,minervini,16:00 cierre,15.9756,backtest
+2023-02-23,SPY,VENTA,9.2577,382.16,3537.88,minervini,16:00 cierre,15.9756,backtest
 2023-02-23,TITN,COMPRA,39.0572,45.65,1782.96,minervini,intradía,,backtest
 2023-02-22,AAPL,VENTA,5.2196,146.41,764.2,fundamental,16:00 cierre,41.1364,backtest
 2023-02-22,ADBE,COMPRA,0.0031,348.72,1.08,fundamental,16:00 cierre,,backtest
@@ -4846,8 +4846,8 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2023-02-22,VZ,VENTA,0.8096,30.57,24.75,fundamental,16:00 cierre,-3.17977,backtest
 2023-02-22,WFC,VENTA,1.2319,41.87,51.58,fundamental,16:00 cierre,0.428515,backtest
 2023-02-16,JXN,COMPRA,43.6105,41.5,1809.73,minervini,intradía,,backtest
-2023-02-16,SPY,VENTA,9.3309,389.42,3633.67,minervini,16:00 cierre,83.8442,backtest
-2023-02-15,IDYA,COMPRA,101.57,18.09,1837.4,minervini,intradía,,backtest
+2023-02-16,SPY,VENTA,9.3309,389.42,3633.67,minervini,16:00 cierre,83.8443,backtest
+2023-02-15,IDYA,COMPRA,101.57,18.09,1837.39,minervini,intradía,,backtest
 2023-02-15,SPY,VENTA,9.1917,394.86,3629.44,minervini,16:00 cierre,132.596,backtest
 2023-02-10,AMKR,VENTA,64.4934,26.78,1727.22,minervini,intradía,-130.097,backtest
 2023-02-10,SPY,COMPRA,9.0799,389.19,3533.85,minervini,16:00 cierre,,backtest
@@ -5040,7 +5040,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-12-20,TXN,COMPRA,0.1702,148.42,25.26,fundamental,16:00 cierre,,backtest
 2022-12-20,VZ,COMPRA,0.6153,28.34,17.44,fundamental,16:00 cierre,,backtest
 2022-12-20,WFC,COMPRA,1.9166,37.06,71.02,fundamental,16:00 cierre,,backtest
-2022-12-14,SPY,VENTA,28.6463,379.21,10863,minervini,16:00 cierre,-69.9566,backtest
+2022-12-14,SPY,VENTA,28.6463,379.21,10863,minervini,16:00 cierre,-69.9571,backtest
 2022-12-14,TTC,COMPRA,17.0146,106.56,1813.09,minervini,intradía,,backtest
 2022-12-13,SPY,COMPRA,28.6463,381.65,10932.9,minervini,16:00 cierre,,backtest
 2022-12-13,AMZN,COMPRA,12.0138,92.49,1111.16,hqdb,16:00 cierre,,backtest
@@ -5097,7 +5097,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-12-12,WFC,COMPRA,1.0102,38.76,39.15,canasta,16:00 cierre,,backtest
 2022-12-12,WMT,VENTA,0.1742,47.17,8.22,canasta,16:00 cierre,2.42765,backtest
 2022-12-06,WMT,VENTA,26.9151,47.59,1280.87,hqdb,16:00 cierre,224.75,backtest
-2022-12-05,SPY,VENTA,28.7242,379.39,10897.8,minervini,16:00 cierre,-220.716,backtest
+2022-12-05,SPY,VENTA,28.7242,379.39,10897.8,minervini,16:00 cierre,-220.717,backtest
 2022-12-05,ABBV,COMPRA,5.1453,142.61,733.78,claude,16:00 cierre,,backtest
 2022-12-05,ADP,VENTA,0.3236,239.44,77.47,claude,16:00 cierre,5.53006,backtest
 2022-12-05,AMAL,VENTA,32.5278,24.47,795.92,claude,16:00 cierre,132.106,backtest
@@ -5113,7 +5113,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-12-05,TJX,VENTA,1.0372,75.26,78.06,claude,16:00 cierre,16.5333,backtest
 2022-12-05,VRTX,COMPRA,2.3104,317.6,733.78,claude,16:00 cierre,,backtest
 2022-12-02,AAON,COMPRA,35.2328,52.5,1849.56,minervini,intradía,,backtest
-2022-12-02,SPY,VENTA,9.5938,386.34,3706.51,minervini,16:00 cierre,-7.04147,backtest
+2022-12-02,SPY,VENTA,9.5938,386.34,3706.51,minervini,16:00 cierre,-7.04195,backtest
 2022-11-30,SPY,COMPRA,38.318,387.07,14831.9,minervini,16:00 cierre,,backtest
 2022-11-29,NFLX,COMPRA,38.5481,28.1,1083.05,hqdb,16:00 cierre,,backtest
 2022-11-29,NVDA,VENTA,59.3349,15.56,923.13,hqdb,16:00 cierre,-157.589,backtest
@@ -5471,7 +5471,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-08-18,VZ,COMPRA,1.1685,33.29,38.9,canasta,16:00 cierre,,backtest
 2022-08-18,WFC,VENTA,0.2721,41.46,11.28,canasta,16:00 cierre,1.34761,backtest
 2022-08-18,WMT,VENTA,0.1026,44.15,4.53,canasta,16:00 cierre,1.13003,backtest
-2022-08-17,SPY,VENTA,36.8013,403.43,14846.7,minervini,16:00 cierre,-106.062,backtest
+2022-08-17,SPY,VENTA,36.8013,403.43,14846.7,minervini,16:00 cierre,-106.063,backtest
 2022-08-16,SPY,COMPRA,36.8013,406.31,14952.8,minervini,16:00 cierre,,backtest
 2022-08-05,ABBV,COMPRA,0.4559,118.87,54.19,claude,16:00 cierre,,backtest
 2022-08-05,ADP,COMPRA,3.175,222.91,707.73,claude,16:00 cierre,,backtest
@@ -6038,12 +6038,12 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-02-18,VZ,VENTA,0.7844,39.57,31.04,fundamental,16:00 cierre,3.05229,backtest
 2022-02-17,SPY,VENTA,27.8095,410.22,11408,minervini,16:00 cierre,-235.927,backtest
 2022-02-15,SPY,COMPRA,27.8095,418.7,11643.9,minervini,16:00 cierre,,backtest
-2022-02-11,SPY,VENTA,27.9935,413.41,11572.8,minervini,16:00 cierre,-85.3071,backtest
+2022-02-11,SPY,VENTA,27.9935,413.41,11572.8,minervini,16:00 cierre,-85.3069,backtest
 2022-02-07,MTDR,VENTA,45.7077,40.14,1834.57,minervini,intradía,-137.953,backtest
 2022-02-07,SPY,COMPRA,9.2573,419.79,3886.15,minervini,16:00 cierre,,backtest
 2022-02-04,MTDR,COMPRA,45.7077,43.16,1972.66,minervini,intradía,,backtest
 2022-02-04,RHI,COMPRA,20.7963,94.86,1972.66,minervini,intradía,,backtest
-2022-02-04,SPY,VENTA,18.7552,421.14,7898.64,minervini,16:00 cierre,118.734,backtest
+2022-02-04,SPY,VENTA,18.7552,421.14,7898.63,minervini,16:00 cierre,118.734,backtest
 2022-02-03,AAPL,VENTA,15.7045,168.76,2650.29,claude,16:00 cierre,290.852,backtest
 2022-02-03,ADP,COMPRA,1.4174,183.18,259.64,claude,16:00 cierre,,backtest
 2022-02-03,AMD,VENTA,19.073,120.08,2290.29,claude,16:00 cierre,-202.434,backtest
@@ -6111,9 +6111,9 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-01-27,VZ,VENTA,1.0544,37.63,39.68,canasta,16:00 cierre,1.99898,backtest
 2022-01-27,WFC,VENTA,1.8923,47.5,89.88,canasta,16:00 cierre,21.9525,backtest
 2022-01-27,WMT,VENTA,0.5626,42.62,23.98,canasta,16:00 cierre,5.92244,backtest
-2022-01-25,SPY,VENTA,38.1747,407.79,15567.2,minervini,16:00 cierre,-192.35,backtest
+2022-01-25,SPY,VENTA,38.1747,407.79,15567.2,minervini,16:00 cierre,-192.352,backtest
 2022-01-24,SPY,COMPRA,38.1747,412.83,15759.6,minervini,16:00 cierre,,backtest
-2022-01-21,SPY,VENTA,38.3619,411.08,15769.9,minervini,16:00 cierre,-605.273,backtest
+2022-01-21,SPY,VENTA,38.3619,411.08,15769.9,minervini,16:00 cierre,-605.274,backtest
 2022-01-20,AAPL,COMPRA,0.1524,160.57,24.47,fundamental,16:00 cierre,,backtest
 2022-01-20,ADBE,COMPRA,0.1069,510.85,54.6,fundamental,16:00 cierre,,backtest
 2022-01-20,ADP,COMPRA,0.1573,196.74,30.95,fundamental,16:00 cierre,,backtest
@@ -6145,7 +6145,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2022-01-18,RHI,VENTA,22.6411,90.76,2054.86,minervini,16:00 cierre,-31.6838,backtest
 2022-01-18,SPY,COMPRA,9.6593,428.46,4138.58,minervini,16:00 cierre,,backtest
 2022-01-14,RHI,COMPRA,22.6411,92.16,2086.59,minervini,intradía,,backtest
-2022-01-14,SPY,VENTA,9.5754,436.18,4176.59,minervini,16:00 cierre,94.41,backtest
+2022-01-14,SPY,VENTA,9.5754,436.18,4176.59,minervini,16:00 cierre,94.4098,backtest
 2022-01-06,ADBE,COMPRA,2.2246,514.12,1143.72,hqdb,16:00 cierre,,backtest
 2022-01-04,AAPL,VENTA,1.4787,175.4,259.35,claude,16:00 cierre,37.2045,backtest
 2022-01-04,ADBE,VENTA,4.4026,554,2439.04,claude,16:00 cierre,-320.624,backtest
@@ -6345,10 +6345,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-11-18,TGT,VENTA,3.5777,214.92,768.92,fundamental,16:00 cierre,35.2853,backtest
 2021-11-18,TXN,COMPRA,0.1439,168.13,24.19,fundamental,16:00 cierre,,backtest
 2021-11-18,VZ,COMPRA,1.0726,37.22,39.92,fundamental,16:00 cierre,,backtest
-2021-11-15,SPY,VENTA,9.639,437.19,4214.04,minervini,16:00 cierre,24.4266,backtest
+2021-11-15,SPY,VENTA,9.639,437.19,4214.04,minervini,16:00 cierre,24.4289,backtest
 2021-11-15,WSM,COMPRA,22.128,96.26,2130.11,minervini,intradía,,backtest
 2021-11-05,OLN,VENTA,22.2173,54.42,1209.08,minervini,intradía,201.495,backtest
-2021-11-05,SPY,VENTA,0.026,438.22,11.39,minervini,16:00 cierre,0.0926677,backtest
+2021-11-05,SPY,VENTA,0.026,438.22,11.39,minervini,16:00 cierre,0.0926739,backtest
 2021-11-03,GNRC,VENTA,4.2653,445.61,1900.68,minervini,intradía,-143.08,backtest
 2021-11-03,SPY,COMPRA,9.6649,434.65,4200.91,minervini,16:00 cierre,,backtest
 2021-11-03,AAPL,COMPRA,0.9028,147.65,133.29,claude,16:00 cierre,,backtest
@@ -6417,10 +6417,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-11-01,WFC,VENTA,0.3418,45.51,15.55,canasta,16:00 cierre,3.44184,backtest
 2021-11-01,WMT,VENTA,0.3644,46.81,17.06,canasta,16:00 cierre,5.59582,backtest
 2021-10-27,GNRC,COMPRA,4.2653,479.15,2043.74,minervini,intradía,,backtest
-2021-10-27,SPY,VENTA,9.744,424.57,4137.03,minervini,16:00 cierre,126.006,backtest
+2021-10-27,SPY,VENTA,9.744,424.57,4137.03,minervini,16:00 cierre,126.009,backtest
 2021-10-25,ASIX,COMPRA,51.6011,40.23,2075.85,minervini,intradía,,backtest
 2021-10-25,NMRK,COMPRA,144.489,14.37,2075.85,minervini,intradía,,backtest
-2021-10-25,SPY,VENTA,19.1636,426.08,8165.15,minervini,16:00 cierre,276.754,backtest
+2021-10-25,SPY,VENTA,19.1635,426.08,8165.15,minervini,16:00 cierre,276.758,backtest
 2021-10-20,AAPL,VENTA,0.0244,145.47,3.56,fundamental,16:00 cierre,1.38293,backtest
 2021-10-20,ADBE,COMPRA,0.0664,632.37,41.96,fundamental,16:00 cierre,,backtest
 2021-10-20,ADP,VENTA,0.177,189.41,33.53,fundamental,16:00 cierre,2.51743,backtest
@@ -6448,7 +6448,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-10-20,TXN,COMPRA,0.011,172.21,1.9,fundamental,16:00 cierre,,backtest
 2021-10-20,VZ,COMPRA,0.6041,38.94,23.52,fundamental,16:00 cierre,,backtest
 2021-10-18,OLN,COMPRA,44.4346,45.35,2015.14,minervini,intradía,,backtest
-2021-10-18,SPY,VENTA,9.644,418.26,4033.68,minervini,16:00 cierre,63.8593,backtest
+2021-10-18,SPY,VENTA,9.644,418.26,4033.68,minervini,16:00 cierre,63.8618,backtest
 2021-10-05,AAPL,COMPRA,0.0162,137.53,2.23,claude,16:00 cierre,,backtest
 2021-10-05,ADBE,COMPRA,0.3041,566.7,172.33,claude,16:00 cierre,,backtest
 2021-10-05,AMT,COMPRA,0.4149,224.9,93.31,claude,16:00 cierre,,backtest
@@ -6515,7 +6515,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-09-28,SPY,COMPRA,9.5454,405.66,3872.18,minervini,16:00 cierre,,backtest
 2021-09-23,CACC,VENTA,3.4302,581.08,1993.23,minervini,16:00 cierre,-19.6694,backtest
 2021-09-23,SPY,COMPRA,9.5373,414.51,3953.3,minervini,16:00 cierre,,backtest
-2021-09-22,SPY,COMPRA,9.8783,409.53,4045.47,minervini,16:00 cierre,,backtest
+2021-09-22,SPY,COMPRA,9.8783,409.53,4045.46,minervini,16:00 cierre,,backtest
 2021-09-22,WST,VENTA,4.5062,443.04,1996.44,minervini,16:00 cierre,-17.1332,backtest
 2021-09-21,AAPL,COMPRA,0.0808,139.79,11.3,fundamental,16:00 cierre,,backtest
 2021-09-21,ADBE,VENTA,0.0173,645.89,11.17,fundamental,16:00 cierre,3.34625,backtest
@@ -6551,7 +6551,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-09-16,AMRC,VENTA,28.2673,67.29,1902.24,minervini,intradía,-143.313,backtest
 2021-09-16,SPY,COMPRA,9.5905,416.9,3998.33,minervini,16:00 cierre,,backtest
 2021-09-07,AMRC,COMPRA,28.2673,72.36,2045.42,minervini,intradía,,backtest
-2021-09-07,SPY,VENTA,9.5574,420.9,4022.75,minervini,16:00 cierre,234.633,backtest
+2021-09-07,SPY,VENTA,9.5574,420.9,4022.75,minervini,16:00 cierre,234.635,backtest
 2021-09-03,AAPL,COMPRA,17.5722,150.39,2642.6,claude,16:00 cierre,,backtest
 2021-09-03,ADBE,VENTA,0.0484,666.59,32.27,claude,16:00 cierre,1.67053,backtest
 2021-09-03,AMT,VENTA,0.2601,255.55,66.46,claude,16:00 cierre,5.23803,backtest
@@ -6619,9 +6619,9 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-09-03,VZ,COMPRA,0.2829,39.79,11.26,canasta,16:00 cierre,,backtest
 2021-09-03,WFC,COMPRA,1.3069,38.87,50.81,canasta,16:00 cierre,,backtest
 2021-09-01,CACC,COMPRA,3.4302,586.81,2012.89,minervini,intradía,,backtest
-2021-09-01,SPY,VENTA,9.5739,421.22,4032.73,minervini,16:00 cierre,238.101,backtest
+2021-09-01,SPY,VENTA,9.5739,421.22,4032.73,minervini,16:00 cierre,238.103,backtest
 2021-08-31,IT,COMPRA,6.497,309.92,2013.56,minervini,intradía,,backtest
-2021-08-31,SPY,VENTA,19.2007,421,8083.43,minervini,16:00 cierre,473.294,backtest
+2021-08-31,SPY,VENTA,19.2007,421,8083.43,minervini,16:00 cierre,473.298,backtest
 2021-08-31,WST,COMPRA,4.5062,446.84,2013.56,minervini,intradía,,backtest
 2021-08-20,AAPL,COMPRA,0.0391,144.43,5.65,fundamental,16:00 cierre,,backtest
 2021-08-20,ADBE,VENTA,0.022,647.34,14.25,fundamental,16:00 cierre,4.28725,backtest
@@ -6655,7 +6655,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-08-19,AN,VENTA,16.5307,111.93,1850.28,minervini,intradía,-155.059,backtest
 2021-08-19,SPY,COMPRA,9.4587,410.09,3878.89,minervini,16:00 cierre,,backtest
 2021-08-16,AN,COMPRA,16.5307,121.31,2005.34,minervini,intradía,,backtest
-2021-08-16,SPY,VENTA,9.6326,416.72,4014.08,minervini,16:00 cierre,239.562,backtest
+2021-08-16,SPY,VENTA,9.6326,416.72,4014.08,minervini,16:00 cierre,239.564,backtest
 2021-08-06,ABBV,COMPRA,0.0733,94.68,6.94,canasta,16:00 cierre,,backtest
 2021-08-06,ABT,VENTA,0.0511,110.17,5.63,canasta,16:00 cierre,2.14066,backtest
 2021-08-06,ADBE,VENTA,0.0217,631.38,13.72,canasta,16:00 cierre,8.15735,backtest
@@ -6749,7 +6749,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-07-22,TXN,COMPRA,0.1864,157.96,29.44,fundamental,16:00 cierre,,backtest
 2021-07-22,VZ,COMPRA,0.3664,40.16,14.71,fundamental,16:00 cierre,,backtest
 2021-07-16,BOOT,VENTA,24.5217,77.34,1896.51,minervini,16:00 cierre,-8.58172,backtest
-2021-07-16,SPY,COMPRA,9.4412,402.15,3796.72,minervini,16:00 cierre,,backtest
+2021-07-16,SPY,COMPRA,9.4412,402.15,3796.71,minervini,16:00 cierre,,backtest
 2021-07-09,AAPL,VENTA,0.3531,141.22,49.86,canasta,16:00 cierre,28.4159,backtest
 2021-07-09,ABBV,COMPRA,0.0815,95.38,7.78,canasta,16:00 cierre,,backtest
 2021-07-09,ABT,VENTA,0.2329,107.57,25.05,canasta,16:00 cierre,9.15103,backtest
@@ -6910,12 +6910,12 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-06-07,SCHW,VENTA,0.5836,69.49,40.55,claude,16:00 cierre,11.6784,backtest
 2021-06-07,TXN,VENTA,15.4257,161.95,2498.18,claude,16:00 cierre,56.7121,backtest
 2021-06-01,NUE,COMPRA,20.4569,96.83,1980.91,minervini,intradía,,backtest
-2021-06-01,SPY,VENTA,10.0864,389.99,3933.59,minervini,16:00 cierre,84.356,backtest
+2021-06-01,SPY,VENTA,10.0864,389.99,3933.59,minervini,16:00 cierre,84.3585,backtest
 2021-05-27,CASH,COMPRA,38.668,50.82,1965.01,minervini,intradía,,backtest
 2021-05-27,COF,COMPRA,13.3596,147.09,1965.01,minervini,intradía,,backtest
-2021-05-27,SPY,VENTA,20.0684,389.64,7819.36,minervini,16:00 cierre,160.815,backtest
+2021-05-27,SPY,VENTA,20.0684,389.64,7819.36,minervini,16:00 cierre,160.82,backtest
 2021-05-26,CCS,COMPRA,26.9391,72.65,1957.2,minervini,intradía,,backtest
-2021-05-26,SPY,VENTA,10.0616,389.43,3918.29,minervini,16:00 cierre,78.5141,backtest
+2021-05-26,SPY,VENTA,10.0616,389.43,3918.29,minervini,16:00 cierre,78.5166,backtest
 2021-05-21,AAPL,COMPRA,0.4209,122.07,51.37,fundamental,16:00 cierre,,backtest
 2021-05-21,ADBE,COMPRA,0.0912,488.07,44.51,fundamental,16:00 cierre,,backtest
 2021-05-21,ADP,VENTA,4.0675,172.01,699.66,fundamental,16:00 cierre,1.60068,backtest
@@ -6950,7 +6950,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-05-14,SPY,COMPRA,10.739,387.12,4157.27,minervini,16:00 cierre,,backtest
 2021-05-12,BKE,VENTA,162.983,23.95,3902.68,minervini,16:00 cierre,-59.4052,backtest
 2021-05-12,HOV,VENTA,33.2633,113.4,3772.2,minervini,intradía,-284.072,backtest
-2021-05-12,SPY,COMPRA,20.1954,376.74,7608.37,minervini,16:00 cierre,,backtest
+2021-05-12,SPY,COMPRA,20.1954,376.74,7608.36,minervini,16:00 cierre,,backtest
 2021-05-12,AAPL,COMPRA,0.1505,119.48,17.99,canasta,16:00 cierre,,backtest
 2021-05-12,ABBV,VENTA,0.4203,94.05,39.53,canasta,16:00 cierre,5.83846,backtest
 2021-05-12,ABT,COMPRA,0.0786,104.52,8.22,canasta,16:00 cierre,,backtest
@@ -7114,7 +7114,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-04-07,PM,COMPRA,33.643,68.46,2303.19,claude,16:00 cierre,,backtest
 2021-04-07,SCHW,COMPRA,1.9306,62.18,120.05,claude,16:00 cierre,,backtest
 2021-04-07,TXN,VENTA,15.1565,164.94,2499.9,claude,16:00 cierre,662.288,backtest
-2021-03-29,CPRI,VENTA,41.2089,47.31,1949.59,minervini,16:00 cierre,283.928,backtest
+2021-03-29,CPRI,VENTA,41.2089,47.31,1949.59,minervini,16:00 cierre,283.925,backtest
 2021-03-29,SPY,COMPRA,10.0564,367.79,3698.62,minervini,16:00 cierre,,backtest
 2021-03-23,AAPL,COMPRA,0.3243,119.05,38.61,fundamental,16:00 cierre,,backtest
 2021-03-23,ADBE,COMPRA,0.067,460.2,30.84,fundamental,16:00 cierre,,backtest
@@ -7214,7 +7214,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-03-08,TXN,COMPRA,1.2325,138.48,170.67,claude,16:00 cierre,,backtest
 2021-02-25,COHR,VENTA,23.4864,82.51,1937.86,minervini,16:00 cierre,261.168,backtest
 2021-02-25,SPY,COMPRA,10.3727,354.13,3673.28,minervini,16:00 cierre,,backtest
-2021-02-24,CPRI,VENTA,41.2089,48.5,1998.8,minervini,intradía,332.967,backtest
+2021-02-24,CPRI,VENTA,41.2089,48.5,1998.8,minervini,intradía,332.965,backtest
 2021-02-24,SPY,COMPRA,0.2935,362.87,106.49,minervini,16:00 cierre,,backtest
 2021-02-22,AAPL,COMPRA,0.4556,122.41,55.76,fundamental,16:00 cierre,,backtest
 2021-02-22,ADBE,COMPRA,0.0274,467.33,12.81,fundamental,16:00 cierre,,backtest
@@ -7398,7 +7398,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2021-01-15,WMT,COMPRA,0.2778,44.67,12.41,canasta,16:00 cierre,,backtest
 2021-01-12,COHR,VENTA,23.4864,86.52,2032.04,minervini,intradía,355.348,backtest
 2021-01-12,SPY,COMPRA,0.1132,350.83,39.7,minervini,16:00 cierre,,backtest
-2021-01-11,GRBK,VENTA,77.8616,22.02,1714.51,minervini,16:00 cierre,238.257,backtest
+2021-01-11,GRBK,VENTA,77.8616,22.02,1714.51,minervini,16:00 cierre,238.256,backtest
 2021-01-11,SPY,COMPRA,10.5151,350.76,3688.25,minervini,16:00 cierre,,backtest
 2021-01-11,TER,VENTA,15.0224,130.6,1961.99,minervini,intradía,326.935,backtest
 2021-01-05,AAPL,VENTA,0.6355,127.09,80.76,claude,16:00 cierre,32.1694,backtest
@@ -7445,7 +7445,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-12-18,TBB,COMPRA,0.9882,19.5,19.27,fundamental,16:00 cierre,,backtest
 2020-12-18,TXN,VENTA,0.0552,139.31,7.69,fundamental,16:00 cierre,2.74719,backtest
 2020-12-18,VZ,COMPRA,0.7148,42.01,30.03,fundamental,16:00 cierre,,backtest
-2020-12-16,CPRI,COMPRA,82.4178,40.42,3331.33,minervini,intradía,,backtest
+2020-12-16,CPRI,COMPRA,82.4177,40.42,3331.33,minervini,intradía,,backtest
 2020-12-16,SPY,VENTA,9.6505,341.41,3294.8,minervini,16:00 cierre,30.6015,backtest
 2020-12-16,AAPL,VENTA,0.1096,123.98,13.59,canasta,16:00 cierre,8.06227,backtest
 2020-12-16,ABBV,VENTA,0.099,83.6,8.28,canasta,16:00 cierre,0.429199,backtest
@@ -7600,7 +7600,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-11-17,VZ,VENTA,0.1471,42.21,6.21,canasta,16:00 cierre,1.28687,backtest
 2020-11-17,WMT,COMPRA,0.0273,45.96,1.26,canasta,16:00 cierre,,backtest
 2020-11-17,WWD,VENTA,0.8161,106.48,86.91,canasta,16:00 cierre,21.1893,backtest
-2020-11-16,GRBK,VENTA,77.8616,22.75,1771.51,minervini,intradía,295.096,backtest
+2020-11-16,GRBK,VENTA,77.8616,22.75,1771.51,minervini,intradía,295.095,backtest
 2020-11-16,SPY,COMPRA,0.7842,334.4,262.24,minervini,16:00 cierre,,backtest
 2020-11-03,GRBK,COMPRA,155.723,18.96,2952.51,minervini,intradía,,backtest
 2020-11-03,SPY,VENTA,9.5332,309.92,2954.55,minervini,16:00 cierre,148.188,backtest
@@ -8439,10 +8439,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-03-04,WMT,VENTA,0.4699,35.47,16.67,canasta,16:00 cierre,4.98975,backtest
 2020-03-03,SPY,VENTA,40.6793,273,11105.3,minervini,16:00 cierre,-327.221,backtest
 2020-03-02,SPY,COMPRA,40.6793,281.04,11432.7,minervini,16:00 cierre,,backtest
-2020-02-27,SPY,VENTA,42.2985,270.51,11442.4,minervini,16:00 cierre,-596.851,backtest
+2020-02-27,SPY,VENTA,42.2985,270.51,11442.4,minervini,16:00 cierre,-596.84,backtest
 2020-02-26,CNNE,VENTA,42.9829,35.04,1505.91,minervini,16:00 cierre,-14.8192,backtest
 2020-02-26,RMD,VENTA,9.8488,156.28,1539.13,minervini,16:00 cierre,-6.97954,backtest
-2020-02-26,SPY,COMPRA,21.0702,283.23,5967.82,minervini,16:00 cierre,,backtest
+2020-02-26,SPY,COMPRA,21.0702,283.23,5967.81,minervini,16:00 cierre,,backtest
 2020-02-25,AMD,VENTA,35.9989,47.57,1712.47,minervini,16:00 cierre,264.593,backtest
 2020-02-25,SPY,COMPRA,10.8931,284.28,3096.7,minervini,16:00 cierre,,backtest
 2020-02-21,AAPL,VENTA,0.0471,75.45,3.55,fundamental,16:00 cierre,1.46855,backtest
@@ -8489,7 +8489,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-02-05,SCHW,VENTA,36.5236,43.84,1601.03,claude,16:00 cierre,31.6646,backtest
 2020-02-05,TJX,COMPRA,28.7483,56.83,1633.83,claude,16:00 cierre,,backtest
 2020-02-04,RMD,COMPRA,9.8488,156.99,1546.15,minervini,intradía,,backtest
-2020-02-04,SPY,VENTA,10.3561,299.2,3098.56,minervini,16:00 cierre,118.032,backtest
+2020-02-04,SPY,VENTA,10.3561,299.2,3098.56,minervini,16:00 cierre,118.033,backtest
 2020-02-04,AAPL,VENTA,0.1484,76.66,11.38,canasta,16:00 cierre,5.26122,backtest
 2020-02-04,ABBV,VENTA,4.2579,64.73,275.61,canasta,16:00 cierre,-4.05177,backtest
 2020-02-04,ADBE,VENTA,0.0589,366.74,21.59,canasta,16:00 cierre,12.0281,backtest
@@ -8568,7 +8568,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-01-22,VZ,COMPRA,0.1245,40.68,5.06,fundamental,16:00 cierre,,backtest
 2020-01-22,WFC,COMPRA,1.5328,40.69,62.37,fundamental,16:00 cierre,,backtest
 2020-01-17,DAR,COMPRA,52.7864,29.36,1549.81,minervini,intradía,,backtest
-2020-01-17,SPY,VENTA,10.3567,301.83,3125.94,minervini,16:00 cierre,195.034,backtest
+2020-01-17,SPY,VENTA,10.3567,301.83,3125.94,minervini,16:00 cierre,195.035,backtest
 2020-01-06,PPC,VENTA,54.1029,26.63,1440.52,minervini,16:00 cierre,-69.4298,backtest
 2020-01-06,SPY,COMPRA,10.2497,294.27,3016.22,minervini,16:00 cierre,,backtest
 2020-01-06,AAPL,VENTA,2.1148,72.08,152.44,claude,16:00 cierre,21.8913,backtest
@@ -8635,11 +8635,11 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2020-01-06,WFC,COMPRA,0.301,44.49,13.39,canasta,16:00 cierre,,backtest
 2020-01-06,WMT,COMPRA,0.4215,35.74,15.06,canasta,16:00 cierre,,backtest
 2020-01-03,CNNE,COMPRA,42.9829,35.38,1520.94,minervini,intradía,,backtest
-2020-01-03,SPY,VENTA,10.372,293.16,3040.61,minervini,16:00 cierre,220.918,backtest
+2020-01-03,SPY,VENTA,10.372,293.16,3040.61,minervini,16:00 cierre,220.92,backtest
 2020-01-02,AMD,VENTA,35.9989,48.26,1737.45,minervini,intradía,289.432,backtest
 2020-01-02,SPY,COMPRA,0.1762,295.39,52.05,minervini,16:00 cierre,,backtest
 2019-12-26,PPC,COMPRA,54.1029,27.91,1510.19,minervini,intradía,,backtest
-2019-12-26,SPY,VENTA,9.6057,293.64,2820.6,minervini,16:00 cierre,211.144,backtest
+2019-12-26,SPY,VENTA,9.6057,293.64,2820.6,minervini,16:00 cierre,211.145,backtest
 2019-12-19,AAPL,VENTA,0.0757,67.33,5.09,fundamental,16:00 cierre,1.7456,backtest
 2019-12-19,AMGN,VENTA,0.0983,195.89,19.27,fundamental,16:00 cierre,3.15691,backtest
 2019-12-19,BAC,VENTA,0.4582,29.49,13.51,fundamental,16:00 cierre,2.73185,backtest
@@ -8665,12 +8665,12 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-12-19,USB,COMPRA,0.3997,44.73,17.88,fundamental,16:00 cierre,,backtest
 2019-12-19,VZ,COMPRA,0.2792,40.48,11.3,fundamental,16:00 cierre,,backtest
 2019-12-19,WFC,COMPRA,0.6107,44.94,27.44,fundamental,16:00 cierre,,backtest
-2019-12-17,MHO,VENTA,63.5675,42.39,2694.59,minervini,intradía,-202.774,backtest
+2019-12-17,MHO,VENTA,63.5674,42.39,2694.59,minervini,intradía,-202.778,backtest
 2019-12-17,SPY,COMPRA,9.9945,289.15,2889.92,minervini,16:00 cierre,,backtest
 2019-12-12,AMD,COMPRA,71.9978,40.22,2895.75,minervini,intradía,,backtest
-2019-12-12,SPY,VENTA,10.3264,286.94,2963.1,minervini,16:00 cierre,247.244,backtest
-2019-12-06,MHO,COMPRA,63.5675,45.58,2897.4,minervini,intradía,,backtest
-2019-12-06,SPY,VENTA,10.1812,284.9,2900.6,minervini,16:00 cierre,222.998,backtest
+2019-12-12,SPY,VENTA,10.3264,286.94,2963.1,minervini,16:00 cierre,247.246,backtest
+2019-12-06,MHO,COMPRA,63.5674,45.58,2897.4,minervini,intradía,,backtest
+2019-12-06,SPY,VENTA,10.1812,284.9,2900.6,minervini,16:00 cierre,223,backtest
 2019-12-05,AAPL,VENTA,0.0421,63.86,2.69,canasta,16:00 cierre,0.953691,backtest
 2019-12-05,ABBV,COMPRA,4.1958,65.65,275.46,canasta,16:00 cierre,,backtest
 2019-12-05,ADBE,VENTA,0.0256,303.03,7.76,canasta,16:00 cierre,3.59685,backtest
@@ -8863,7 +8863,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-10-21,VZ,VENTA,0.0421,40.44,1.7,fundamental,16:00 cierre,0.382305,backtest
 2019-10-15,SPY,COMPRA,9.6348,270.43,2605.54,minervini,16:00 cierre,,backtest
 2019-10-15,UPBD,VENTA,149.295,17.47,2608.22,minervini,16:00 cierre,-166.983,backtest
-2019-10-11,SPY,VENTA,10.3583,268.08,2776.84,minervini,16:00 cierre,76.5363,backtest
+2019-10-11,SPY,VENTA,10.3583,268.08,2776.84,minervini,16:00 cierre,76.5388,backtest
 2019-10-11,UPBD,COMPRA,149.295,18.59,2775.16,minervini,intradía,,backtest
 2019-10-09,AA,COMPRA,1.8672,17.45,32.58,canasta,16:00 cierre,,backtest
 2019-10-09,AAPL,VENTA,0.3072,54.42,16.72,canasta,16:00 cierre,4.05903,backtest
@@ -9004,7 +9004,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-09-11,VZ,VENTA,0.2687,39.62,10.64,canasta,16:00 cierre,2.42345,backtest
 2019-09-11,WMT,VENTA,0.4028,35.09,14.13,canasta,16:00 cierre,4.98319,backtest
 2019-09-10,BAH,VENTA,12.2806,60.04,737.35,minervini,16:00 cierre,81.8372,backtest
-2019-09-10,SPY,COMPRA,9.9186,268.51,2663.26,minervini,16:00 cierre,,backtest
+2019-09-10,SPY,COMPRA,9.9186,268.51,2663.25,minervini,16:00 cierre,,backtest
 2019-09-05,AAPL,COMPRA,29.9616,51.13,1531.88,claude,16:00 cierre,,backtest
 2019-09-05,DHR,VENTA,12.4361,122.45,1522.79,claude,16:00 cierre,86.5163,backtest
 2019-09-05,DIS,COMPRA,0.6787,133.81,90.82,claude,16:00 cierre,,backtest
@@ -9420,7 +9420,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-05-07,SYK,COMPRA,8.115,173.08,1404.57,claude,16:00 cierre,,backtest
 2019-05-07,TXN,COMPRA,15.1497,92.71,1404.57,claude,16:00 cierre,,backtest
 2019-05-06,NYT,COMPRA,40.7784,31.98,1304.18,minervini,intradía,,backtest
-2019-05-06,SPY,VENTA,9.827,262.45,2579.12,minervini,16:00 cierre,23.4075,backtest
+2019-05-06,SPY,VENTA,9.827,262.45,2579.11,minervini,16:00 cierre,23.4075,backtest
 2019-04-23,AAPL,VENTA,0.4044,49.36,19.96,fundamental,16:00 cierre,2.03627,backtest
 2019-04-23,ABBV,COMPRA,0.4178,57.81,24.16,fundamental,16:00 cierre,,backtest
 2019-04-23,AMGN,COMPRA,3.7399,142.4,532.57,fundamental,16:00 cierre,,backtest
@@ -9501,7 +9501,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-04-16,ENSG,VENTA,26.8091,44.34,1188.84,minervini,intradía,-89.6145,backtest
 2019-04-16,SPY,COMPRA,9.827,260.07,2555.69,minervini,16:00 cierre,,backtest
 2019-04-05,ENSG,COMPRA,26.8091,47.68,1278.33,minervini,intradía,,backtest
-2019-04-05,SPY,VENTA,9.9851,258.64,2582.57,minervini,16:00 cierre,121.674,backtest
+2019-04-05,SPY,VENTA,9.9851,258.64,2582.57,minervini,16:00 cierre,121.677,backtest
 2019-04-05,AVGO,VENTA,62.0134,25.3,1568.66,claude,16:00 cierre,190.296,backtest
 2019-04-05,BA,VENTA,3.2876,382.75,1258.33,claude,16:00 cierre,-98.325,backtest
 2019-04-05,DUK,COMPRA,21.1897,66.72,1413.68,claude,16:00 cierre,,backtest
@@ -9544,7 +9544,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-03-22,USB,COMPRA,0.6675,35.19,23.49,fundamental,16:00 cierre,,backtest
 2019-03-22,VZ,VENTA,0.9682,38.57,37.34,fundamental,16:00 cierre,8.03422,backtest
 2019-03-21,PAYC,COMPRA,7.0738,180.12,1274.1,minervini,intradía,,backtest
-2019-03-21,SPY,VENTA,10.0913,255.2,2575.31,minervini,16:00 cierre,88.2537,backtest
+2019-03-21,SPY,VENTA,10.0913,255.2,2575.31,minervini,16:00 cierre,88.257,backtest
 2019-03-21,AAPL,VENTA,0.554,46.41,25.71,canasta,16:00 cierre,3.01985,backtest
 2019-03-21,ABBV,COMPRA,0.029,58.93,1.71,canasta,16:00 cierre,,backtest
 2019-03-21,ABT,VENTA,0.0982,69.44,6.82,canasta,16:00 cierre,1.82027,backtest
@@ -9594,7 +9594,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-03-21,WFC,COMPRA,0.2011,40.53,8.15,canasta,16:00 cierre,,backtest
 2019-03-21,WMT,COMPRA,0.3089,29.65,9.16,canasta,16:00 cierre,,backtest
 2019-03-07,CTRE,COMPRA,77.1207,15.97,1231.73,minervini,intradía,,backtest
-2019-03-07,SPY,VENTA,10.0167,245.41,2458.18,minervini,16:00 cierre,-10.4622,backtest
+2019-03-07,SPY,VENTA,10.0167,245.41,2458.18,minervini,16:00 cierre,-10.4589,backtest
 2019-03-07,AMT,VENTA,9.4834,146.83,1392.42,claude,16:00 cierre,71.4276,backtest
 2019-03-07,AVGO,COMPRA,2.6338,21.88,57.62,claude,16:00 cierre,,backtest
 2019-03-07,BA,COMPRA,3.2876,412.66,1356.67,claude,16:00 cierre,,backtest
@@ -9610,17 +9610,17 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-03-07,TMUS,VENTA,20.9297,67.34,1409.35,claude,16:00 cierre,88.386,backtest
 2019-03-07,VZ,VENTA,0.4693,36.34,17.05,claude,16:00 cierre,0.530556,backtest
 2019-03-04,FICO,COMPRA,4.9431,252.98,1250.5,minervini,intradía,,backtest
-2019-03-04,SPY,VENTA,9.9053,249.33,2469.65,minervini,16:00 cierre,28.4829,backtest
-2019-03-01,ALRM,VENTA,19.5625,61,1193.31,minervini,intradía,-90.9475,backtest
+2019-03-04,SPY,VENTA,9.9053,249.33,2469.65,minervini,16:00 cierre,28.4862,backtest
+2019-03-01,ALRM,VENTA,19.5624,61,1193.31,minervini,intradía,-90.9536,backtest
 2019-03-01,SPY,COMPRA,9.0131,250.24,2255.4,minervini,16:00 cierre,,backtest
 2019-03-01,NVDA,VENTA,194.835,3.87,753.52,hqdb,16:00 cierre,-244.987,backtest
-2019-02-28,ALRM,COMPRA,19.5625,65.65,1284.26,minervini,intradía,,backtest
+2019-02-28,ALRM,COMPRA,19.5624,65.65,1284.26,minervini,intradía,,backtest
 2019-02-28,COKE,VENTA,58.6147,20.21,1184.75,minervini,intradía,-89.3169,backtest
 2019-02-28,SPY,COMPRA,0.3066,248.68,76.25,minervini,16:00 cierre,,backtest
 2019-02-27,COKE,COMPRA,58.6147,21.73,1273.92,minervini,intradía,,backtest
-2019-02-27,SPY,VENTA,10.3052,249.15,2567.51,minervini,16:00 cierre,39.4568,backtest
+2019-02-27,SPY,VENTA,10.3052,249.15,2567.51,minervini,16:00 cierre,39.4612,backtest
 2019-02-21,EVTC,VENTA,44.3369,26.68,1182.81,minervini,intradía,-96.9515,backtest
-2019-02-21,SPY,COMPRA,10.0123,247.56,2478.65,minervini,16:00 cierre,,backtest
+2019-02-21,SPY,COMPRA,10.0123,247.56,2478.64,minervini,16:00 cierre,,backtest
 2019-02-21,AAPL,VENTA,0.8931,40.69,36.34,fundamental,16:00 cierre,-3.24616,backtest
 2019-02-21,ABBV,COMPRA,1.3587,57.12,77.61,fundamental,16:00 cierre,,backtest
 2019-02-21,AVGO,VENTA,0.8376,23.15,19.39,fundamental,16:00 cierre,2.50227,backtest
@@ -9700,7 +9700,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2019-02-21,WFC,COMPRA,0.2568,40.29,10.35,canasta,16:00 cierre,,backtest
 2019-02-21,WMT,COMPRA,0.2877,29.59,8.51,canasta,16:00 cierre,,backtest
 2019-02-19,EVTC,COMPRA,44.3369,28.87,1279.86,minervini,intradía,,backtest
-2019-02-19,SPY,VENTA,10.3447,247.94,2564.91,minervini,16:00 cierre,34.5796,backtest
+2019-02-19,SPY,VENTA,10.3447,247.94,2564.91,minervini,16:00 cierre,34.5821,backtest
 2019-02-12,SPY,COMPRA,41.3162,244.6,10105.8,minervini,16:00 cierre,,backtest
 2019-02-07,SPY,VENTA,41.9637,241.06,10115.9,minervini,16:00 cierre,-68.2809,backtest
 2019-02-05,AMT,COMPRA,9.4834,139.3,1321.02,claude,16:00 cierre,,backtest
@@ -10167,7 +10167,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2018-09-26,VZ,COMPRA,0.2547,33.57,8.55,canasta,16:00 cierre,,backtest
 2018-09-26,WFC,COMPRA,0.6315,42.48,26.83,canasta,16:00 cierre,,backtest
 2018-09-26,WMT,COMPRA,0.1951,28.01,5.46,canasta,16:00 cierre,,backtest
-2018-09-25,SPY,VENTA,11.387,257.95,2937.26,minervini,16:00 cierre,104.164,backtest
+2018-09-25,SPY,VENTA,11.387,257.95,2937.26,minervini,16:00 cierre,104.166,backtest
 2018-09-25,TTD,COMPRA,96.3699,15.18,1462.51,minervini,intradía,,backtest
 2018-09-19,ADP,VENTA,0.0405,122.51,4.96,fundamental,16:00 cierre,0.347192,backtest
 2018-09-19,AVGO,VENTA,4.0286,19.71,79.42,fundamental,16:00 cierre,-1.84969,backtest
@@ -10197,7 +10197,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2018-09-19,USB,COMPRA,0.1211,39.43,4.78,fundamental,16:00 cierre,,backtest
 2018-09-19,VZ,COMPRA,0.7954,33.8,26.88,fundamental,16:00 cierre,,backtest
 2018-09-18,ROCK,COMPRA,31.5943,46.3,1462.82,minervini,intradía,,backtest
-2018-09-18,SPY,VENTA,11.6143,256.93,2984.03,minervini,16:00 cierre,94.3969,backtest
+2018-09-18,SPY,VENTA,11.6143,256.93,2984.03,minervini,16:00 cierre,94.3982,backtest
 2018-09-11,SPY,COMPRA,11.5718,255.28,2954.1,minervini,16:00 cierre,,backtest
 2018-09-11,THRM,VENTA,31.9895,44.86,1434.98,minervini,16:00 cierre,-4.43103,backtest
 2018-09-04,ADBE,VENTA,0.109,266.68,29.07,claude,16:00 cierre,4.68319,backtest
@@ -10266,10 +10266,10 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2018-08-28,WFC,VENTA,0.1694,47.2,7.99,canasta,16:00 cierre,0.447788,backtest
 2018-08-28,WMT,VENTA,0.6713,28.45,19.1,canasta,16:00 cierre,4.70176,backtest
 2018-08-24,HQY,COMPRA,16.434,88.3,1451.12,minervini,intradía,,backtest
-2018-08-24,SPY,VENTA,11.4636,253.92,2910.88,minervini,16:00 cierre,133.898,backtest
+2018-08-24,SPY,VENTA,11.4636,253.92,2910.88,minervini,16:00 cierre,133.901,backtest
 2018-08-21,SPSC,COMPRA,30.2353,47.87,1447.36,minervini,intradía,,backtest
-2018-08-21,SPY,VENTA,11.3396,252.89,2867.69,minervini,16:00 cierre,120.77,backtest
-2018-08-20,SPY,VENTA,11.4199,252.3,2881.25,minervini,16:00 cierre,114.887,backtest
+2018-08-21,SPY,VENTA,11.3396,252.89,2867.69,minervini,16:00 cierre,120.772,backtest
+2018-08-20,SPY,VENTA,11.4199,252.3,2881.24,minervini,16:00 cierre,114.89,backtest
 2018-08-20,THRM,COMPRA,31.9895,45,1439.48,minervini,intradía,,backtest
 2018-08-20,ABBV,VENTA,8.2651,69.22,572.09,fundamental,16:00 cierre,164.721,backtest
 2018-08-20,ADP,VENTA,0.0542,117.94,6.39,fundamental,16:00 cierre,0.216943,backtest
@@ -10395,7 +10395,7 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2018-07-20,UNP,COMPRA,0.0981,117.48,11.52,fundamental,16:00 cierre,,backtest
 2018-07-20,VZ,VENTA,0.9062,31.98,28.98,fundamental,16:00 cierre,2.25503,backtest
 2018-07-19,SHOE,VENTA,99.1348,13.57,1344.88,minervini,intradía,-100.841,backtest
-2018-07-19,SPY,COMPRA,11.5564,247.29,2857.81,minervini,16:00 cierre,,backtest
+2018-07-19,SPY,COMPRA,11.5564,247.29,2857.8,minervini,16:00 cierre,,backtest
 2018-07-18,SHOE,COMPRA,99.1348,14.59,1446.1,minervini,intradía,,backtest
 2018-07-18,SPY,VENTA,12.0773,248.23,2997.92,minervini,16:00 cierre,130.621,backtest
 2018-07-05,ADBE,COMPRA,0.0292,244.18,7.14,claude,16:00 cierre,,backtest
@@ -10586,9 +10586,9 @@ fecha,ticker,lado,acciones,precio,monto,estrategia,hora,pnl_realizado,modo
 2018-05-21,WFC,VENTA,12.0196,43.27,520.06,fundamental,16:00 cierre,2.13809,backtest
 2018-05-09,EZPW,VENTA,98.6494,13.25,1307.1,minervini,16:00 cierre,-64.1255,backtest
 2018-05-09,SPY,COMPRA,11.0252,236.95,2612.48,minervini,16:00 cierre,,backtest
-2018-05-08,LGIH,VENTA,18.7607,69.32,1300.54,minervini,intradía,-97.9383,backtest
+2018-05-08,LGIH,VENTA,18.7607,69.32,1300.54,minervini,intradía,-97.9283,backtest
 2018-05-08,SPY,COMPRA,11.5547,234.69,2711.74,minervini,16:00 cierre,,backtest
-2018-05-07,LGIH,COMPRA,18.7607,74.54,1398.43,minervini,intradía,,backtest
+2018-05-07,LGIH,COMPRA,18.7607,74.54,1398.42,minervini,intradía,,backtest
 2018-05-07,SPY,VENTA,11.7175,234.69,2749.94,minervini,16:00 cierre,-28.9106,backtest
 2018-05-04,ADBE,COMPRA,0.0835,228.51,19.08,claude,16:00 cierre,,backtest
 2018-05-04,BA,COMPRA,0.1774,320.28,56.82,claude,16:00 cierre,,backtest
