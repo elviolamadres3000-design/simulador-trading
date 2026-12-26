@@ -7,18 +7,30 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     env:
-      ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
-      ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+        ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        ALPACA_KEY_CLAUDE: ${{ secrets.ALPACA_KEY_CLAUDE }}
+        ALPACA_SECRET_CLAUDE: ${{ secrets.ALPACA_SECRET_CLAUDE }}
+        ALPACA_KEY_MINERVINI: ${{ secrets.ALPACA_KEY_MINERVINI }}
+        ALPACA_SECRET_MINERVINI: ${{ secrets.ALPACA_SECRET_MINERVINI }}
+        ALPACA_KEY_FUNDAMENTAL: ${{ secrets.ALPACA_KEY_FUNDAMENTAL }}
+        ALPACA_SECRET_FUNDAMENTAL: ${{ secrets.ALPACA_SECRET_FUNDAMENTAL }}
     steps:
-      - name: Leer cuenta y posiciones (no envía órdenes)
+      - name: Leer cada cuenta y sus posiciones (no envía órdenes)
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY2'
           import json, os, urllib.request
-          h = {"APCA-API-KEY-ID": os.environ["ALPACA_KEY"], "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
-          def get(p):
-              return json.load(urllib.request.urlopen(urllib.request.Request("https://paper-api.alpaca.markets" + p, headers=h)))
-          a = get("/v2/account")
-          print("CONEXION_OK status=%s equity=%s cash=%s" % (a["status"], a["equity"], a["cash"]))
-          for p in get("/v2/positions"):
-              print("POSICION %s qty=%s valor=%s" % (p["symbol"], p["qty"], p["market_value"]))
-          PY
+          for est in ["CLAUDE", "MINERVINI", "FUNDAMENTAL"]:
+              k, s = os.environ.get("ALPACA_KEY_" + est), os.environ.get("ALPACA_SECRET_" + est)
+              if not (k and s) and est == "CLAUDE":
+                  k, s = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
+              if not (k and s):
+                  print(est, "SIN_CLAVES"); continue
+              h = {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s}
+              try:
+                  get = lambda p: json.load(urllib.request.urlopen(urllib.request.Request("https://paper-api.alpaca.markets" + p, headers=h)))
+                  a = get("/v2/account")
+                  print(est, "CONEXION_OK cuenta=%s equity=%s cash=%s posiciones=%d" % (a["account_number"], a["equity"], a["cash"], len(get("/v2/positions"))))
+              except Exception as e:
+                  print(est, "ERROR", e)
+          PY2

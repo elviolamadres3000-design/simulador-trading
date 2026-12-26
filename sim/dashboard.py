@@ -388,42 +388,51 @@ def exportar_aprendizaje():
 
 # ------------------------------------------------------------------ alpaca (solo lectura)
 def exportar_alpaca(eq_sim):
-    archivo = STATE_DIR / "alpaca_equity.csv"
-    hist = pd.read_csv(archivo) if archivo.exists() else pd.DataFrame(columns=["fecha", "equity_alpaca"])
-    pos = []
-    if os.environ.get("ALPACA_KEY"):
-        import requests
-        h = {"APCA-API-KEY-ID": os.environ["ALPACA_KEY"], "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
+    """Una cuenta paper por estrategia. Tablas en formato largo con columna `estrategia`."""
+    import requests
+    from .alpaca_exec import BASE, CUENTAS, claves
+    archivo = STATE_DIR / "alpaca_cuentas.csv"
+    cols = ["fecha", "estrategia", "equity_alpaca"]
+    hist = pd.read_csv(archivo) if archivo.exists() else pd.DataFrame(columns=cols)
+    hoy = dt.date.today().isoformat()
+    pos, ordenes = [], []
+    for est in CUENTAS:
+        h = claves(est)
+        if not h:
+            continue
         try:
-            a = requests.get("https://paper-api.alpaca.markets/v2/account", headers=h, timeout=30).json()
-            hoy = dt.date.today().isoformat()
-            hist = hist[hist["fecha"] != hoy]
-            hist.loc[len(hist)] = [hoy, float(a["equity"])]
-            hist.to_csv(archivo, index=False)
-            for p in requests.get("https://paper-api.alpaca.markets/v2/positions", headers=h, timeout=30).json():
-                pos.append({"ticker": p["symbol"], "acciones": float(p["qty"]), "precio_prom": float(p["avg_entry_price"]),
-                            "precio": float(p["current_price"]), "valor": float(p["market_value"]),
-                            "pnl": float(p["unrealized_pl"]), "pnl_pct": float(p["unrealized_plpc"])})
+            a = requests.get(BASE + "/v2/account", headers=h, timeout=30).json()
+            hist = hist[~((hist["fecha"] == hoy) & (hist["estrategia"] == est))]
+            hist.loc[len(hist)] = [hoy, est, float(a["equity"])]
+            for p in requests.get(BASE + "/v2/positions", headers=h, timeout=30).json():
+                pos.append({"estrategia": est, "ticker": p["symbol"], "acciones": float(p["qty"]),
+                            "precio_prom": float(p["avg_entry_price"]), "precio": float(p["current_price"]),
+                            "valor": float(p["market_value"]), "pnl": float(p["unrealized_pl"]),
+                            "pnl_pct": float(p["unrealized_plpc"])})
         except Exception as e:  # noqa: BLE001
-            print(f"[alpaca] {e}")
-    if len(hist):
-        base_a = hist["equity_alpaca"].iloc[0]
-        s = eq_sim["claude"].dropna()
-        hist["equity_sim_escalado"] = [base_a * s[s.index <= pd.Timestamp(f)].iloc[-1] / s.iloc[0]
-                                       if (s.index <= pd.Timestamp(f)).any() else np.nan for f in hist["fecha"]]
-        hist["diferencia"] = hist["equity_alpaca"] - hist["equity_sim_escalado"]
+            print(f"[alpaca {est}] {e}")
+        f = REPORTS_DIR / f"alpaca_{est}.md"
+        if f.exists():
+            for l in f.read_text().splitlines():
+                m = re.match(r"\| (BUY|SELL) \| (\S+) \| ([\d,\.]+) \| (.+) \|", l)
+                if m:
+                    ordenes.append({"estrategia": est, "lado": "COMPRA" if m[1] == "BUY" else "VENTA",
+                                    "ticker": m[2], "monto": float(m[3].replace(",", "")), "estado": m[4]})
+    hist = hist.sort_values(["estrategia", "fecha"]).reset_index(drop=True)
+    hist.to_csv(archivo, index=False)
+    sim, dif = [], []
+    for _, r in hist.iterrows():
+        s = eq_sim[r["estrategia"]].dropna() if r["estrategia"] in eq_sim else pd.Series(dtype=float)
+        sub = hist[hist["estrategia"] == r["estrategia"]]
+        f0 = pd.Timestamp(sub["fecha"].iloc[0])
+        s0, s1 = s[s.index <= f0], s[s.index <= pd.Timestamp(r["fecha"])]
+        v = sub["equity_alpaca"].iloc[0] * s1.iloc[-1] / s0.iloc[-1] if len(s0) and len(s1) else np.nan
+        sim.append(v); dif.append(r["equity_alpaca"] - v)
+    hist["equity_sim_escalado"], hist["diferencia"] = sim, dif
     _w(hist, "alpaca_equity")
-    _w(pd.DataFrame(pos, columns=["ticker", "acciones", "precio_prom", "precio", "valor", "pnl", "pnl_pct"]),
+    _w(pd.DataFrame(pos, columns=["estrategia", "ticker", "acciones", "precio_prom", "precio", "valor", "pnl", "pnl_pct"]),
        "alpaca_posiciones")
-    ordenes = []
-    f = REPORTS_DIR / "alpaca.md"
-    if f.exists():
-        for l in f.read_text().splitlines():
-            m = re.match(r"\| (BUY|SELL) \| (\S+) \| ([\d,\.]+) \| (.+) \|", l)
-            if m:
-                ordenes.append({"lado": "COMPRA" if m[1] == "BUY" else "VENTA", "ticker": m[2],
-                                "monto": float(m[3].replace(",", "")), "estado": m[4]})
-    _w(pd.DataFrame(ordenes, columns=["lado", "ticker", "monto", "estado"]), "alpaca_ordenes")
+    _w(pd.DataFrame(ordenes, columns=["estrategia", "lado", "ticker", "monto", "estado"]), "alpaca_ordenes")
     return ordenes
 
 
@@ -477,7 +486,7 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
             alertas.append({"nivel": "alerta", "mensaje": f"{r['nombre']}: drawdown de {r['max_drawdown']:.1%}"})
     for o in ordenes:
         if o["estado"].strip() != "ok":
-            alertas.append({"nivel": "error", "mensaje": f"Alpaca: falló la orden {o['lado']} {o['ticker']}"})
+            alertas.append({"nivel": "error", "mensaje": f"Alpaca {o['estrategia']}: falló la orden {o['lado']} {o['ticker']}"})
     vistos = set()
     for c in corr:                      # solo la corrida más reciente de cada workflow
         if c["workflow"] in vistos:

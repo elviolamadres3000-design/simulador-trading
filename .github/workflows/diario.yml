@@ -19,7 +19,12 @@ jobs:
     env:
       ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
       ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-      ALPACA_ESTRATEGIA: ${{ vars.ALPACA_ESTRATEGIA || 'claude' }}
+      ALPACA_KEY_CLAUDE: ${{ secrets.ALPACA_KEY_CLAUDE }}
+      ALPACA_SECRET_CLAUDE: ${{ secrets.ALPACA_SECRET_CLAUDE }}
+      ALPACA_KEY_MINERVINI: ${{ secrets.ALPACA_KEY_MINERVINI }}
+      ALPACA_SECRET_MINERVINI: ${{ secrets.ALPACA_SECRET_MINERVINI }}
+      ALPACA_KEY_FUNDAMENTAL: ${{ secrets.ALPACA_KEY_FUNDAMENTAL }}
+      ALPACA_SECRET_FUNDAMENTAL: ${{ secrets.ALPACA_SECRET_FUNDAMENTAL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +41,6 @@ jobs:
       - name: Paso diario de paper trading
         run: python run.py diario
       - name: Replicar estrategia en Alpaca (paper)
-        if: env.ALPACA_KEY != ''
         run: python run.py alpaca
       - name: Exportar datos del dashboard
         env:

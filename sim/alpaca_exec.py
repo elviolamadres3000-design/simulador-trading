@@ -4,7 +4,8 @@
 - Escala esos pesos al equity de la cuenta paper de Alpaca.
 - Envía órdenes market DAY: primero ventas, luego compras. Corre después del cierre,
   así que las órdenes se ejecutan en la apertura del día siguiente (más realista).
-- Claves en GitHub Secrets: ALPACA_KEY, ALPACA_SECRET. Estrategia en ALPACA_ESTRATEGIA.
+- Una cuenta paper por estrategia. Claves en GitHub Secrets: ALPACA_KEY_<EST> y ALPACA_SECRET_<EST>
+  (EST = CLAUDE, MINERVINI, FUNDAMENTAL). ALPACA_KEY/ALPACA_SECRET sin sufijo = cuenta de Claude (legado).
 """
 import json
 import os
@@ -17,9 +18,25 @@ BASE = "https://paper-api.alpaca.markets"   # fijo en paper: nunca apunta a la c
 MIN_ORDEN = 5.0                             # US$: ignora ajustes chicos
 
 
+CUENTAS = ["claude", "minervini", "fundamental"]
+
+
+def claves(est: str):
+    k, s = os.environ.get(f"ALPACA_KEY_{est.upper()}"), os.environ.get(f"ALPACA_SECRET_{est.upper()}")
+    if not (k and s) and est == "claude":
+        k, s = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
+    return {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s} if k and s else None
+
+
+def cuentas_activas() -> list[str]:
+    return [e for e in CUENTAS if claves(e)]
+
+
+_EST = {"actual": "claude"}
+
+
 def _h():
-    return {"APCA-API-KEY-ID": os.environ["ALPACA_KEY"],
-            "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET"]}
+    return claves(_EST["actual"])
 
 
 def _sym(t: str) -> str:
@@ -33,6 +50,7 @@ def _get(path):
 
 
 def sincronizar(estrategia: str) -> list[dict]:
+    _EST["actual"] = estrategia
     st = json.loads((STATE_DIR / f"{estrategia}.json").read_text())
     # pesos actuales de la estrategia en el simulador
     from .data import cargar_precios
@@ -76,4 +94,4 @@ def _reporte(estrategia, equity, res):
     if not res:
         lineas.append("| — | — | — | sin cambios |")
     REPORTS_DIR.mkdir(exist_ok=True)
-    (REPORTS_DIR / "alpaca.md").write_text("\n".join(lineas), encoding="utf-8")
+    (REPORTS_DIR / f"alpaca_{estrategia}.md").write_text("\n".join(lineas), encoding="utf-8")

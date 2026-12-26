@@ -93,8 +93,13 @@ if __name__ == "__main__":
         exportar()
     elif a.modo == "alpaca":
         import os
-        from sim.alpaca_exec import sincronizar
-        for r in sincronizar(os.environ.get("ALPACA_ESTRATEGIA", "claude")):
-            print(r)
+        from sim.alpaca_exec import cuentas_activas, sincronizar
+        for est in cuentas_activas():
+            print(f"== {est}")
+            try:
+                for r in sincronizar(est):
+                    print(r)
+            except Exception as e:  # noqa: BLE001  una cuenta caída no frena a las demás
+                print(f"[alpaca {est}] {e}")
     else:
         {"backtest": backtest, "diario": diario, "optimizar": optimizar_cmd}[a.modo](a.sintetico)
