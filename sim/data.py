@@ -135,21 +135,87 @@ def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
         except Exception as e:  # noqa: BLE001
             print(f"[fund] {t}: {e}")
         time.sleep(0.2)
-    df = pd.DataFrame(filas, columns=["ticker"]).set_index("ticker") if not filas else pd.DataFrame(filas).set_index("ticker")
-    # Yahoo a veces bloquea .info (401 "Invalid Crumb"): lo que no llegó se completa con la última foto buena
+    lista = list(tickers if tickers is not None else UNIVERSO)
+    df = pd.DataFrame(filas).set_index("ticker") if filas else pd.DataFrame(index=pd.Index([], name="ticker"))
+    df = df.reindex(lista)
+    # Yahoo a veces bloquea .info (401 "Invalid Crumb"). Lo que no llegó se completa con la SEC
+    # (valuación con el precio de hoy) y, si tampoco está ahí, con la última foto buena (nombre, sector).
+    ok = df.drop(columns=["earnings"], errors="ignore").notna().any(axis=1)
+    if (~ok).any():
+        print(f"[fund] Yahoo sin datos para {int((~ok).sum())} de {len(df)}: se completan con SEC")
+        sec = fundamentales_sec(lista)
+        if sec is not None:
+            sec = sec.reindex(df.index)
+            sec.loc[ok.values] = np.nan
+            df = df.combine_first(sec)
     try:
         previo = cargar_fundamentales()
     except FileNotFoundError:
         previo = None
     if previo is not None:
-        ok = df.drop(columns=["earnings"], errors="ignore").notna().any(axis=1).sum() if len(df) else 0
-        if ok < 0.5 * len(tickers if tickers is not None else UNIVERSO):
-            print(f"[fund] Yahoo devolvió datos de solo {ok} tickers: se usa la última foto guardada")
-            return previo.reindex(list(tickers)) if tickers is not None else previo
-        df = df.combine_first(previo).loc[lambda d: d.index.isin(df.index) | d.index.isin(previo.index)]
+        # nombre y sector de Yahoo (más legibles que la industria SIC); números que la SEC no cubre, de la última foto
+        fijos = [c for c in ("nombre", "sector") if c in previo]
+        df[fijos] = previo[fijos].reindex(df.index).combine_first(df.reindex(columns=fijos))
+        resto = [c for c in previo.columns if c not in fijos and c != "earnings" and c in df]
+        df[resto] = df[resto].combine_first(previo[resto].reindex(df.index))
+    if "earnings" in df and df["earnings"].isna().any():
+        df["earnings"] = df["earnings"].combine_first(proximo_earnings_sec().reindex(df.index))
     if guardar:
         guardar_fundamentales(df)
     return df
+
+
+def proximo_earnings_sec() -> pd.Series:
+    """Próximo comunicado de resultados estimado con los 8-K item 2.02 de la SEC: las empresas reportan
+    casi en la misma semana cada año, así que se toma la fecha del mismo trimestre del año pasado + 364 días.
+    Si no hay historia de un año, último comunicado + 91 días."""
+    extra = DATA_DIR / "sec_extra.csv"
+    if not extra.exists():
+        return pd.Series(dtype=object)
+    hoy = pd.Timestamp.today().normalize()
+    prox = {}
+    for t, txt in pd.read_csv(extra, index_col="ticker")["fechas_earnings"].dropna().items():
+        f = pd.to_datetime(pd.Series(str(txt).split(";")), errors="coerce").dropna().sort_values()
+        if f.empty or (hoy - f.iloc[-1]).days > 200:
+            continue
+        cand = [d + pd.Timedelta(days=364) for d in f if d + pd.Timedelta(days=364) > hoy]
+        if not cand:
+            d = f.iloc[-1]
+            while d <= hoy:
+                d += pd.Timedelta(days=91)
+            cand = [d]
+        prox[t] = min(cand).date().isoformat()
+    return pd.Series(prox, dtype=object)
+
+
+def fundamentales_sec(tickers) -> pd.DataFrame | None:
+    """P/E, market cap, ROE, etc. con los reportes de la SEC y el último precio, y el próximo earnings
+    estimado (último reporte + ~91 días). Se usa cuando Yahoo bloquea sus fundamentales."""
+    from . import fund_pit
+    try:
+        precio = cargar_precios().ffill().iloc[-1]
+    except Exception:  # noqa: BLE001
+        return None
+    v = fund_pit.valuacion(pd.Timestamp.today().normalize(), precio)
+    tab = fund_pit.tabla_ttm()
+    if v is None or tab is None:
+        return None
+    out = v.reindex(list(tickers))
+    # crecimiento interanual de ventas y utilidades (TTM vs. TTM de hace 4 trimestres)
+    t = tab[tab["disponible"] <= pd.Timestamp.today()].groupby("ticker")
+    for col, nombre in (("ventas_ttm", "crec_ventas"), ("utilidad_ttm", "crec_utilidades")):
+        ult, hace = t[col].nth(-1), t[col].nth(-5)
+        ult.index, hace.index = t["ticker"].nth(-1).values, t["ticker"].nth(-5).values
+        g = ult / hace.reindex(ult.index).where(hace.reindex(ult.index) > 0) - 1
+        out[nombre] = g.reindex(out.index)
+    out["earnings"] = proximo_earnings_sec().reindex(out.index)
+    extra = DATA_DIR / "sec_extra.csv"
+    if extra.exists():
+        ex = pd.read_csv(extra, index_col="ticker")
+        out["nombre"] = ex["nombre"].str.title().reindex(out.index)
+        out["sector"] = ex["industria"].str.title().reindex(out.index)
+    out["pe"] = out["pe"].where(out["pe"] > 0)     # Yahoo no informa P/E negativo
+    return out
 
 
 def fundamentales_minervini(tickers) -> pd.DataFrame:
