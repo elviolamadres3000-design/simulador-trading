@@ -22,6 +22,11 @@ minervini,caja_spy,true
 fundamental,top_n,21
 fundamental,peso_value,0.1
 fundamental,rebalanceo_dias,42
+fundamental,max_sector,1.0
+fundamental,pesos_vol,0.0
+fundamental,banda,0.0
+fundamental,universo,100
+fundamental,vol_objetivo,0.0
 claude,lookback_mom,126
 claude,skip_mom,21
 claude,lookback_vol,63
@@ -32,6 +37,11 @@ claude,peso_calidad,0.25
 claude,filtro_regimen,true
 claude,sma_regimen,200
 claude,rebalanceo_dias,21
+claude,max_sector,1.0
+claude,pesos_vol,0.0
+claude,banda,0.0
+claude,universo,100
+claude,vol_objetivo,0.0
 hqdb,max_posiciones,10
 hqdb,universo,50
 hqdb,moat_min,70

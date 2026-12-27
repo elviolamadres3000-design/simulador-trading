@@ -1,5 +1,8 @@
 workflow,inicio,estado,resultado,url
-Backtest y aprendizaje diario,2026-12-27T16:35:49Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52138633243
+Pruebas,2026-12-27T18:04:00Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52149455214
+Backtest y aprendizaje diario,2026-12-27T18:04:00Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52149453625
+Backtest y aprendizaje diario,2026-12-27T17:57:40Z,completed,cancelled,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52148666233
+Backtest y aprendizaje diario,2026-12-27T16:35:49Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52138633243
 Actualizar datos del dashboard,2026-12-27T16:05:48Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52134881112
 Paper trading diario,2026-12-27T15:03:50Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52127159832
 Paper trading diario,2026-12-27T14:44:28Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52124792038
@@ -26,6 +29,3 @@ Dashboard intradía,2026-12-24T21:30:46Z,completed,failure,https://github.com/el
 Dashboard intradía,2026-12-24T20:34:04Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51662458047
 Dashboard intradía,2026-12-24T19:39:22Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51654544356
 Dashboard intradía,2026-12-24T18:38:52Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51645526263
-Dashboard intradía,2026-12-24T17:36:53Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51635904618
-Dashboard intradía,2026-12-24T16:41:54Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51627098146
-Dashboard intradía,2026-12-24T15:42:44Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51617296374
