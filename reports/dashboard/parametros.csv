@@ -19,9 +19,9 @@ minervini,fund_modo,"""pit"""
 minervini,venta_parcial,0.2
 minervini,progresivo,true
 minervini,caja_spy,true
-fundamental,top_n,25
-fundamental,peso_value,0.3
-fundamental,rebalanceo_dias,21
+fundamental,top_n,21
+fundamental,peso_value,0.1
+fundamental,rebalanceo_dias,42
 claude,lookback_mom,126
 claude,skip_mom,21
 claude,lookback_vol,63
