@@ -14,7 +14,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  mercado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      abierto: ${{ steps.chequeo.outputs.abierto }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q exchange_calendars
+      - name: ¿Abre la bolsa de NY hoy?
+        id: chequeo
+        env:
+          EVENTO: ${{ github.event_name }}
+          SIEMPRE: ${{ '0' }}
+        run: python tools/mercado_abierto.py
   correr:
+    needs: mercado
+    if: needs.mercado.outputs.abierto == 'true'
     runs-on: ubuntu-latest
     env:
       ALPACA_KEY: ${{ secrets.ALPACA_KEY }}

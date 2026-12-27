@@ -475,9 +475,15 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
 
     def proxima(dias_semana, hh, mm):
         d = ahora
-        for _ in range(8):
+        try:
+            import exchange_calendars as xcals
+            habil = xcals.get_calendar("XNYS").is_session
+        except Exception:  # noqa: BLE001
+            def habil(_):
+                return True
+        for _ in range(15):
             cand = d.replace(hour=hh, minute=mm, second=0, microsecond=0)
-            if cand.weekday() in dias_semana and cand > ahora:
+            if cand.weekday() in dias_semana and cand > ahora and habil(cand.date().isoformat()):
                 return cand.strftime("%Y-%m-%d %H:%M")
             d = (d + dt.timedelta(days=1)).replace(hour=0, minute=0)
         return ""
@@ -501,12 +507,23 @@ def exportar_sistema(sin_datos, mets, close, ordenes):
     for o in ordenes:
         if o["estado"].strip() != "ok":
             alertas.append({"nivel": "error", "mensaje": f"Alpaca {o['estrategia']}: falló la orden {o['lado']} {o['ticker']}"})
+    try:                                # fallos en días sin bolsa (feriados, fines de semana) no cuentan
+        import exchange_calendars as xcals
+        _nyse = xcals.get_calendar("XNYS")
+
+        def _dia_habil(iso):
+            f = pd.Timestamp(iso).tz_convert("America/New_York").date().isoformat() if pd.Timestamp(iso).tzinfo \
+                else iso[:10]
+            return _nyse.is_session(f)
+    except Exception:  # noqa: BLE001
+        def _dia_habil(iso):
+            return pd.Timestamp(iso[:10]).dayofweek < 5
     vistos = set()
     for c in corr:                      # solo la corrida más reciente de cada workflow
         if c["workflow"] in vistos:
             continue
         vistos.add(c["workflow"])       # una corrida en curso (p. ej. la que exporta esto) tapa fallos anteriores
-        if c["estado"] == "completed" and c["resultado"] == "failure":
+        if c["estado"] == "completed" and c["resultado"] == "failure" and _dia_habil(c["inicio"]):
             alertas.append({"nivel": "error", "mensaje": f"Falló la última corrida «{c['workflow']}» ({c['inicio'][:10]})"})
     if sin_datos:
         alertas.append({"nivel": "info", "mensaje": f"Sin datos de precio: {', '.join(sin_datos)}"})
