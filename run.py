@@ -44,7 +44,8 @@ def obtener_datos(sintetico: bool, fund_fresco: bool = True):
         fund = pd.concat([fund, data.descargar_fundamentales(extra, guardar=False)])
     if cand:
         mas = data.fundamentales_minervini(cand)
-        fund = fund.join(mas, how="left") if len(mas.columns) else fund
+        if len(mas.columns):              # lo nuevo pisa a lo viejo; si Yahoo no dio nada, queda lo anterior
+            fund = mas.reindex(fund.index.union(mas.index)).combine_first(fund)
     data.guardar_fundamentales(fund)
     return precios, fund
 

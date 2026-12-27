@@ -145,7 +145,7 @@ def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
         ok = df.drop(columns=["earnings"], errors="ignore").notna().any(axis=1).sum() if len(df) else 0
         if ok < 0.5 * len(tickers if tickers is not None else UNIVERSO):
             print(f"[fund] Yahoo devolvió datos de solo {ok} tickers: se usa la última foto guardada")
-            return previo
+            return previo.reindex(list(tickers)) if tickers is not None else previo
         df = df.combine_first(previo).loc[lambda d: d.index.isin(df.index) | d.index.isin(previo.index)]
     if guardar:
         guardar_fundamentales(df)
