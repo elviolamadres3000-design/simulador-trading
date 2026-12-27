@@ -28,6 +28,67 @@ def _fechas_rebalanceo(index, cada: int):
     return index[::cada]
 
 
+# ---------------- construcción de cartera común (tope por sector, peso por volatilidad, bandas) ----------------
+_SECTOR: dict = {}
+
+
+def _sectores() -> pd.Series:
+    if "s" not in _SECTOR:
+        from .config import DATA_DIR
+        f = DATA_DIR / "universo_amplio.csv"
+        _SECTOR["s"] = (pd.read_csv(f).set_index("ticker")["sector"].dropna() if f.exists()
+                        else pd.Series(dtype=object))
+    return _SECTOR["s"]
+
+
+def _cartera(ranking: pd.Index, n: int, expo: float, vol: pd.Series, p: dict) -> pd.Series:
+    """Toma los mejores `n` del ranking respetando el tope por sector y reparte `expo` con pesos
+    iguales (pesos_vol=0) o inversos a la volatilidad (pesos_vol=1)."""
+    max_sec = float(p.get("max_sector", 1.0) or 1.0)
+    sec = _sectores()
+    if max_sec < 1.0:
+        cupo = max(1, int(np.ceil(max_sec * n)))
+        cuenta, elegidos = {}, []
+        for t in ranking:
+            g = sec.get(t)
+            if g is not None and cuenta.get(g, 0) >= cupo:
+                continue
+            elegidos.append(t)
+            if g is not None:
+                cuenta[g] = cuenta.get(g, 0) + 1
+            if len(elegidos) == n:
+                break
+    else:
+        elegidos = list(ranking[:n])
+    if not elegidos:
+        return pd.Series(dtype=float)
+    a = float(p.get("pesos_vol", 0.0) or 0.0)
+    v = vol.reindex(elegidos)
+    v = v.fillna(v.median()).clip(lower=1e-4) if v.notna().any() else pd.Series(1.0, index=elegidos)
+    w = v ** (-a)
+    w = w / w.sum()
+    if max_sec < 1.0:                       # con pesos desiguales, el tope también se aplica al peso del sector
+        g = pd.Series([sec.get(t, t) for t in w.index], index=w.index)
+        for _ in range(10):
+            peso_g = w.groupby(g).sum()
+            exceso = peso_g[peso_g > max_sec + 1e-9]
+            if exceso.empty:
+                break
+            for k, pg in exceso.items():
+                w[g == k] *= max_sec / pg
+            libres = ~g.isin(exceso.index)
+            if not libres.any():
+                break
+            w[libres] *= (1 - w[~libres].sum()) / w[libres].sum()
+    return w * expo
+
+
+def _con_banda(pesos: pd.DataFrame, p: dict) -> pd.DataFrame:
+    if float(p.get("banda", 0.0) or 0.0) > 0:
+        pesos.attrs["banda"] = float(p["banda"])
+    return pesos
+
+
 # ---------------- 1. Minervini SEPA ----------------
 VOLUMEN: pd.DataFrame | None = None   # volumen diario (lo carga run.py / dashboard.py)
 OHLC: dict = {}                       # {"Open": df, "High": df, "Low": df} del universo amplio
@@ -354,12 +415,12 @@ def claude(precios: pd.DataFrame, fund: pd.DataFrame, p: dict) -> pd.DataFrame:
             continue
         score = (p["peso_mom"] * _z(m[idx]) + p["peso_lowvol"] * -_z(v[idx])
                  + p["peso_calidad"] * _z(calidad.reindex(idx).fillna(0)))
-        top = score.nlargest(p["top_n"]).index
         expo = 1.0 if (not p["filtro_regimen"] or regimen_ok.loc[fecha]) else 0.3
+        w = _cartera(score.sort_values(ascending=False).index, p["top_n"], expo, v, p)
         fila = pd.Series(0.0, index=precios.columns)
-        fila[top] = expo / len(top)
+        fila[w.index] = w.values
         pesos.loc[fecha] = fila
-    return pesos
+    return _con_banda(pesos, p)
 
 
 # ---------------- 4. Benchmark ----------------
@@ -410,16 +471,18 @@ def fundamental_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     if not disponible():
         return _solo_sp100(fundamental)(precios, fund, p)
     pesos = pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
+    vol = precios.pct_change().rolling(63, min_periods=20).std()
     for fecha in _fechas_rebalanceo(precios.index[1:], p["rebalanceo_dias"]):
         val = valuacion(fecha, precios.loc[fecha].dropna())
         if val is None or len(val) < 50:
             continue
         u = _top_capitalizacion(val)
-        top = score_fundamental(u, p["peso_value"]).dropna().nlargest(p["top_n"]).index
+        ranking = score_fundamental(u, p["peso_value"]).dropna().sort_values(ascending=False).index
+        w = _cartera(ranking, p["top_n"], 1.0, vol.loc[fecha], p)
         fila = pd.Series(0.0, index=precios.columns)
-        fila[top] = 1.0 / len(top)
+        fila[w.index] = w.values
         pesos.loc[fecha] = fila
-    return pesos
+    return _con_banda(pesos, p)
 
 
 def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
@@ -447,12 +510,12 @@ def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
         calidad = score_fundamental(u.loc[idx], 0.0)
         score = (p["peso_mom"] * _z(m[idx]) + p["peso_lowvol"] * -_z(v[idx])
                  + p["peso_calidad"] * _z(calidad.fillna(0)))
-        top = score.nlargest(p["top_n"]).index
         expo = 1.0 if (not p["filtro_regimen"] or regimen_ok.loc[fecha]) else 0.3
+        w = _cartera(score.sort_values(ascending=False).index, p["top_n"], expo, v, p)
         fila = pd.Series(0.0, index=precios.columns)
-        fila[top] = expo / len(top)
+        fila[w.index] = w.values
         pesos.loc[fecha] = fila
-    return pesos
+    return _con_banda(pesos, p)
 
 
 from .hqdb import canasta_megacaps, hqdb, qqq  # noqa: E402

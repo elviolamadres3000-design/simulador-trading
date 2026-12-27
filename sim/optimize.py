@@ -51,6 +51,8 @@ ESPACIOS = {
     "fundamental": {
         "top_n": ("int", 8, 30, 1), "peso_value": ("float", 0.1, 0.9, 0.1),
         "rebalanceo_dias": ("cat", [10, 21, 42, 63]),
+        "max_sector": ("cat", [1.0, 0.4, 0.3, 0.25]), "pesos_vol": ("cat", [0.0, 0.5, 1.0]),
+        "banda": ("cat", [0.0, 0.01, 0.02, 0.04]),
     },
     "claude": {
         "top_n": ("int", 8, 25, 1), "peso_mom": ("float", 0.1, 0.9, 0.1),
@@ -58,6 +60,8 @@ ESPACIOS = {
         "lookback_mom": ("cat", [63, 126, 189, 252]), "skip_mom": ("cat", [0, 21]),
         "lookback_vol": ("cat", [21, 63, 126]), "filtro_regimen": ("cat", [True, False]),
         "rebalanceo_dias": ("cat", [10, 21, 42]),
+        "max_sector": ("cat", [1.0, 0.4, 0.3, 0.25]), "pesos_vol": ("cat", [0.0, 0.5, 1.0]),
+        "banda": ("cat", [0.0, 0.01, 0.02, 0.04]),
     },
 }
 GRILLAS = ESPACIOS                 # compatibilidad con código anterior
@@ -194,7 +198,7 @@ def optimizar(precios: pd.DataFrame, fund: pd.DataFrame, seed: int = 0) -> dict:
 
             study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=seed))
             semillas = [{k: actual.get(k) for k in espacio}] + [
-                {k: p[k] for k in espacio if k in p} for p in top_prev.get(nombre, [])]
+                {k: p.get(k, actual.get(k)) for k in espacio} for p in top_prev.get(nombre, [])]
             for sem in semillas:
                 if all(_valido(espacio[k], sem.get(k)) for k in espacio):
                     study.enqueue_trial(sem, skip_if_exists=True)
