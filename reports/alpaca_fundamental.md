@@ -6,18 +6,28 @@ Equity de la cuenta: US$ 100,000.00
 
 | Lado | Ticker | Monto US$ | Estado |
 |---|---|---:|---|
-| BUY | NVDA | 5,484.96 | ok |
-| BUY | QCOM | 6,273.05 | ok |
-| BUY | AAPL | 6,535.42 | ok |
-| BUY | LLY | 6,317.36 | ok |
-| BUY | MO | 6,721.23 | ok |
-| BUY | ADBE | 5,918.38 | ok |
-| BUY | MA | 6,970.40 | ok |
-| BUY | V | 7,063.75 | ok |
-| BUY | SPG | 6,400.08 | ok |
-| BUY | GOOGL | 6,706.26 | ok |
-| BUY | AVGO | 7,753.22 | ok |
-| BUY | HON | 6,942.25 | ok |
-| BUY | NFLX | 6,827.93 | ok |
-| BUY | MSFT | 6,027.61 | ok |
-| BUY | PLTR | 8,112.23 | ok |
+| BUY | GOOG | 4,048.59 | ok |
+| BUY | GOOGN | 4,007.81 | ok |
+| BUY | PLTR | 4,323.36 | ok |
+| BUY | MO | 3,761.42 | ok |
+| BUY | MU | 4,023.42 | ok |
+| BUY | NFLX | 4,107.23 | ok |
+| BUY | SCHW | 3,881.70 | ok |
+| BUY | PGR | 3,808.29 | ok |
+| BUY | VZ | 4,013.21 | ok |
+| BUY | NEM | 3,797.09 | ok |
+| BUY | AAPL | 3,803.21 | ok |
+| BUY | ADP | 3,793.71 | ok |
+| BUY | MUFG | 3,705.96 | ok |
+| BUY | QCOM | 4,075.46 | ok |
+| BUY | NVDA | 4,243.00 | ok |
+| BUY | CB | 3,732.50 | ok |
+| BUY | GEV | 4,418.97 | ok |
+| BUY | BAC | 3,933.12 | ok |
+| BUY | WFC | 3,904.75 | ok |
+| BUY | LLY | 3,701.26 | ok |
+| BUY | COP | 3,785.46 | ok |
+| BUY | GOOGM | 4,043.11 | ok |
+| BUY | STX | 4,480.50 | ok |
+| BUY | FTNT | 4,430.55 | ok |
+| BUY | GOOGL | 4,045.65 | ok |
