@@ -2,7 +2,7 @@
 
   python run.py backtest   [--sintetico]   # backtest histórico de las 4 estrategias
   python run.py diario     [--sintetico]   # paso de paper trading (GitHub Actions, L-V)
-  python run.py optimizar  [--sintetico]   # re-optimización con holdout (GitHub Actions, sábados)
+  python run.py optimizar  [--sintetico]   # aprendizaje walk-forward vs. SPY con Optuna (L-V 18:15 y sábados)
 """
 import argparse
 import json

@@ -63,7 +63,9 @@ jobs:
           key: precios-${{ github.run_id }}
           restore-keys: precios-
       - run: pip install -r requirements.txt
-      - name: Re-optimizar con holdout
+      - name: Re-optimizar (walk-forward vs. SPY, Optuna)
+        env:
+          OPT_MINUTOS: ${{ github.event.schedule == '0 14 * * 6' && '25' || '14' }}
         run: python run.py optimizar
       - name: Backtest con parámetros vigentes
         run: python run.py backtest

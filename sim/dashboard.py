@@ -390,14 +390,22 @@ def exportar_aprendizaje():
             filas.append({"fecha": fecha, "estrategia": m.group(1),
                           "sharpe_actual_holdout": g(r"Actual → Sharpe holdout (-?[\d.]+)"),
                           "dd_actual_holdout": g(r"Actual → Sharpe holdout -?[\d.]+, MaxDD (-?[\d.]+%)"),
-                          "sharpe_candidato_entrenamiento": g(r"entrenamiento, Sharpe (-?[\d.]+)"),
+                          "sharpe_candidato_entrenamiento": g(r"entrenamiento, (?:Sharpe|puntaje) (-?[\d.]+)"),
+                          "ir_actual_holdout": g(r"Actual → .*?IR vs SPY holdout (-?[\d.]+)"),
+                          "ir_candidato_holdout": g(r"Candidato .*?IR vs SPY holdout (-?[\d.]+)"),
+                          "exceso_actual": g(r"Actual → .*?exceso vs SPY ([+-]?[\d.]+%)"),
+                          "exceso_candidato": g(r"Candidato .*?exceso vs SPY ([+-]?[\d.]+%)"),
+                          "consistencia": g(r"le gana al actual en (\d+%)"),
+                          "combinaciones": g(r"Combinaciones probadas: (\d+)"),
                           "sharpe_candidato_holdout": g(r"\) → Sharpe holdout (-?[\d.]+)"),
                           "cambios": g(r"Cambios propuestos: (.+)"),
                           "decision": g(r"Decisión: ([^*]+)\*\*"),
                           "peores_trades": g(r"Peores trades del último año: (.+)")})
     _w(pd.DataFrame(filas, columns=["fecha", "estrategia", "sharpe_actual_holdout", "dd_actual_holdout",
                                     "sharpe_candidato_entrenamiento", "sharpe_candidato_holdout", "cambios",
-                                    "decision", "peores_trades"]).iloc[::-1], "aprendizaje")
+                                    "decision", "peores_trades", "ir_actual_holdout", "ir_candidato_holdout",
+                                    "exceso_actual", "exceso_candidato", "consistencia", "combinaciones"]).iloc[::-1],
+       "aprendizaje")
 
 
 # ------------------------------------------------------------------ alpaca (solo lectura)
