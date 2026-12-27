@@ -1,3 +1,4 @@
 nivel,mensaje
-alerta,Régimen bajista: el SPY está debajo de su SMA200.
+error,Falló la última corrida «Backtest y aprendizaje diario» (2026-12-26)
+error,Falló la última corrida «Dashboard intradía» (2026-12-25)
 info,Sin datos de precio: BK
