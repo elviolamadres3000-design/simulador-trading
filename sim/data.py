@@ -135,7 +135,18 @@ def descargar_fundamentales(tickers=None, guardar=True) -> pd.DataFrame:
         except Exception as e:  # noqa: BLE001
             print(f"[fund] {t}: {e}")
         time.sleep(0.2)
-    df = pd.DataFrame(filas).set_index("ticker")
+    df = pd.DataFrame(filas, columns=["ticker"]).set_index("ticker") if not filas else pd.DataFrame(filas).set_index("ticker")
+    # Yahoo a veces bloquea .info (401 "Invalid Crumb"): lo que no llegó se completa con la última foto buena
+    try:
+        previo = cargar_fundamentales()
+    except FileNotFoundError:
+        previo = None
+    if previo is not None:
+        ok = df.drop(columns=["earnings"], errors="ignore").notna().any(axis=1).sum() if len(df) else 0
+        if ok < 0.5 * len(tickers if tickers is not None else UNIVERSO):
+            print(f"[fund] Yahoo devolvió datos de solo {ok} tickers: se usa la última foto guardada")
+            return previo
+        df = df.combine_first(previo).loc[lambda d: d.index.isin(df.index) | d.index.isin(previo.index)]
     if guardar:
         guardar_fundamentales(df)
     return df

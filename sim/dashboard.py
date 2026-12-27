@@ -114,7 +114,8 @@ def exportar_mercado(raw, fund):
             continue
         f = fund.loc[t] if t in fund.index else pd.Series(dtype=object)
         sma = s.rolling(200).mean().iloc[-1]
-        filas.append({"ticker": t, "nombre": f.get("nombre") or t, "sector": f.get("sector") or "Sin sector",
+        filas.append({"ticker": t, "nombre": f.get("nombre") if pd.notna(f.get("nombre")) else t,
+                      "sector": f.get("sector") if pd.notna(f.get("sector")) else "Sin sector",
                       "precio": s.iloc[-1], "var_dia": _var(s, 1), "var_semana": _var(s, 5),
                       "var_mes": _var(s, 21), "var_ytd": _ytd(s), "pe": f.get("pe"), "roe": f.get("roe"),
                       "market_cap": f.get("market_cap"), "dist_sma200": s.iloc[-1] / sma - 1 if sma == sma else np.nan,
@@ -128,7 +129,8 @@ def exportar_mercado(raw, fund):
         w = w / w.sum()
         sec.append({"sector": nombre, "n_acciones": len(g), "market_cap": g["market_cap"].sum(),
                     **{c: float((g[c] * w).sum()) for c in ["var_dia", "var_semana", "var_mes", "var_ytd"]}})
-    _w(pd.DataFrame(sec).sort_values("market_cap", ascending=False), "sectores")
+    _w(pd.DataFrame(sec, columns=["sector", "n_acciones", "market_cap", "var_dia", "var_semana", "var_mes", "var_ytd"])
+       .sort_values("market_cap", ascending=False), "sectores")
 
     # precios para el gráfico: OHLCV diario 1 año + cierre diario 5 años
     tick_graf = UNIVERSO + [BENCHMARK] + [t for _, t in INDICES] + _tenencias_extra()
