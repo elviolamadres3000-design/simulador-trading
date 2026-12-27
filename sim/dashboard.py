@@ -440,6 +440,10 @@ def exportar_alpaca(eq_sim):
                 if m:
                     ordenes.append({"estrategia": est, "lado": "COMPRA" if m[1] == "BUY" else "VENTA",
                                     "ticker": m[2], "monto": float(m[3].replace(",", "")), "estado": m[4]})
+                m = re.match(r"\| STOP \| (\S+) \| (\d+) \| ([\d,\.]+) \| (.+) \|", l)
+                if m:
+                    ordenes.append({"estrategia": est, "lado": "STOP", "ticker": m[1],
+                                    "monto": float(m[3].replace(",", "")) * int(m[2]), "estado": m[4]})
     hist = hist.sort_values(["estrategia", "fecha"]).reset_index(drop=True)
     hist.to_csv(archivo, index=False)
     sim, dif = [], []

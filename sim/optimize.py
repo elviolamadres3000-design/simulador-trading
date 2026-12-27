@@ -53,6 +53,7 @@ ESPACIOS = {
         "rebalanceo_dias": ("cat", [10, 21, 42, 63]),
         "max_sector": ("cat", [1.0, 0.4, 0.3, 0.25]), "pesos_vol": ("cat", [0.0, 0.5, 1.0]),
         "banda": ("cat", [0.0, 0.01, 0.02, 0.04]),
+        "universo": ("cat", [100, 200, 300]), "vol_objetivo": ("cat", [0.0, 0.12, 0.16, 0.20]),
     },
     "claude": {
         "top_n": ("int", 8, 25, 1), "peso_mom": ("float", 0.1, 0.9, 0.1),
@@ -62,6 +63,7 @@ ESPACIOS = {
         "rebalanceo_dias": ("cat", [10, 21, 42]),
         "max_sector": ("cat", [1.0, 0.4, 0.3, 0.25]), "pesos_vol": ("cat", [0.0, 0.5, 1.0]),
         "banda": ("cat", [0.0, 0.01, 0.02, 0.04]),
+        "universo": ("cat", [100, 200, 300]), "vol_objetivo": ("cat", [0.0, 0.12, 0.16, 0.20]),
     },
 }
 GRILLAS = ESPACIOS                 # compatibilidad con código anterior
@@ -219,13 +221,18 @@ def optimizar(precios: pd.DataFrame, fund: pd.DataFrame, seed: int = 0) -> dict:
             ho_a, ho_n = m_act["holdout"], m_new["holdout"]
             eq_new, ops_new = _curva(nombre, mejor) if cambios else (eq_act, ops_act)
             sh_new = metricas(eq_new.loc[corte:]).get("sharpe", np.nan)
+            # corrección por número de pruebas: el mejor de N intentos sale inflado ~ σ·√(2·ln N) solo por azar
+            pts = np.array([r[0] for r in resultados if r[0] > -9], dtype=float)
+            inflado = float(0.25 * pts.std() * math.sqrt(2 * math.log(max(len(pts), 2)))) if len(pts) > 1 else 0.0
+            margen = MARGEN_TR + inflado
             adoptar = bool(cambios) and (
-                p_mejor > m_act["puntaje"] + MARGEN_TR and consist >= CONSISTENCIA
+                p_mejor > m_act["puntaje"] + margen and consist >= CONSISTENCIA
                 and ho_n.get("ir", -9) > ho_a.get("ir", -9) + MARGEN_HO
                 and ho_n.get("dd", -1) >= ho_a.get("dd", -1) - 0.05)
 
             log.append(f"\n### {nombre}\n")
-            log.append(f"- Combinaciones probadas: {len(resultados)}\n")
+            log.append(f"- Combinaciones probadas: {len(resultados)} · margen exigido por número de pruebas: "
+                       f"{margen:.2f} (base {MARGEN_TR:.2f} + {inflado:.2f})\n")
             log.append(f"- Actual → Sharpe holdout {_f(sh_act, '.2f')}, MaxDD {_f(ho_a.get('dd'), '.1%')}, "
                        f"IR vs SPY holdout {_f(ho_a.get('ir'), '.2f')}, exceso vs SPY {_f(ho_a.get('exceso'), '+.1%')}/año, "
                        f"puntaje entrenamiento {_f(m_act['puntaje'], '.2f')}\n")

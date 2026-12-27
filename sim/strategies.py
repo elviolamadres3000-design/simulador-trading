@@ -461,6 +461,15 @@ def candidatos_minervini(precios: pd.DataFrame, dias: int = 5, maximo: int = 150
 
 
 # ---------------- versiones sin look-ahead: universo = 100 más grandes por capitalización en cada fecha
+def _expo_vol(precios: pd.DataFrame, p: dict) -> pd.Series:
+    """Factor de exposición para apuntar a una volatilidad objetivo (usa la del SPY de 63 días como guía)."""
+    vo = float(p.get("vol_objetivo", 0.0) or 0.0)
+    if vo <= 0:
+        return pd.Series(1.0, index=precios.index)
+    v = precios[BENCHMARK].pct_change().rolling(63, min_periods=20).std() * np.sqrt(252)
+    return (vo / v).clip(upper=1.0).fillna(1.0)
+
+
 def _top_capitalizacion(val: pd.DataFrame, n: int = 100) -> pd.DataFrame:
     return val.dropna(subset=["market_cap"]).nlargest(n, "market_cap")
 
@@ -472,13 +481,14 @@ def fundamental_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
         return _solo_sp100(fundamental)(precios, fund, p)
     pesos = pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
     vol = precios.pct_change().rolling(63, min_periods=20).std()
+    fexpo = _expo_vol(precios, p)
     for fecha in _fechas_rebalanceo(precios.index[1:], p["rebalanceo_dias"]):
         val = valuacion(fecha, precios.loc[fecha].dropna())
         if val is None or len(val) < 50:
             continue
-        u = _top_capitalizacion(val)
+        u = _top_capitalizacion(val, int(p.get("universo", 100)))
         ranking = score_fundamental(u, p["peso_value"]).dropna().sort_values(ascending=False).index
-        w = _cartera(ranking, p["top_n"], 1.0, vol.loc[fecha], p)
+        w = _cartera(ranking, p["top_n"], float(fexpo.loc[fecha]), vol.loc[fecha], p)
         fila = pd.Series(0.0, index=precios.columns)
         fila[w.index] = w.values
         pesos.loc[fecha] = fila
@@ -496,13 +506,14 @@ def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
     vol = rets.rolling(p["lookback_vol"]).std()
     spy = precios[BENCHMARK]
     regimen_ok = spy > spy.rolling(p["sma_regimen"]).mean()
+    fexpo = _expo_vol(precios, p)
     pesos = pd.DataFrame(np.nan, index=precios.index, columns=precios.columns)
     inicio = max(p["lookback_mom"], p["sma_regimen"])
     for fecha in _fechas_rebalanceo(precios.index[inicio:], p["rebalanceo_dias"]):
         val = valuacion(fecha, acciones.loc[fecha].dropna())
         if val is None or len(val) < 50:
             continue
-        u = _top_capitalizacion(val)
+        u = _top_capitalizacion(val, int(p.get("universo", 100)))
         m, v = mom.loc[fecha].reindex(u.index).dropna(), vol.loc[fecha].reindex(u.index).dropna()
         idx = m.index.intersection(v.index)
         if len(idx) < p["top_n"]:
@@ -510,7 +521,7 @@ def claude_pit(precios: pd.DataFrame, fund, p: dict) -> pd.DataFrame:
         calidad = score_fundamental(u.loc[idx], 0.0)
         score = (p["peso_mom"] * _z(m[idx]) + p["peso_lowvol"] * -_z(v[idx])
                  + p["peso_calidad"] * _z(calidad.fillna(0)))
-        expo = 1.0 if (not p["filtro_regimen"] or regimen_ok.loc[fecha]) else 0.3
+        expo = (1.0 if (not p["filtro_regimen"] or regimen_ok.loc[fecha]) else 0.3) * float(fexpo.loc[fecha])
         w = _cartera(score.sort_values(ascending=False).index, p["top_n"], expo, v, p)
         fila = pd.Series(0.0, index=precios.columns)
         fila[w.index] = w.values

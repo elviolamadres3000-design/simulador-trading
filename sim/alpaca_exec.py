@@ -12,7 +12,7 @@ import os
 
 import requests
 
-from .config import REPORTS_DIR, STATE_DIR
+from .config import BENCHMARK, REPORTS_DIR, STATE_DIR
 
 BASE = "https://paper-api.alpaca.markets"   # fijo en paper: nunca apunta a la cuenta real
 MIN_ORDEN = 5.0                             # US$: ignora ajustes chicos
@@ -81,11 +81,40 @@ def sincronizar(estrategia: str) -> list[dict]:
             body["notional"] = str(o["notional"])
             r = requests.post(BASE + "/v2/orders", headers=_h(), json=body, timeout=30)
         resultados.append({**o, "status": r.status_code, "detalle": r.text[:200] if r.status_code >= 300 else "ok"})
-    _reporte(estrategia, equity, resultados)
-    return resultados
+    stops = _stops_minervini(st, pesos, {r["symbol"] for r in resultados}) if estrategia == "minervini" else []
+    _reporte(estrategia, equity, resultados, stops)
+    return resultados + stops
 
 
-def _reporte(estrategia, equity, res):
+def _stops_minervini(st: dict, pesos: dict, con_orden: set) -> list[dict]:
+    """Stop loss real en Alpaca para cada posición de Minervini (como pide el libro: se ejecuta apenas toca el
+    precio, no al cierre). Stop = precio de entrada × (1 − stop_loss); si ya subió lo de la venta parcial, se
+    sube al precio de entrada (breakeven). Órdenes DAY por acciones enteras: se renuevan en cada corrida diaria.
+    Se saltan las acciones con orden de compra/venta pendiente hoy (su stop se pone en la próxima corrida)."""
+    p = st.get("params", {})
+    sl, vp = float(p.get("stop_loss", 0.07) or 0.07), float(p.get("venta_parcial", 0.0) or 0.0)
+    out = []
+    for pos in _get("/v2/positions"):
+        sym = pos["symbol"]
+        if sym in con_orden or sym == _sym(BENCHMARK) or pesos.get(sym, 0) <= 0:
+            continue
+        qty = int(float(pos["qty"]))
+        if qty < 1:
+            continue
+        entrada, actual = float(pos["avg_entry_price"]), float(pos["current_price"])
+        stop = entrada * (1 - sl)
+        if vp > 0 and actual >= entrada * (1 + vp):
+            stop = entrada
+        stop = round(min(stop, actual * 0.995), 2)       # nunca por encima del precio actual
+        body = {"symbol": sym, "side": "sell", "type": "stop", "time_in_force": "day",
+                "qty": str(qty), "stop_price": str(stop)}
+        r = requests.post(BASE + "/v2/orders", headers=_h(), json=body, timeout=30)
+        out.append({"symbol": sym, "side": "stop", "notional": round(qty * stop, 2), "stop": stop, "qty": qty,
+                    "status": r.status_code, "detalle": r.text[:200] if r.status_code >= 300 else "ok"})
+    return out
+
+
+def _reporte(estrategia, equity, res, stops=()):
     lineas = [f"# Alpaca paper — estrategia `{estrategia}`\n",
               f"Equity de la cuenta: US$ {equity:,.2f}\n",
               "Órdenes enviadas (se ejecutan en la próxima apertura):\n",
@@ -93,5 +122,9 @@ def _reporte(estrategia, equity, res):
     lineas += [f"| {r['side'].upper()} | {r['symbol']} | {r['notional']:,.2f} | {r['detalle']} |" for r in res]
     if not res:
         lineas.append("| — | — | — | sin cambios |")
+    if stops:
+        lineas += ["", "Stops vigentes para la próxima sesión:", "",
+                   "| Lado | Ticker | Acciones | Stop US$ | Estado |", "|---|---|---:|---:|---|"]
+        lineas += [f"| STOP | {r['symbol']} | {r['qty']} | {r['stop']:,.2f} | {r['detalle']} |" for r in stops]
     REPORTS_DIR.mkdir(exist_ok=True)
     (REPORTS_DIR / f"alpaca_{estrategia}.md").write_text("\n".join(lineas), encoding="utf-8")

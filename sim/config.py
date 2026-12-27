@@ -8,7 +8,7 @@ REPORTS_DIR = ROOT / "reports"
 PARAMS_FILE = ROOT / "params.json"
 
 CAPITAL_INICIAL = 100_000.0     # US$ por estrategia (temporada 2 desde el 28-dic-2026; la 1 fue con 10k)
-COSTO_TRANSACCION = 0.0005      # 5 bps por lado (comisión + slippage)
+COSTO_TRANSACCION = 0.0005      # 5 bps por lado si no hay volumen; con volumen, según liquidez (engine.TRAMOS_COSTO)
 HISTORIA_AÑOS = 11               # años de precios para backtest
 BENCHMARK = "SPY"
 
@@ -35,11 +35,11 @@ PARAMS_DEFAULT = {
                   "regimen": "sma200", "max_posiciones": 4,
                   "trailing": 0.0, "fund_modo": "pit", "venta_parcial": 0.20, "progresivo": True, "caja_spy": True},
     "fundamental": {"top_n": 15, "peso_value": 0.5, "rebalanceo_dias": 21,
-                    "max_sector": 1.0, "pesos_vol": 0.0, "banda": 0.0},
+                    "max_sector": 1.0, "pesos_vol": 0.0, "banda": 0.0, "universo": 100, "vol_objetivo": 0.0},
     "claude": {"lookback_mom": 252, "skip_mom": 21, "lookback_vol": 63, "top_n": 15,
                "peso_mom": 0.5, "peso_lowvol": 0.25, "peso_calidad": 0.25,
                "filtro_regimen": True, "sma_regimen": 200, "rebalanceo_dias": 21,
-               "max_sector": 1.0, "pesos_vol": 0.0, "banda": 0.0},
+               "max_sector": 1.0, "pesos_vol": 0.0, "banda": 0.0, "universo": 100, "vol_objetivo": 0.0},
     "hqdb": {"max_posiciones": 10, "universo": 50, "moat_min": 70, "caida_min": 0.20, "caja_spy": False},
     "canasta": {"universo": 50},
     "qqq": {},
