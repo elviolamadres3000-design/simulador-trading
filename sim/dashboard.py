@@ -10,7 +10,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from .config import BENCHMARK, REPORTS_DIR, ROOT, STATE_DIR, UNIVERSO
+from .config import BENCHMARK, CAPITAL_INICIAL, REPORTS_DIR, ROOT, STATE_DIR, UNIVERSO
 from .engine import simular
 from .metrics import metricas
 from .optimize import cargar_params
@@ -227,69 +227,81 @@ def exportar_estrategias(close, acc, amplio):
     sector.update({"SPY": "ETF", "QQQ": "ETF"})
     precio = amplio.ffill().iloc[-1].combine_first(close.ffill().iloc[-1])
 
-    # ---- paper en vivo
-    eq = pd.read_csv(STATE_DIR / "equity.csv", index_col=0, parse_dates=True)
-    ops_all = pd.read_csv(STATE_DIR / "operaciones.csv") if (STATE_DIR / "operaciones.csv").exists() else pd.DataFrame(
-        columns=["fecha", "ticker", "lado", "acciones", "precio", "monto", "estrategia"])
-    # intradía: agrega una fila provisional de hoy valorizando las carteras al último precio
-    fecha_px = amplio.index[-1]
-    if fecha_px > eq.index[-1]:
-        prov = {}
-        for e in eq.columns:
-            fj = STATE_DIR / f"{e}.json"
-            if fj.exists():
-                st0 = json.loads(fj.read_text())
-                prov[e] = st0["caja"] + sum(a * precio.get(t, np.nan) for t, a in st0["acciones"].items())
-        eq.loc[fecha_px] = pd.Series(prov)
-    spy_px = amplio[BENCHMARK].reindex(eq.index).ffill()
-    spy_eq = spy_px / spy_px.iloc[0]
-
     filas_eq, filas_met, filas_pos, filas_ops, filas_stats, filas_mens, filas_sen, filas_earn = [], [], [], [], [], [], [], []
-    for e in EST:
-        if e not in eq or not (STATE_DIR / f"{e}.json").exists():
-            continue                      # estrategia nueva: su cartera paper arranca en la próxima corrida
-        s = eq[e].dropna()
-        dd = s / s.cummax() - 1
-        for f, v in s.items():
-            filas_eq.append({"fecha": f.date().isoformat(), "estrategia": e, "equity": v, "drawdown": dd[f],
-                             "spy_equity": spy_eq[f] * s.iloc[0]})
-        ops_e = ops_all[ops_all["estrategia"] == e]
-        ops_pnl, cerr, lotes = _trades(ops_e)
-        filas_ops += [{**o, "modo": "paper"} for o in ops_pnl.to_dict("records")]
-        st = json.loads((STATE_DIR / f"{e}.json").read_text())
-        valor_pos = {t: a * precio.get(t, np.nan) for t, a in st["acciones"].items()}
-        total = sum(valor_pos.values()) + st["caja"]
-        for t, a in st["acciones"].items():
-            l = lotes.get(t, [a, np.nan, st.get("fecha_inicio")])
-            pm = l[1] / l[0] if l[0] else np.nan
-            filas_pos.append({"modo": "paper", "estrategia": e, "ticker": t, "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"),
-                              "acciones": a, "precio_prom": pm, "precio": precio.get(t), "valor": valor_pos[t],
-                              "peso": valor_pos[t] / total, "pnl": valor_pos[t] - a * pm,
-                              "pnl_pct": precio.get(t) / pm - 1 if pm == pm else np.nan,
-                              "dias": (pd.Timestamp(eq.index[-1]) - pd.Timestamp(l[2])).days if l[2] else np.nan})
-            fe = acc.set_index("ticker")["earnings"].get(t) if t in set(acc["ticker"]) else None
-            if isinstance(fe, str):
-                filas_earn.append({"estrategia": e, "ticker": t, "fecha": fe})
-        m = metricas(s, ops_e.to_dict("records")) if len(s) > 2 else {}
-        a, b = _alpha_beta(s, spy_px)
-        filas_met.append({"modo": "paper", "estrategia": e, "nombre": NOMBRES[e], "valor": total,
-                          "pnl": total - 10_000, "pnl_pct": total / 10_000 - 1,
-                          "pnl_dia": s.iloc[-1] - s.iloc[-2] if len(s) > 1 else np.nan,
-                          "caja": st["caja"], "exposicion": 1 - st["caja"] / total,
-                          "ret_spy_mismo_periodo": spy_eq.iloc[-1] - 1, "alpha": a, "beta": b,
-                          "n_operaciones": len(ops_e), "inicio": st.get("fecha_inicio"), **m})
-        filas_stats.append({"modo": "paper", "estrategia": e, **_stats(cerr)})
-        filas_mens += _mensual(s, e, "paper")
-        hoy = ops_e[ops_e["fecha"] == ops_e["fecha"].max()] if len(ops_e) else ops_e
-        hoy_t = set(hoy["ticker"])
-        for o in hoy.to_dict("records"):
-            filas_sen.append({"estrategia": e, "accion": "COMPRAR" if o["lado"] == "COMPRA" else "VENDER",
-                              "ticker": o["ticker"], "acciones": o["acciones"], "precio": o["precio"],
-                              "monto": o["monto"], "fecha": o["fecha"]})
-        for t in st["acciones"]:
-            if t not in hoy_t:
-                filas_sen.append({"estrategia": e, "accion": "MANTENER", "ticker": t, "acciones": st["acciones"][t],
-                                  "precio": precio.get(t), "monto": valor_pos[t], "fecha": eq.index[-1].date().isoformat()})
+    precio_vivo = precio
+
+    def _bloque_paper(sdir, modo, capital, vivo):
+        if not (sdir / "equity.csv").exists():   # temporada recién reseteada: arranca en la próxima corrida diaria
+            return pd.DataFrame()
+        eq = pd.read_csv(sdir / "equity.csv", index_col=0, parse_dates=True)
+        ops_all = pd.read_csv(sdir / "operaciones.csv") if (sdir / "operaciones.csv").exists() else pd.DataFrame(
+            columns=["fecha", "ticker", "lado", "acciones", "precio", "monto", "estrategia"])
+        # intradía: agrega una fila provisional de hoy valorizando las carteras al último precio
+        fecha_px = amplio.index[-1]
+        if vivo and fecha_px > eq.index[-1]:
+            prov = {}
+            for e in eq.columns:
+                fj = sdir / f"{e}.json"
+                if fj.exists():
+                    st0 = json.loads(fj.read_text())
+                    prov[e] = st0["caja"] + sum(a * precio_vivo.get(t, np.nan) for t, a in st0["acciones"].items())
+            eq.loc[fecha_px] = pd.Series(prov)
+        spy_px = amplio[BENCHMARK].reindex(eq.index).ffill()
+        spy_eq = spy_px / spy_px.iloc[0]
+
+        for e in EST:
+            if e not in eq or not (sdir / f"{e}.json").exists():
+                continue                      # estrategia nueva: su cartera paper arranca en la próxima corrida
+            s = eq[e].dropna()
+            dd = s / s.cummax() - 1
+            for f, v in s.items():
+                filas_eq.append({"fecha": f.date().isoformat(), "estrategia": e, "equity": v, "drawdown": dd[f],
+                                 "spy_equity": spy_eq[f] * s.iloc[0], "modo": modo})
+            ops_e = ops_all[ops_all["estrategia"] == e]
+            ops_pnl, cerr, lotes = _trades(ops_e)
+            filas_ops.extend([{**o, "modo": modo} for o in ops_pnl.to_dict("records")])
+            st = json.loads((sdir / f"{e}.json").read_text())
+            precio = precio_vivo if vivo else amplio.ffill().loc[:eq.index[-1]].iloc[-1]
+            valor_pos = {t: a * precio.get(t, np.nan) for t, a in st["acciones"].items()}
+            total = sum(valor_pos.values()) + st["caja"]
+            for t, a in st["acciones"].items():
+                l = lotes.get(t, [a, np.nan, st.get("fecha_inicio")])
+                pm = l[1] / l[0] if l[0] else np.nan
+                filas_pos.append({"modo": modo, "estrategia": e, "ticker": t, "sector": sector.get(t, "ETF" if t == BENCHMARK else "—"),
+                                  "acciones": a, "precio_prom": pm, "precio": precio.get(t), "valor": valor_pos[t],
+                                  "peso": valor_pos[t] / total, "pnl": valor_pos[t] - a * pm,
+                                  "pnl_pct": precio.get(t) / pm - 1 if pm == pm else np.nan,
+                                  "dias": (pd.Timestamp(eq.index[-1]) - pd.Timestamp(l[2])).days if l[2] else np.nan})
+                fe = acc.set_index("ticker")["earnings"].get(t) if t in set(acc["ticker"]) else None
+                if vivo and isinstance(fe, str):
+                    filas_earn.append({"estrategia": e, "ticker": t, "fecha": fe})
+            m = metricas(s, ops_e.to_dict("records")) if len(s) > 2 else {}
+            a, b = _alpha_beta(s, spy_px)
+            filas_met.append({"modo": modo, "estrategia": e, "nombre": NOMBRES[e], "valor": total,
+                              "pnl": total - capital, "pnl_pct": total / capital - 1,
+                              "pnl_dia": s.iloc[-1] - s.iloc[-2] if len(s) > 1 else np.nan,
+                              "caja": st["caja"], "exposicion": 1 - st["caja"] / total,
+                              "ret_spy_mismo_periodo": spy_eq.iloc[-1] - 1, "alpha": a, "beta": b,
+                              "n_operaciones": len(ops_e), "inicio": st.get("fecha_inicio"), **m})
+            filas_stats.append({"modo": modo, "estrategia": e, **_stats(cerr)})
+            filas_mens.extend(_mensual(s, e, modo))
+            if not vivo:
+                continue
+            hoy = ops_e[ops_e["fecha"] == ops_e["fecha"].max()] if len(ops_e) else ops_e
+            hoy_t = set(hoy["ticker"])
+            for o in hoy.to_dict("records"):
+                filas_sen.append({"estrategia": e, "accion": "COMPRAR" if o["lado"] == "COMPRA" else "VENDER",
+                                  "ticker": o["ticker"], "acciones": o["acciones"], "precio": o["precio"],
+                                  "monto": o["monto"], "fecha": o["fecha"]})
+            for t in st["acciones"]:
+                if t not in hoy_t:
+                    filas_sen.append({"estrategia": e, "accion": "MANTENER", "ticker": t, "acciones": st["acciones"][t],
+                                      "precio": precio.get(t), "monto": valor_pos[t], "fecha": eq.index[-1].date().isoformat()})
+        return eq
+
+    eq = _bloque_paper(STATE_DIR, "paper", CAPITAL_INICIAL, True)
+    if (STATE_DIR / "temporadas" / "t1" / "equity.csv").exists():
+        _bloque_paper(STATE_DIR / "temporadas" / "t1", "t1", 10_000.0, False)
 
     # ---- backtest 10 años (mismos parámetros vigentes)
     from .data import cargar_fundamentales
@@ -312,7 +324,7 @@ def exportar_estrategias(close, acc, amplio):
         spy_bt = px_bt[BENCHMARK].dropna()
         val_bt = eq_bt.iloc[-1]
         filas_met.append({"modo": "backtest", "estrategia": e, "nombre": NOMBRES[e], "valor": val_bt,
-                          "pnl": val_bt - 10_000, "pnl_pct": val_bt / 10_000 - 1,
+                          "pnl": val_bt - CAPITAL_INICIAL, "pnl_pct": val_bt / CAPITAL_INICIAL - 1,
                           "pnl_dia": eq_bt.iloc[-1] - eq_bt.iloc[-2], "caja": caja_bt,
                           "exposicion": 1 - caja_bt / val_bt,
                           "ret_spy_mismo_periodo": spy_bt.iloc[-1] / spy_bt.iloc[0] - 1,

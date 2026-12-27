@@ -7,7 +7,7 @@ STATE_DIR = ROOT / "state"
 REPORTS_DIR = ROOT / "reports"
 PARAMS_FILE = ROOT / "params.json"
 
-CAPITAL_INICIAL = 10_000.0      # US$ por estrategia
+CAPITAL_INICIAL = 100_000.0     # US$ por estrategia (temporada 2 desde el 28-dic-2026; la 1 fue con 10k)
 COSTO_TRANSACCION = 0.0005      # 5 bps por lado (comisión + slippage)
 HISTORIA_AÑOS = 11               # años de precios para backtest
 BENCHMARK = "SPY"
