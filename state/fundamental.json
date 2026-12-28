@@ -1,5 +1,5 @@
 {
-  "ultima_fecha": "2026-12-24",
+  "ultima_fecha": "2026-12-28",
   "acciones": {
     "AAPL": 10.996949921932707,
     "ADP": 11.939355126341082,
@@ -29,9 +29,14 @@
   },
   "caja": 130.61190804542275,
   "params": {
-    "top_n": 25,
-    "peso_value": 0.3,
-    "rebalanceo_dias": 21
+    "top_n": 21,
+    "peso_value": 0.1,
+    "rebalanceo_dias": 42,
+    "max_sector": 1.0,
+    "pesos_vol": 0.0,
+    "banda": 0.0,
+    "universo": 100,
+    "vol_objetivo": 0.0
   },
   "fecha_inicio": "2026-12-24"
 }

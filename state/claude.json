@@ -1,5 +1,5 @@
 {
-  "ultima_fecha": "2026-12-24",
+  "ultima_fecha": "2026-12-28",
   "acciones": {
     "AAPL": 28.884121649197816,
     "ADP": 31.43793832757861,
@@ -23,7 +23,12 @@
     "peso_calidad": 0.25,
     "filtro_regimen": true,
     "sma_regimen": 200,
-    "rebalanceo_dias": 21
+    "rebalanceo_dias": 21,
+    "max_sector": 1.0,
+    "pesos_vol": 0.0,
+    "banda": 0.0,
+    "universo": 100,
+    "vol_objetivo": 0.0
   },
   "fecha_inicio": "2026-12-24"
 }
