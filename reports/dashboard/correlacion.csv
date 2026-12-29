@@ -1,50 +1,50 @@
 a,b,correlacion
 Minervini SEPA,Minervini SEPA,1
-Minervini SEPA,Fundamentales (value+quality),0.518209
-Minervini SEPA,Claude multifactor,0.585593
-Minervini SEPA,High Quality Dip Buying,0.266253
-Minervini SEPA,Canasta megacaps (igual peso),0.529616
-Minervini SEPA,Buy & hold QQQ,0.536606
-Minervini SEPA,Buy & hold SPY,0.536296
-Fundamentales (value+quality),Minervini SEPA,0.518209
+Minervini SEPA,Fundamentales (value+quality),0.518203
+Minervini SEPA,Claude multifactor,0.585594
+Minervini SEPA,High Quality Dip Buying,0.26625
+Minervini SEPA,Canasta megacaps (igual peso),0.529614
+Minervini SEPA,Buy & hold QQQ,0.536602
+Minervini SEPA,Buy & hold SPY,0.536293
+Fundamentales (value+quality),Minervini SEPA,0.518203
 Fundamentales (value+quality),Fundamentales (value+quality),1
-Fundamentales (value+quality),Claude multifactor,0.778536
-Fundamentales (value+quality),High Quality Dip Buying,0.589515
-Fundamentales (value+quality),Canasta megacaps (igual peso),0.943246
-Fundamentales (value+quality),Buy & hold QQQ,0.908819
-Fundamentales (value+quality),Buy & hold SPY,0.950266
-Claude multifactor,Minervini SEPA,0.585593
-Claude multifactor,Fundamentales (value+quality),0.778536
+Fundamentales (value+quality),Claude multifactor,0.778511
+Fundamentales (value+quality),High Quality Dip Buying,0.589513
+Fundamentales (value+quality),Canasta megacaps (igual peso),0.943245
+Fundamentales (value+quality),Buy & hold QQQ,0.908818
+Fundamentales (value+quality),Buy & hold SPY,0.95026
+Claude multifactor,Minervini SEPA,0.585594
+Claude multifactor,Fundamentales (value+quality),0.778511
 Claude multifactor,Claude multifactor,1
-Claude multifactor,High Quality Dip Buying,0.318519
-Claude multifactor,Canasta megacaps (igual peso),0.762619
-Claude multifactor,Buy & hold QQQ,0.745717
-Claude multifactor,Buy & hold SPY,0.743869
-High Quality Dip Buying,Minervini SEPA,0.266253
-High Quality Dip Buying,Fundamentales (value+quality),0.589515
-High Quality Dip Buying,Claude multifactor,0.318519
+Claude multifactor,High Quality Dip Buying,0.318515
+Claude multifactor,Canasta megacaps (igual peso),0.762605
+Claude multifactor,Buy & hold QQQ,0.745711
+Claude multifactor,Buy & hold SPY,0.743866
+High Quality Dip Buying,Minervini SEPA,0.26625
+High Quality Dip Buying,Fundamentales (value+quality),0.589513
+High Quality Dip Buying,Claude multifactor,0.318515
 High Quality Dip Buying,High Quality Dip Buying,1
-High Quality Dip Buying,Canasta megacaps (igual peso),0.565202
-High Quality Dip Buying,Buy & hold QQQ,0.614286
-High Quality Dip Buying,Buy & hold SPY,0.586163
-Canasta megacaps (igual peso),Minervini SEPA,0.529616
-Canasta megacaps (igual peso),Fundamentales (value+quality),0.943246
-Canasta megacaps (igual peso),Claude multifactor,0.762619
-Canasta megacaps (igual peso),High Quality Dip Buying,0.565202
+High Quality Dip Buying,Canasta megacaps (igual peso),0.565203
+High Quality Dip Buying,Buy & hold QQQ,0.614285
+High Quality Dip Buying,Buy & hold SPY,0.586162
+Canasta megacaps (igual peso),Minervini SEPA,0.529614
+Canasta megacaps (igual peso),Fundamentales (value+quality),0.943245
+Canasta megacaps (igual peso),Claude multifactor,0.762605
+Canasta megacaps (igual peso),High Quality Dip Buying,0.565203
 Canasta megacaps (igual peso),Canasta megacaps (igual peso),1
-Canasta megacaps (igual peso),Buy & hold QQQ,0.923422
+Canasta megacaps (igual peso),Buy & hold QQQ,0.923424
 Canasta megacaps (igual peso),Buy & hold SPY,0.95603
-Buy & hold QQQ,Minervini SEPA,0.536606
-Buy & hold QQQ,Fundamentales (value+quality),0.908819
-Buy & hold QQQ,Claude multifactor,0.745717
-Buy & hold QQQ,High Quality Dip Buying,0.614286
-Buy & hold QQQ,Canasta megacaps (igual peso),0.923422
+Buy & hold QQQ,Minervini SEPA,0.536602
+Buy & hold QQQ,Fundamentales (value+quality),0.908818
+Buy & hold QQQ,Claude multifactor,0.745711
+Buy & hold QQQ,High Quality Dip Buying,0.614285
+Buy & hold QQQ,Canasta megacaps (igual peso),0.923424
 Buy & hold QQQ,Buy & hold QQQ,1
-Buy & hold QQQ,Buy & hold SPY,0.933116
-Buy & hold SPY,Minervini SEPA,0.536296
-Buy & hold SPY,Fundamentales (value+quality),0.950266
-Buy & hold SPY,Claude multifactor,0.743869
-Buy & hold SPY,High Quality Dip Buying,0.586163
+Buy & hold QQQ,Buy & hold SPY,0.933115
+Buy & hold SPY,Minervini SEPA,0.536293
+Buy & hold SPY,Fundamentales (value+quality),0.95026
+Buy & hold SPY,Claude multifactor,0.743866
+Buy & hold SPY,High Quality Dip Buying,0.586162
 Buy & hold SPY,Canasta megacaps (igual peso),0.95603
-Buy & hold SPY,Buy & hold QQQ,0.933116
+Buy & hold SPY,Buy & hold QQQ,0.933115
 Buy & hold SPY,Buy & hold SPY,1
