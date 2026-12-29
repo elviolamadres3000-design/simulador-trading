@@ -247,13 +247,13 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-12-10,LRCX,COMPRA,31.034,177.87,5520.01,16:00 cierre,fundamental,,backtest
 2026-12-10,MPC,VENTA,47.2343,358.23,16920.8,16:00 cierre,fundamental,-4690.58,backtest
 2026-12-10,MU,COMPRA,3.4511,709.63,2449.04,16:00 cierre,fundamental,,backtest
-2026-12-10,MUFG,VENTA,966.563,19.3,18654.7,16:00 cierre,fundamental,-764.566,backtest
+2026-12-10,MUFG,VENTA,966.562,19.3,18654.7,16:00 cierre,fundamental,-764.568,backtest
 2026-12-10,NFLX,VENTA,6.725,59.99,403.43,16:00 cierre,fundamental,-121.288,backtest
 2026-12-10,NVDA,COMPRA,47.3649,125.57,5947.61,16:00 cierre,fundamental,,backtest
 2026-12-10,PLTR,VENTA,4.1196,180.87,745.12,16:00 cierre,fundamental,200.527,backtest
-2026-12-10,SCHW,VENTA,29.2202,92.46,2701.7,16:00 cierre,fundamental,343.164,backtest
+2026-12-10,SCHW,VENTA,29.2202,92.46,2701.7,16:00 cierre,fundamental,343.165,backtest
 2026-12-10,STX,COMPRA,6.9078,503.92,3480.97,16:00 cierre,fundamental,,backtest
-2026-12-10,TJX,VENTA,17.8074,133.01,2368.56,16:00 cierre,fundamental,723.635,backtest
+2026-12-10,TJX,VENTA,17.8074,133.01,2368.56,16:00 cierre,fundamental,723.634,backtest
 2026-12-10,WDC,VENTA,55.8815,296.74,16582.3,16:00 cierre,fundamental,-4058.23,backtest
 2026-12-10,MO,COMPRA,235.627,76.21,17957.5,16:00 cierre,fundamental,,backtest
 2026-12-09,CROX,VENTA,7.5662,153.75,1163.29,intradía,minervini,-62.6467,t1
@@ -361,7 +361,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-11-24,ADP,COMPRA,30.624,308.92,9460.47,16:00 cierre,claude,,backtest
 2026-11-24,COP,COMPRA,70.2649,134.64,9460.47,16:00 cierre,claude,,backtest
 2026-11-24,FTNT,VENTA,195.604,132.5,25917.5,16:00 cierre,claude,-8011.94,backtest
-2026-11-24,GOOG,VENTA,114.224,276.36,31567.5,16:00 cierre,claude,-6547.3,backtest
+2026-11-24,GOOG,VENTA,114.224,276.36,31567.5,16:00 cierre,claude,-6547.31,backtest
 2026-11-24,GOOGL,VENTA,113.282,278.83,31587,16:00 cierre,claude,-4768.95,backtest
 2026-11-24,KO,VENTA,291.54,97.08,28302.9,16:00 cierre,claude,5994.02,backtest
 2026-11-24,LLY,VENTA,21.3475,1407.59,30048.5,16:00 cierre,claude,4124.72,backtest
@@ -369,7 +369,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-11-24,MPC,VENTA,76.4068,355.16,27136.6,16:00 cierre,claude,-8723.45,backtest
 2026-11-24,MSFT,COMPRA,19.0685,496.13,9460.47,16:00 cierre,claude,,backtest
 2026-11-24,MU,VENTA,39.6814,629.79,24991,16:00 cierre,claude,-16066.8,backtest
-2026-11-24,MUFG,VENTA,1699.66,19.47,33092.3,16:00 cierre,claude,-2753.44,backtest
+2026-11-24,MUFG,VENTA,1699.66,19.47,33092.3,16:00 cierre,claude,-2753.45,backtest
 2026-11-24,PLTR,COMPRA,58.6951,161.18,9460.47,16:00 cierre,claude,,backtest
 2026-11-24,STX,VENTA,55.7371,481.86,26857.3,16:00 cierre,claude,-17522.2,backtest
 2026-11-24,XOM,COMPRA,59.7894,158.23,9460.47,16:00 cierre,claude,,backtest
@@ -417,7 +417,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-11-20,PDD,VENTA,85.9947,83.68,7196.04,16:00 cierre,canasta,-784.845,backtest
 2026-11-20,PG,VENTA,6.0192,169.37,1019.47,16:00 cierre,canasta,195.774,backtest
 2026-11-20,PLTR,COMPRA,8.1744,143.49,1172.95,16:00 cierre,canasta,,backtest
-2026-11-20,PM,VENTA,0.7832,182.49,142.92,16:00 cierre,canasta,31.6321,backtest
+2026-11-20,PM,VENTA,0.7832,182.49,142.92,16:00 cierre,canasta,31.6322,backtest
 2026-11-20,RTX,VENTA,3.485,190.17,662.74,16:00 cierre,canasta,-3.01158,backtest
 2026-11-20,TMO,VENTA,0.9324,669.07,623.83,16:00 cierre,canasta,-3.98659,backtest
 2026-11-20,TSLA,VENTA,0.5347,345.82,184.92,16:00 cierre,canasta,34.7726,backtest
@@ -436,7 +436,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-10-26,FTNT,VENTA,20.1248,183.33,3689.49,16:00 cierre,claude,198.632,backtest
 2026-10-26,GOOG,COMPRA,4.4272,313.94,1389.89,16:00 cierre,claude,,backtest
 2026-10-26,GOOGL,COMPRA,4.3928,316.56,1390.56,16:00 cierre,claude,,backtest
-2026-10-26,KO,VENTA,39.5293,92.19,3644.12,16:00 cierre,claude,619.419,backtest
+2026-10-26,KO,VENTA,39.5293,92.19,3644.12,16:00 cierre,claude,619.42,backtest
 2026-10-26,LLY,VENTA,3.5893,1277.59,4585.59,16:00 cierre,claude,226.908,backtest
 2026-10-26,MPC,COMPRA,76.4068,469.33,35860.1,16:00 cierre,claude,,backtest
 2026-10-26,MU,COMPRA,5.1005,903.7,4609.33,16:00 cierre,claude,,backtest
@@ -513,11 +513,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-10-12,LLY,COMPRA,0.3012,1181.19,355.81,16:00 cierre,fundamental,,backtest
 2026-10-12,LRCX,COMPRA,2.5875,309.07,799.71,16:00 cierre,fundamental,,backtest
 2026-10-12,MPC,COMPRA,47.2343,457.53,21611.3,16:00 cierre,fundamental,,backtest
-2026-10-12,MU,VENTA,2.1825,988.88,2158.24,16:00 cierre,fundamental,169.649,backtest
+2026-10-12,MU,VENTA,2.1825,988.88,2158.24,16:00 cierre,fundamental,169.657,backtest
 2026-10-12,MUFG,COMPRA,4.6894,22.35,104.81,16:00 cierre,fundamental,,backtest
 2026-10-12,NFLX,COMPRA,10.9441,70.61,772.76,16:00 cierre,fundamental,,backtest
 2026-10-12,NVDA,VENTA,2.3561,225.96,532.37,16:00 cierre,fundamental,337.369,backtest
-2026-10-12,ORCL,VENTA,143.411,137.39,19703.2,16:00 cierre,fundamental,-1885.81,backtest
+2026-10-12,ORCL,VENTA,143.411,137.39,19703.2,16:00 cierre,fundamental,-1885.8,backtest
 2026-10-12,PLTR,VENTA,24.6426,209,5150.31,16:00 cierre,fundamental,1892.71,backtest
 2026-10-12,SCHW,COMPRA,21.8498,96.72,2113.34,16:00 cierre,fundamental,,backtest
 2026-10-12,STX,COMPRA,3.7374,752.28,2811.55,16:00 cierre,fundamental,,backtest
@@ -541,7 +541,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-09-25,GOOGL,COMPRA,3.5,343.65,1202.78,16:00 cierre,claude,,backtest
 2026-09-25,KO,COMPRA,24.343,87.32,2125.75,16:00 cierre,claude,,backtest
 2026-09-25,LLY,COMPRA,1.3605,1182.03,1608.16,16:00 cierre,claude,,backtest
-2026-09-25,MU,VENTA,3.78,1082.11,4090.39,16:00 cierre,claude,106.243,backtest
+2026-09-25,MU,VENTA,3.78,1082.11,4090.39,16:00 cierre,claude,106.242,backtest
 2026-09-25,NVDA,VENTA,5.6097,224.71,1260.55,16:00 cierre,claude,89.6111,backtest
 2026-09-25,PANW,VENTA,6.218,374.74,2330.12,16:00 cierre,claude,220.303,backtest
 2026-09-25,SCHW,VENTA,330.179,98.68,32583.5,16:00 cierre,claude,-3410.2,backtest
@@ -553,7 +553,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-09-25,AMZN,COMPRA,1.0215,249.67,255.04,16:00 cierre,canasta,,backtest
 2026-09-25,ANET,VENTA,0.5567,206.55,114.99,16:00 cierre,canasta,3.03956,backtest
 2026-09-25,ARM,VENTA,4.6286,310.32,1436.34,16:00 cierre,canasta,372.297,backtest
-2026-09-25,ASML,VENTA,4.0394,1741.64,7035.15,16:00 cierre,canasta,1733.67,backtest
+2026-09-25,ASML,VENTA,4.0394,1741.64,7035.15,16:00 cierre,canasta,1733.72,backtest
 2026-09-25,AVGO,COMPRA,1.1807,352.16,415.79,16:00 cierre,canasta,,backtest
 2026-09-25,BAC,COMPRA,9.8266,56.32,553.41,16:00 cierre,canasta,,backtest
 2026-09-25,CAT,COMPRA,0.0437,819.63,35.82,16:00 cierre,canasta,,backtest
@@ -613,7 +613,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-08-27,AMZN,VENTA,1.3087,256.26,335.37,16:00 cierre,canasta,102.155,backtest
 2026-08-27,ANET,COMPRA,34.8059,201.09,6999.12,16:00 cierre,canasta,,backtest
 2026-08-27,ARM,VENTA,0.4806,255.21,122.66,16:00 cierre,canasta,12.1707,backtest
-2026-08-27,ASML,VENTA,0.0475,1732.72,82.28,16:00 cierre,canasta,19.9628,backtest
+2026-08-27,ASML,VENTA,0.0475,1732.72,82.28,16:00 cierre,canasta,19.9634,backtest
 2026-08-27,AVGO,COMPRA,1.4644,370.18,542.09,16:00 cierre,canasta,,backtest
 2026-08-27,BAC,COMPRA,5.2929,60.45,319.95,16:00 cierre,canasta,,backtest
 2026-08-27,CAT,COMPRA,0.2372,815.06,193.33,16:00 cierre,canasta,,backtest
@@ -664,12 +664,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-08-26,GOOGL,COMPRA,0.769,341.52,262.62,16:00 cierre,claude,,backtest
 2026-08-26,KO,COMPRA,4.6469,89.05,413.81,16:00 cierre,claude,,backtest
 2026-08-26,LLY,COMPRA,1.6604,1187.97,1972.55,16:00 cierre,claude,,backtest
-2026-08-26,MU,VENTA,4.1348,938.25,3879.49,16:00 cierre,claude,-478.617,backtest
+2026-08-26,MU,VENTA,4.1348,938.25,3879.49,16:00 cierre,claude,-478.618,backtest
 2026-08-26,NVDA,VENTA,5.3082,209.09,1109.89,16:00 cierre,claude,1.88077,backtest
 2026-08-26,PANW,COMPRA,106.075,339.31,35992.2,16:00 cierre,claude,,backtest
 2026-08-26,SCHW,COMPRA,330.179,109.01,35992.2,16:00 cierre,claude,,backtest
 2026-08-26,STX,VENTA,4.1359,844.6,3493.19,16:00 cierre,claude,-29.9744,backtest
-2026-08-26,WDC,VENTA,75.2804,468.48,35267.4,16:00 cierre,claude,4271.1,backtest
+2026-08-26,WDC,VENTA,75.2804,468.48,35267.4,16:00 cierre,claude,4271.18,backtest
 2026-08-12,AAPL,COMPRA,0.0485,302.02,14.64,16:00 cierre,fundamental,,backtest
 2026-08-12,ANET,VENTA,32.7127,210.5,6886.02,16:00 cierre,fundamental,3943.59,backtest
 2026-08-12,BABA,VENTA,189.8,125.22,23766.7,16:00 cierre,fundamental,2378.19,backtest
@@ -682,7 +682,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-08-12,KO,VENTA,8.352,85.72,715.93,16:00 cierre,fundamental,86.1666,backtest
 2026-08-12,LLY,VENTA,0.4771,1217.06,580.61,16:00 cierre,fundamental,172.104,backtest
 2026-08-12,LRCX,COMPRA,8.1387,325.24,2647.07,16:00 cierre,fundamental,,backtest
-2026-08-12,MCD,VENTA,76.17,271.86,20707.3,16:00 cierre,fundamental,721.565,backtest
+2026-08-12,MCD,VENTA,76.17,271.86,20707.3,16:00 cierre,fundamental,721.574,backtest
 2026-08-12,MU,COMPRA,24.0367,911.15,21901,16:00 cierre,fundamental,,backtest
 2026-08-12,MUFG,VENTA,102.867,22.76,2341.26,16:00 cierre,fundamental,275.684,backtest
 2026-08-12,NFLX,COMPRA,31.943,74.21,2370.49,16:00 cierre,fundamental,,backtest
@@ -737,7 +737,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-07-30,PDD,VENTA,8.1805,87.44,715.3,16:00 cierre,canasta,-62.5208,backtest
 2026-07-30,PG,VENTA,1.269,143.01,181.48,16:00 cierre,canasta,8.12479,backtest
 2026-07-30,PLTR,VENTA,0.8311,122.26,101.61,16:00 cierre,canasta,6.43431,backtest
-2026-07-30,PM,VENTA,4.5702,188.71,862.44,16:00 cierre,canasta,224.948,backtest
+2026-07-30,PM,VENTA,4.5702,188.71,862.44,16:00 cierre,canasta,224.949,backtest
 2026-07-30,RTX,VENTA,5.2849,212.86,1124.96,16:00 cierre,canasta,118.576,backtest
 2026-07-30,TSLA,COMPRA,5.28,308.85,1630.74,16:00 cierre,canasta,,backtest
 2026-07-30,TXN,COMPRA,0.607,275.99,167.52,16:00 cierre,canasta,,backtest
@@ -745,17 +745,17 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-07-30,WFC,VENTA,3.0085,84.44,254.04,16:00 cierre,canasta,89.0478,backtest
 2026-07-30,WMT,VENTA,4.0069,110.61,443.22,16:00 cierre,canasta,154.369,backtest
 2026-07-28,AAPL,VENTA,24.6147,339.53,8357.39,16:00 cierre,claude,816.79,backtest
-2026-07-28,COST,VENTA,39.0458,938.78,36655.5,16:00 cierre,claude,589.696,backtest
+2026-07-28,COST,VENTA,39.0459,938.78,36655.5,16:00 cierre,claude,589.78,backtest
 2026-07-28,GEV,COMPRA,36.9776,942.83,34863.5,16:00 cierre,claude,,backtest
-2026-07-28,GOOG,VENTA,2.9416,332.12,976.98,16:00 cierre,claude,-6.15282,backtest
+2026-07-28,GOOG,VENTA,2.9416,332.12,976.98,16:00 cierre,claude,-6.1531,backtest
 2026-07-28,GOOGL,VENTA,2.4272,333.24,808.82,16:00 cierre,claude,31.6503,backtest
-2026-07-28,KO,VENTA,41.9876,87.26,3663.91,16:00 cierre,claude,484.702,backtest
+2026-07-28,KO,VENTA,41.9876,87.26,3663.91,16:00 cierre,claude,484.703,backtest
 2026-07-28,LLY,COMPRA,28.6368,1217.44,34863.5,16:00 cierre,claude,,backtest
 2026-07-28,MU,COMPRA,10.6349,820.4,8724.89,16:00 cierre,claude,,backtest
 2026-07-28,NVDA,VENTA,10.3902,196.48,2041.42,16:00 cierre,claude,-127.339,backtest
 2026-07-28,STX,COMPRA,6.5889,745.74,4913.63,16:00 cierre,claude,,backtest
-2026-07-28,TJX,VENTA,233.592,159.73,37311.8,16:00 cierre,claude,1245.98,backtest
-2026-07-28,WDC,COMPRA,13.7296,463.12,6358.41,16:00 cierre,claude,,backtest
+2026-07-28,TJX,VENTA,233.592,159.73,37311.8,16:00 cierre,claude,1245.97,backtest
+2026-07-28,WDC,COMPRA,13.7297,463.12,6358.41,16:00 cierre,claude,,backtest
 2026-07-17,ETON,VENTA,1059.16,42.65,45170.9,intradía,minervini,7530.6,backtest
 2026-07-17,SPY,COMPRA,9.3387,739.04,6901.67,16:00 cierre,minervini,,backtest
 2026-07-15,LINC,VENTA,908.297,44.52,40437.4,16:00 cierre,minervini,5676.85,backtest
@@ -766,7 +766,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-07-01,AMD,VENTA,0.3697,540.88,199.94,16:00 cierre,canasta,148.962,backtest
 2026-07-01,AMZN,COMPRA,1.911,241.7,461.9,16:00 cierre,canasta,,backtest
 2026-07-01,ARM,COMPRA,3.5237,337.47,1189.14,16:00 cierre,canasta,,backtest
-2026-07-01,ASML,VENTA,0.2744,1838.23,504.47,16:00 cierre,canasta,150.535,backtest
+2026-07-01,ASML,VENTA,0.2744,1838.23,504.47,16:00 cierre,canasta,150.538,backtest
 2026-07-01,AVGO,COMPRA,4.5555,367.99,1676.39,16:00 cierre,canasta,,backtest
 2026-07-01,BABA,VENTA,53.8251,97.99,5274.32,16:00 cierre,canasta,-1703,backtest
 2026-07-01,BAC,VENTA,13.2347,57.67,763.28,16:00 cierre,canasta,307.958,backtest
@@ -805,7 +805,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-07-01,PDD,COMPRA,6.1397,82.52,506.65,16:00 cierre,canasta,,backtest
 2026-07-01,PG,VENTA,1.8484,145.38,268.72,16:00 cierre,canasta,16.2151,backtest
 2026-07-01,PLTR,COMPRA,10.11,125.73,1271.12,16:00 cierre,canasta,,backtest
-2026-07-01,PM,VENTA,0.9294,174.65,162.31,16:00 cierre,canasta,32.6783,backtest
+2026-07-01,PM,VENTA,0.9294,174.65,162.31,16:00 cierre,canasta,32.6785,backtest
 2026-07-01,QCOM,VENTA,29.3984,179.94,5289.83,16:00 cierre,canasta,-1687.37,backtest
 2026-07-01,RTX,COMPRA,36.9498,190.42,7036.11,16:00 cierre,canasta,,backtest
 2026-07-01,TSLA,COMPRA,0.0778,425.3,33.11,16:00 cierre,canasta,,backtest
@@ -817,7 +817,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-06-26,SPY,VENTA,101.744,724.82,73746,16:00 cierre,minervini,-871.754,backtest
 2026-06-26,AAPL,COMPRA,18.8373,283.32,5336.98,16:00 cierre,claude,,backtest
 2026-06-26,AMAT,VENTA,75.2855,625.23,47070.7,16:00 cierre,claude,16706.8,backtest
-2026-06-26,COST,COMPRA,39.0458,923.68,36065.7,16:00 cierre,claude,,backtest
+2026-06-26,COST,COMPRA,39.0459,923.68,36065.7,16:00 cierre,claude,,backtest
 2026-06-26,GEV,VENTA,32.6555,1044.56,34110.6,16:00 cierre,claude,-2024.76,backtest
 2026-06-26,GOOG,COMPRA,107.913,334.21,36065.7,16:00 cierre,claude,,backtest
 2026-06-26,GOOGL,COMPRA,20.3059,336.91,6841.33,16:00 cierre,claude,,backtest
@@ -828,7 +828,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-06-26,NVDA,COMPRA,28.8937,192.01,5547.81,16:00 cierre,claude,,backtest
 2026-06-26,STX,COMPRA,1.3925,898.02,1250.51,16:00 cierre,claude,,backtest
 2026-06-26,TJX,COMPRA,233.592,154.4,36065.7,16:00 cierre,claude,,backtest
-2026-06-26,WDC,VENTA,1.9574,585.95,1146.94,16:00 cierre,claude,363.421,backtest
+2026-06-26,WDC,VENTA,1.9574,585.95,1146.94,16:00 cierre,claude,363.422,backtest
 2026-06-24,CSTM,VENTA,2274.84,32.66,74296.2,16:00 cierre,minervini,2388.58,backtest
 2026-06-24,SPY,COMPRA,101.571,729.05,74050.2,16:00 cierre,minervini,,backtest
 2026-06-11,AAPL,COMPRA,0.3401,295.15,100.37,16:00 cierre,fundamental,,backtest
@@ -848,11 +848,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-06-11,MUFG,COMPRA,1064.74,20.08,21380,16:00 cierre,fundamental,,backtest
 2026-06-11,NFLX,COMPRA,82.4141,81.27,6697.8,16:00 cierre,fundamental,,backtest
 2026-06-11,NVDA,COMPRA,5.798,204.31,1184.62,16:00 cierre,fundamental,,backtest
-2026-06-11,ORCL,VENTA,3.6757,182.79,671.86,16:00 cierre,fundamental,120.346,backtest
+2026-06-11,ORCL,VENTA,3.6757,182.79,671.86,16:00 cierre,fundamental,120.347,backtest
 2026-06-11,PG,VENTA,132.704,146.27,19411,16:00 cierre,fundamental,314.576,backtest
 2026-06-11,PGR,VENTA,93.526,202.07,18899,16:00 cierre,fundamental,-16.9012,backtest
 2026-06-11,PLTR,COMPRA,22.2962,131.08,2922.58,16:00 cierre,fundamental,,backtest
-2026-06-11,SCHW,COMPRA,48.088,88.13,4238.17,16:00 cierre,fundamental,,backtest
+2026-06-11,SCHW,COMPRA,48.088,88.13,4238.16,16:00 cierre,fundamental,,backtest
 2026-06-11,STX,COMPRA,24.7078,865.66,21388.5,16:00 cierre,fundamental,,backtest
 2026-06-11,TJX,COMPRA,9.6986,167.22,1621.81,16:00 cierre,fundamental,,backtest
 2026-06-11,UBER,VENTA,257.779,69.55,17928.5,16:00 cierre,fundamental,-3703.17,backtest
@@ -866,7 +866,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-06-02,AMZN,COMPRA,3.8851,256.52,996.59,16:00 cierre,canasta,,backtest
 2026-06-02,ANET,VENTA,36.7443,175.33,6442.38,16:00 cierre,canasta,99.5781,backtest
 2026-06-02,ARM,VENTA,13.8795,402.71,5589.4,16:00 cierre,canasta,2768.27,backtest
-2026-06-02,ASML,VENTA,0.4855,1700.92,825.85,16:00 cierre,canasta,199.679,backtest
+2026-06-02,ASML,VENTA,0.4855,1700.92,825.85,16:00 cierre,canasta,199.685,backtest
 2026-06-02,AVGO,VENTA,0.744,479.05,356.42,16:00 cierre,canasta,230.936,backtest
 2026-06-02,AXP,VENTA,19.9863,309.16,6179.07,16:00 cierre,canasta,772.792,backtest
 2026-06-02,BABA,COMPRA,53.8251,129.63,6977.32,16:00 cierre,canasta,,backtest
@@ -923,13 +923,13 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-05-27,GOOGL,VENTA,3.0385,388.05,1179.08,16:00 cierre,claude,218.05,backtest
 2026-05-27,JNJ,VENTA,141.496,229.01,32404.5,16:00 cierre,claude,1811.1,backtest
 2026-05-27,KLAC,COMPRA,172.436,195.2,33660,16:00 cierre,claude,,backtest
-2026-05-27,KO,VENTA,3.7653,80.17,301.86,16:00 cierre,claude,17.93,backtest
+2026-05-27,KO,VENTA,3.7653,80.17,301.86,16:00 cierre,claude,17.9301,backtest
 2026-05-27,LRCX,COMPRA,105.896,317.86,33660,16:00 cierre,claude,,backtest
 2026-05-27,MRK,VENTA,290.351,117.93,34240.9,16:00 cierre,claude,3313.79,backtest
 2026-05-27,NVDA,COMPRA,158.941,211.78,33660,16:00 cierre,claude,,backtest
 2026-05-27,STX,COMPRA,38.7689,868.22,33660,16:00 cierre,claude,,backtest
 2026-05-27,TJX,VENTA,201.321,155.97,31399.2,16:00 cierre,claude,986.1,backtest
-2026-05-27,WDC,VENTA,14.912,530.01,7903.49,16:00 cierre,claude,1934.46,backtest
+2026-05-27,WDC,VENTA,14.912,530.01,7903.49,16:00 cierre,claude,1934.47,backtest
 2026-05-22,MTZ,VENTA,188.591,382.11,72062.7,16:00 cierre,minervini,-1218.32,backtest
 2026-05-22,SPY,COMPRA,105.316,739.47,77877.8,16:00 cierre,minervini,,backtest
 2026-05-12,MRK,VENTA,205.963,110.21,22699.3,16:00 cierre,hqdb,7292.36,backtest
@@ -1007,13 +1007,13 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-04-27,MRK,COMPRA,211.147,108.11,22827.5,16:00 cierre,claude,,backtest
 2026-04-27,PLD,VENTA,72.8798,136.76,9966.77,16:00 cierre,claude,732.011,backtest
 2026-04-27,TJX,COMPRA,142.103,155.92,22156.9,16:00 cierre,claude,,backtest
-2026-04-27,WDC,COMPRA,78.4201,400.28,31390.4,16:00 cierre,claude,,backtest
+2026-04-27,WDC,COMPRA,78.4202,400.28,31390.4,16:00 cierre,claude,,backtest
 2026-04-23,OII,VENTA,1971.41,35.13,69247.9,intradía,minervini,-5204.52,backtest
 2026-04-23,SPY,COMPRA,103.921,702.59,73013.6,16:00 cierre,minervini,,backtest
 2026-04-17,OII,COMPRA,1971.41,37.77,74460.1,intradía,minervini,,backtest
 2026-04-17,SPY,VENTA,108.374,704.26,76323.7,16:00 cierre,minervini,3667.68,backtest
 2026-04-13,AAPL,COMPRA,4.1659,258.54,1077.06,16:00 cierre,fundamental,,backtest
-2026-04-13,ABT,VENTA,168.485,98.75,16637.2,16:00 cierre,fundamental,-3829.91,backtest
+2026-04-13,ABT,VENTA,168.485,98.75,16637.2,16:00 cierre,fundamental,-3829.9,backtest
 2026-04-13,ANET,VENTA,6.6627,152.02,1012.86,16:00 cierre,fundamental,464.422,backtest
 2026-04-13,GOOG,COMPRA,0.1526,318.56,48.62,16:00 cierre,fundamental,,backtest
 2026-04-13,GOOGL,VENTA,0.2391,320.66,76.66,16:00 cierre,fundamental,28.1383,backtest
@@ -1032,7 +1032,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-04-13,PG,COMPRA,13.5434,140.52,1903.12,16:00 cierre,fundamental,,backtest
 2026-04-13,PGR,COMPRA,1.8231,199.39,363.49,16:00 cierre,fundamental,,backtest
 2026-04-13,PLTR,COMPRA,140.875,132.37,18647.7,16:00 cierre,fundamental,,backtest
-2026-04-13,PM,VENTA,105.107,158.65,16674.8,16:00 cierre,fundamental,-1877.02,backtest
+2026-04-13,PM,VENTA,105.107,158.65,16674.8,16:00 cierre,fundamental,-1877.01,backtest
 2026-04-13,SCHW,COMPRA,5.1574,95.83,494.22,16:00 cierre,fundamental,,backtest
 2026-04-13,TJX,VENTA,4.3741,157.75,690.03,16:00 cierre,fundamental,364.27,backtest
 2026-04-13,UBER,COMPRA,5.3675,72.34,388.29,16:00 cierre,fundamental,,backtest
@@ -1043,7 +1043,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-04-06,AMAT,VENTA,1.43,351.28,502.33,16:00 cierre,canasta,120.798,backtest
 2026-04-06,AMD,VENTA,3.8114,220.18,839.19,16:00 cierre,canasta,313.395,backtest
 2026-04-06,AMZN,COMPRA,0.0218,212.79,4.64,16:00 cierre,canasta,,backtest
-2026-04-06,ASML,VENTA,0.0438,1297.78,56.78,16:00 cierre,canasta,0.489374,backtest
+2026-04-06,ASML,VENTA,0.0438,1297.78,56.78,16:00 cierre,canasta,0.489943,backtest
 2026-04-06,AVGO,COMPRA,0.838,312.79,262.1,16:00 cierre,canasta,,backtest
 2026-04-06,AXP,VENTA,0.3816,303.96,115.98,16:00 cierre,canasta,13.7292,backtest
 2026-04-06,BAC,VENTA,3.5611,49.21,175.26,16:00 cierre,canasta,62.1273,backtest
@@ -1072,7 +1072,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-04-06,MS,VENTA,1.4224,163.76,232.92,16:00 cierre,canasta,63.8599,backtest
 2026-04-06,MSFT,COMPRA,1.3558,370.66,502.55,16:00 cierre,canasta,,backtest
 2026-04-06,MU,VENTA,0.3323,377.64,125.5,16:00 cierre,canasta,63.9815,backtest
-2026-04-06,MUFG,VENTA,10.7843,17.58,189.59,16:00 cierre,canasta,-6.52721,backtest
+2026-04-06,MUFG,VENTA,10.7843,17.58,189.59,16:00 cierre,canasta,-6.52719,backtest
 2026-04-06,NFLX,VENTA,0.015,98.93,1.48,16:00 cierre,canasta,0.515339,backtest
 2026-04-06,NVDA,VENTA,0.0068,176.95,1.2,16:00 cierre,canasta,0.697615,backtest
 2026-04-06,ONC,VENTA,0.109,302.49,32.98,16:00 cierre,canasta,11.0712,backtest
@@ -1169,7 +1169,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-03-03,STX,VENTA,54.31,356,19334.2,16:00 cierre,minervini,3223.43,backtest
 2026-03-02,IBM,COMPRA,75.262,234.31,17634.5,16:00 cierre,hqdb,,backtest
 2026-03-02,PG,VENTA,86.6419,160.03,13865,16:00 cierre,hqdb,4080.1,backtest
-2026-02-25,AAPL,VENTA,127.356,273.53,34836.2,16:00 cierre,claude,543.069,backtest
+2026-02-25,AAPL,VENTA,127.356,273.53,34836.2,16:00 cierre,claude,543.059,backtest
 2026-02-25,AMAT,COMPRA,84.9846,393.45,33436.8,16:00 cierre,claude,,backtest
 2026-02-25,GOOG,COMPRA,9.6725,312.17,3019.5,16:00 cierre,claude,,backtest
 2026-02-25,GOOGL,COMPRA,9.6203,312.05,3002.03,16:00 cierre,claude,,backtest
@@ -1179,7 +1179,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-02-25,LLY,COMPRA,1.9563,1024.35,2003.89,16:00 cierre,claude,,backtest
 2026-02-25,LRCX,COMPRA,134.638,248.35,33436.8,16:00 cierre,claude,,backtest
 2026-02-25,MCD,VENTA,106.347,324.34,34492.9,16:00 cierre,claude,2292.52,backtest
-2026-02-25,MRK,VENTA,29.5553,119.22,3523.69,16:00 cierre,claude,501.109,backtest
+2026-02-25,MRK,VENTA,29.5553,119.22,3523.69,16:00 cierre,claude,501.11,backtest
 2026-02-25,PLD,VENTA,264.513,135.67,35887.7,16:00 cierre,claude,3484.32,backtest
 2026-02-25,SCHW,VENTA,319.129,94.4,30126.5,16:00 cierre,claude,-2289.39,backtest
 2026-02-25,TJX,VENTA,2.0304,154.28,313.24,16:00 cierre,claude,30.1432,backtest
@@ -1187,7 +1187,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-02-11,GTX,VENTA,905.629,20.43,18501.2,intradía,minervini,3084.35,backtest
 2026-02-10,AAPL,COMPRA,2.7212,272.99,742.85,16:00 cierre,fundamental,,backtest
 2026-02-10,ABT,COMPRA,16.1703,110.11,1780.55,16:00 cierre,fundamental,,backtest
-2026-02-10,ADBE,VENTA,52.3358,264.67,13851.7,16:00 cierre,fundamental,-6007.99,backtest
+2026-02-10,ADBE,VENTA,52.3358,264.67,13851.7,16:00 cierre,fundamental,-6008,backtest
 2026-02-10,AMAT,VENTA,67.7986,327.41,22197.8,16:00 cierre,fundamental,4177.68,backtest
 2026-02-10,ANET,VENTA,9.246,143.45,1326.34,16:00 cierre,fundamental,565.253,backtest
 2026-02-10,GOOG,COMPRA,1.517,317.76,482.04,16:00 cierre,fundamental,,backtest
@@ -1196,12 +1196,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-02-10,KLAC,VENTA,17.4622,142.34,2485.57,16:00 cierre,fundamental,1197.72,backtest
 2026-02-10,LLY,VENTA,0.2482,1018.84,252.91,16:00 cierre,fundamental,42.164,backtest
 2026-02-10,LRCX,VENTA,26.9342,225.58,6075.81,16:00 cierre,fundamental,2301.58,backtest
-2026-02-10,MCD,VENTA,1.0968,317.49,348.22,16:00 cierre,fundamental,67.9056,backtest
+2026-02-10,MCD,VENTA,1.0968,317.49,348.22,16:00 cierre,fundamental,67.9058,backtest
 2026-02-10,MRK,VENTA,30.0066,114.05,3422.37,16:00 cierre,fundamental,1112.89,backtest
 2026-02-10,MUFG,VENTA,197.533,19.39,3830.17,16:00 cierre,fundamental,746.675,backtest
 2026-02-10,NFLX,COMPRA,39.3356,82.21,3233.78,16:00 cierre,fundamental,,backtest
 2026-02-10,NVDA,COMPRA,0.9806,187.8,184.15,16:00 cierre,fundamental,,backtest
-2026-02-10,ORCL,COMPRA,34.8406,158.2,5511.65,16:00 cierre,fundamental,,backtest
+2026-02-10,ORCL,COMPRA,34.8406,158.2,5511.64,16:00 cierre,fundamental,,backtest
 2026-02-10,PG,VENTA,13.6423,155.69,2123.98,16:00 cierre,fundamental,155.61,backtest
 2026-02-10,PGR,COMPRA,91.7029,202.31,18552.2,16:00 cierre,fundamental,,backtest
 2026-02-10,PM,COMPRA,105.107,176.51,18552.2,16:00 cierre,fundamental,,backtest
@@ -1233,7 +1233,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-02-05,GOOGL,VENTA,0.8822,330.35,291.43,16:00 cierre,canasta,112.437,backtest
 2026-02-05,GS,COMPRA,0.2311,872.4,201.63,16:00 cierre,canasta,,backtest
 2026-02-05,HD,VENTA,1.8541,371.8,689.33,16:00 cierre,canasta,174.953,backtest
-2026-02-05,HDB,VENTA,179.783,33.99,6110.82,16:00 cierre,canasta,-528.344,backtest
+2026-02-05,HDB,VENTA,179.783,33.99,6110.82,16:00 cierre,canasta,-528.345,backtest
 2026-02-05,IBM,COMPRA,0.0642,282.15,18.13,16:00 cierre,canasta,,backtest
 2026-02-05,INTC,VENTA,18.7668,48.24,905.31,16:00 cierre,canasta,149.009,backtest
 2026-02-05,ISRG,VENTA,10.0819,476.32,4802.19,16:00 cierre,canasta,-843.737,backtest
@@ -1255,7 +1255,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-02-05,PEP,COMPRA,36.3782,160.86,5851.66,16:00 cierre,canasta,,backtest
 2026-02-05,PG,VENTA,6.8158,155.23,1058.02,16:00 cierre,canasta,135.598,backtest
 2026-02-05,PLTR,COMPRA,12.1429,130.01,1578.69,16:00 cierre,canasta,,backtest
-2026-02-05,PM,VENTA,6.5563,175.84,1152.88,16:00 cierre,canasta,277.261,backtest
+2026-02-05,PM,VENTA,6.5563,175.84,1152.88,16:00 cierre,canasta,277.263,backtest
 2026-02-05,RTX,VENTA,2.3234,193.14,448.73,16:00 cierre,canasta,142.552,backtest
 2026-02-05,TMO,COMPRA,1.1177,540.49,604.11,16:00 cierre,canasta,,backtest
 2026-02-05,TMUS,VENTA,1.307,197.27,257.83,16:00 cierre,canasta,30.5885,backtest
@@ -1319,7 +1319,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2026-01-07,ORCL,COMPRA,4.551,190.29,866.03,16:00 cierre,canasta,,backtest
 2026-01-07,PG,COMPRA,1.0837,134.15,145.38,16:00 cierre,canasta,,backtest
 2026-01-07,PLTR,COMPRA,0.6969,181.68,126.6,16:00 cierre,canasta,,backtest
-2026-01-07,PM,VENTA,1.2881,149.9,193.09,16:00 cierre,canasta,21.0595,backtest
+2026-01-07,PM,VENTA,1.2881,149.9,193.09,16:00 cierre,canasta,21.0598,backtest
 2026-01-07,RTX,VENTA,1.9175,183.04,350.98,16:00 cierre,canasta,98.2813,backtest
 2026-01-07,TMO,VENTA,0.6096,615.02,374.92,16:00 cierre,canasta,55.7971,backtest
 2026-01-07,TMUS,COMPRA,1.7474,192.81,336.91,16:00 cierre,canasta,,backtest
@@ -1339,7 +1339,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-12-23,GOOG,COMPRA,1.7102,314.82,538.41,16:00 cierre,claude,,backtest
 2025-12-23,GOOGL,COMPRA,2.1392,313.5,670.65,16:00 cierre,claude,,backtest
 2025-12-23,JNJ,COMPRA,157.262,201.52,31691.1,16:00 cierre,claude,,backtest
-2025-12-23,KLAC,VENTA,270.764,126.22,34174.5,16:00 cierre,claude,4624.29,backtest
+2025-12-23,KLAC,VENTA,270.764,126.22,34174.5,16:00 cierre,claude,4624.28,backtest
 2025-12-23,LLY,COMPRA,29.7515,1065.19,31691.1,16:00 cierre,claude,,backtest
 2025-12-23,LRCX,VENTA,208.45,174.36,36346.1,16:00 cierre,claude,5781.55,backtest
 2025-12-23,MCD,COMPRA,104.677,302.75,31691.1,16:00 cierre,claude,,backtest
@@ -1362,11 +1362,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-12-09,GOOG,VENTA,14.5011,316.88,4595.14,16:00 cierre,fundamental,1683.75,backtest
 2025-12-09,GOOGL,VENTA,14.5817,316.22,4611.03,16:00 cierre,fundamental,1692.57,backtest
 2025-12-09,ISRG,VENTA,6.5353,558.13,3647.54,16:00 cierre,fundamental,901.078,backtest
-2025-12-09,KLAC,VENTA,16.8641,121.92,2056.13,16:00 cierre,fundamental,812.332,backtest
+2025-12-09,KLAC,VENTA,16.8641,121.92,2056.13,16:00 cierre,fundamental,812.331,backtest
 2025-12-09,KO,VENTA,267.951,68.37,18321.1,16:00 cierre,fundamental,-19.2296,backtest
 2025-12-09,LLY,VENTA,1.8353,976.31,1791.81,16:00 cierre,fundamental,233.724,backtest
 2025-12-09,LRCX,VENTA,13.7659,165.06,2272.15,16:00 cierre,fundamental,343.21,backtest
-2025-12-09,MCD,VENTA,1.0322,302.7,312.44,16:00 cierre,fundamental,48.6399,backtest
+2025-12-09,MCD,VENTA,1.0322,302.7,312.44,16:00 cierre,fundamental,48.64,backtest
 2025-12-09,MRK,VENTA,11.2929,93.53,1056.23,16:00 cierre,fundamental,187.101,backtest
 2025-12-09,MUFG,COMPRA,1153.94,15.61,18013,16:00 cierre,fundamental,,backtest
 2025-12-09,NFLX,COMPRA,46.392,96.71,4486.57,16:00 cierre,fundamental,,backtest
@@ -1535,7 +1535,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-10-10,ABT,COMPRA,0.6743,128.78,86.84,16:00 cierre,canasta,,backtest
 2025-10-10,AMD,VENTA,8.9586,214.9,1925.2,16:00 cierre,canasta,833.885,backtest
 2025-10-10,AMZN,COMPRA,1.4991,216.37,324.36,16:00 cierre,canasta,,backtest
-2025-10-10,ASML,VENTA,6.8472,928.84,6359.9,16:00 cierre,canasta,1539.69,backtest
+2025-10-10,ASML,VENTA,6.8472,928.84,6359.9,16:00 cierre,canasta,1539.66,backtest
 2025-10-10,AVGO,COMPRA,1.7776,321.64,571.76,16:00 cierre,canasta,,backtest
 2025-10-10,AXP,COMPRA,0.5726,312.74,179.08,16:00 cierre,canasta,,backtest
 2025-10-10,BABA,VENTA,0.6471,157.56,101.96,16:00 cierre,canasta,26.743,backtest
@@ -1596,14 +1596,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-10-09,KO,COMPRA,31.4871,64.29,2024.44,16:00 cierre,fundamental,,backtest
 2025-10-09,LLY,COMPRA,20.2927,848.96,17227.7,16:00 cierre,fundamental,,backtest
 2025-10-09,LRCX,COMPRA,122.942,140.13,17227.7,16:00 cierre,fundamental,,backtest
-2025-10-09,MCD,COMPRA,5.6733,284.46,1613.82,16:00 cierre,fundamental,,backtest
+2025-10-09,MCD,COMPRA,5.6733,284.46,1613.81,16:00 cierre,fundamental,,backtest
 2025-10-09,MRK,VENTA,6.28,84.47,530.44,16:00 cierre,fundamental,47.1505,backtest
 2025-10-09,MUFG,VENTA,1109.51,15.34,17019.9,16:00 cierre,fundamental,3883.29,backtest
 2025-10-09,NFLX,COMPRA,7.9282,123.11,976.02,16:00 cierre,fundamental,,backtest
 2025-10-09,NVDA,COMPRA,1.1212,191.8,215.05,16:00 cierre,fundamental,,backtest
 2025-10-09,ORCL,VENTA,5.8244,293.04,1706.79,16:00 cierre,fundamental,1023.05,backtest
 2025-10-09,PG,COMPRA,118.553,145.32,17227.7,16:00 cierre,fundamental,,backtest
-2025-10-09,QCOM,VENTA,5.4576,161.38,880.77,16:00 cierre,fundamental,53.0232,backtest
+2025-10-09,QCOM,VENTA,5.4576,161.38,880.77,16:00 cierre,fundamental,53.0231,backtest
 2025-10-09,SCHW,COMPRA,18.7998,92.51,1739.17,16:00 cierre,fundamental,,backtest
 2025-10-09,TJX,COMPRA,2.5121,136.41,342.67,16:00 cierre,fundamental,,backtest
 2025-10-09,UBER,COMPRA,1.8969,96,182.1,16:00 cierre,fundamental,,backtest
@@ -1630,7 +1630,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-09-12,ABT,COMPRA,0.4341,129.91,56.39,16:00 cierre,canasta,,backtest
 2025-09-12,AMD,COMPRA,5.6304,158.57,892.82,16:00 cierre,canasta,,backtest
 2025-09-12,AMZN,COMPRA,1.3294,228.15,303.31,16:00 cierre,canasta,,backtest
-2025-09-12,ASML,VENTA,0.2135,807.48,172.43,16:00 cierre,canasta,22.0981,backtest
+2025-09-12,ASML,VENTA,0.2135,807.48,172.43,16:00 cierre,canasta,22.0973,backtest
 2025-09-12,AVGO,VENTA,1.6528,355.95,588.31,16:00 cierre,canasta,441.545,backtest
 2025-09-12,AXP,VENTA,0.1986,320.87,63.74,16:00 cierre,canasta,13.2607,backtest
 2025-09-12,BABA,VENTA,7.6781,153.65,1179.73,16:00 cierre,canasta,287.295,backtest
@@ -1683,7 +1683,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-08-29,AFRM,VENTA,194.324,92,17877.8,intradía,minervini,4045.82,backtest
 2025-08-29,SPY,COMPRA,1.6603,634.33,1053.2,16:00 cierre,minervini,,backtest
 2025-08-25,ABT,VENTA,226.658,128.1,29035.4,16:00 cierre,claude,154.532,backtest
-2025-08-25,ADP,VENTA,93.9424,291.98,27429.4,16:00 cierre,claude,-25.6584,backtest
+2025-08-25,ADP,VENTA,93.9425,291.98,27429.4,16:00 cierre,claude,-25.6584,backtest
 2025-08-25,APH,VENTA,14.2124,54.31,771.82,16:00 cierre,claude,33.1842,backtest
 2025-08-25,GE,COMPRA,106.998,264.86,28339.5,16:00 cierre,claude,,backtest
 2025-08-25,HDB,COMPRA,53.6392,36.4,1952.74,16:00 cierre,claude,,backtest
@@ -1695,7 +1695,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-08-25,NTES,COMPRA,216.077,131.1,28328.2,16:00 cierre,claude,,backtest
 2025-08-25,NVDA,COMPRA,158.247,179.08,28339.5,16:00 cierre,claude,,backtest
 2025-08-25,ORCL,COMPRA,122.206,231.9,28339.5,16:00 cierre,claude,,backtest
-2025-08-25,PM,VENTA,182.538,158.75,28978.6,16:00 cierre,claude,-131.901,backtest
+2025-08-25,PM,VENTA,182.538,158.75,28978.6,16:00 cierre,claude,-131.899,backtest
 2025-08-25,SCHW,COMPRA,6.8635,94.64,649.59,16:00 cierre,claude,,backtest
 2025-08-25,UBER,VENTA,305.201,95.16,29042.9,16:00 cierre,claude,2261.54,backtest
 2025-08-14,AAPL,VENTA,2.115,231.75,490.15,16:00 cierre,canasta,177.961,backtest
@@ -1703,7 +1703,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-08-14,ABT,VENTA,2.3741,125.59,298.16,16:00 cierre,canasta,71.9989,backtest
 2025-08-14,AMD,VENTA,3.239,180.95,586.1,16:00 cierre,canasta,214.454,backtest
 2025-08-14,AMZN,VENTA,0.3648,230.98,84.25,16:00 cierre,canasta,33.784,backtest
-2025-08-14,ASML,VENTA,0.006,749.28,4.47,16:00 cierre,canasta,0.271824,backtest
+2025-08-14,ASML,VENTA,0.006,749.28,4.47,16:00 cierre,canasta,0.271801,backtest
 2025-08-14,AVGO,VENTA,1.201,307.84,369.7,16:00 cierre,canasta,263.067,backtest
 2025-08-14,AXP,COMPRA,0.6814,303.53,206.83,16:00 cierre,canasta,,backtest
 2025-08-14,BABA,VENTA,1.1572,121.17,140.21,16:00 cierre,canasta,5.71357,backtest
@@ -1792,10 +1792,10 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-07-25,KO,COMPRA,3.4643,66.5,230.37,16:00 cierre,claude,,backtest
 2025-07-25,MCD,VENTA,4.2178,287.34,1211.92,16:00 cierre,claude,-47.7506,backtest
 2025-07-25,NFLX,COMPRA,17.9034,118.05,2113.48,16:00 cierre,claude,,backtest
-2025-07-25,NTES,VENTA,215.965,130.99,28288.5,16:00 cierre,claude,4376.17,backtest
+2025-07-25,NTES,VENTA,215.965,130.99,28288.5,16:00 cierre,claude,4376.15,backtest
 2025-07-25,PM,COMPRA,18.0299,152.64,2752,16:00 cierre,claude,,backtest
 2025-07-25,SCHW,VENTA,23.1239,95.23,2202.14,16:00 cierre,claude,164.669,backtest
-2025-07-25,UBER,VENTA,0.7966,91.29,72.73,16:00 cierre,claude,2.81996,backtest
+2025-07-25,UBER,VENTA,0.7967,91.29,72.73,16:00 cierre,claude,2.82032,backtest
 2025-07-17,AAPL,VENTA,0.6426,208.85,134.21,16:00 cierre,canasta,39.3544,backtest
 2025-07-17,ABBV,COMPRA,0.1541,184.51,28.43,16:00 cierre,canasta,,backtest
 2025-07-17,ABT,COMPRA,5.5886,117.07,654.24,16:00 cierre,canasta,,backtest
@@ -1858,9 +1858,9 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-06-25,GE,COMPRA,112.204,247.9,27815.2,16:00 cierre,claude,,backtest
 2025-06-25,KO,COMPRA,12.621,66.94,844.83,16:00 cierre,claude,,backtest
 2025-06-25,MCD,COMPRA,9.5182,274.9,2616.53,16:00 cierre,claude,,backtest
-2025-06-25,NFLX,VENTA,14.7445,127.53,1880.29,16:00 cierre,claude,265.264,backtest
-2025-06-25,NTES,VENTA,23.6541,128.74,3045.31,16:00 cierre,claude,426.088,backtest
-2025-06-25,PM,VENTA,0.0369,169.08,6.23,16:00 cierre,claude,0.326862,backtest
+2025-06-25,NFLX,VENTA,14.7445,127.53,1880.3,16:00 cierre,claude,265.264,backtest
+2025-06-25,NTES,VENTA,23.6541,128.74,3045.31,16:00 cierre,claude,426.087,backtest
+2025-06-25,PM,VENTA,0.0369,169.08,6.23,16:00 cierre,claude,0.326863,backtest
 2025-06-25,SCHW,COMPRA,315.691,88.11,27815.2,16:00 cierre,claude,,backtest
 2025-06-25,TJX,VENTA,223.767,120.2,26895.9,16:00 cierre,claude,134.921,backtest
 2025-06-25,UBER,VENTA,8.5665,90.9,778.69,16:00 cierre,claude,26.9845,backtest
@@ -1872,7 +1872,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-06-17,ADBE,VENTA,11.7561,382.68,4498.81,16:00 cierre,canasta,-412.498,backtest
 2025-06-17,AMD,VENTA,3.9376,127.1,500.47,16:00 cierre,canasta,48.6683,backtest
 2025-06-17,AMZN,VENTA,0.8168,214.82,175.47,16:00 cierre,canasta,62.7369,backtest
-2025-06-17,ASML,VENTA,0.0513,751.99,38.56,16:00 cierre,canasta,2.5783,backtest
+2025-06-17,ASML,VENTA,0.0513,751.99,38.56,16:00 cierre,canasta,2.57808,backtest
 2025-06-17,AVGO,VENTA,1.5019,246.07,369.58,16:00 cierre,canasta,236.204,backtest
 2025-06-17,AXP,COMPRA,0.4843,288.09,139.51,16:00 cierre,canasta,,backtest
 2025-06-17,BAC,COMPRA,1.4758,42.78,63.13,16:00 cierre,canasta,,backtest
@@ -1907,7 +1907,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-06-17,PDD,COMPRA,6.7977,102.53,696.97,16:00 cierre,canasta,,backtest
 2025-06-17,PG,COMPRA,1.4471,151.94,219.87,16:00 cierre,canasta,,backtest
 2025-06-17,PLTR,VENTA,3.1289,138.2,432.41,16:00 cierre,canasta,178.989,backtest
-2025-06-17,PM,VENTA,1.5146,172.71,261.6,16:00 cierre,canasta,72.4252,backtest
+2025-06-17,PM,VENTA,1.5146,172.71,261.6,16:00 cierre,canasta,72.4256,backtest
 2025-06-17,RTX,VENTA,2.7675,145.12,401.61,16:00 cierre,canasta,44.7512,backtest
 2025-06-17,T,COMPRA,3.7746,25.85,97.58,16:00 cierre,canasta,,backtest
 2025-06-17,TMUS,COMPRA,2.2266,214.58,477.78,16:00 cierre,canasta,,backtest
@@ -1923,23 +1923,23 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-06-13,SPY,COMPRA,89.9407,585.35,52646.8,16:00 cierre,minervini,,backtest
 2025-06-10,AAPL,COMPRA,6.3815,201.54,1286.14,16:00 cierre,fundamental,,backtest
 2025-06-10,ABT,COMPRA,5.6765,129.72,736.33,16:00 cierre,fundamental,,backtest
-2025-06-10,ADBE,VENTA,0.8735,416.06,363.43,16:00 cierre,fundamental,16.0321,backtest
+2025-06-10,ADBE,VENTA,0.8735,416.06,363.43,16:00 cierre,fundamental,16.0318,backtest
 2025-06-10,ADP,COMPRA,2.1483,300.74,646.08,16:00 cierre,fundamental,,backtest
 2025-06-10,AMAT,VENTA,3.9299,172.06,676.18,16:00 cierre,fundamental,108.064,backtest
 2025-06-10,ANET,VENTA,17.3054,93.7,1621.52,16:00 cierre,fundamental,422.288,backtest
 2025-06-10,COP,VENTA,157.981,87.1,13759.6,16:00 cierre,fundamental,-1339.94,backtest
 2025-06-10,ISRG,COMPRA,2.631,529.6,1393.37,16:00 cierre,fundamental,,backtest
-2025-06-10,KLAC,VENTA,17.1631,84.89,1456.9,16:00 cierre,fundamental,191.185,backtest
+2025-06-10,KLAC,VENTA,17.1631,84.89,1456.9,16:00 cierre,fundamental,191.184,backtest
 2025-06-10,KO,COMPRA,220.964,69.06,15260.4,16:00 cierre,fundamental,,backtest
 2025-06-10,MCD,COMPRA,5.7041,289.22,1649.75,16:00 cierre,fundamental,,backtest
 2025-06-10,MRK,COMPRA,198.213,76.99,15260.4,16:00 cierre,fundamental,,backtest
 2025-06-10,MUFG,VENTA,32.742,13.58,444.64,16:00 cierre,fundamental,56.9712,backtest
 2025-06-10,NFLX,VENTA,18.039,120.36,2171.21,16:00 cierre,fundamental,1005.28,backtest
 2025-06-10,NVDA,VENTA,13.8189,143.37,1981.2,16:00 cierre,fundamental,1110.21,backtest
-2025-06-10,ORCL,VENTA,12.6062,174.46,2199.31,16:00 cierre,fundamental,719.423,backtest
+2025-06-10,ORCL,VENTA,12.6062,174.46,2199.31,16:00 cierre,fundamental,719.424,backtest
 2025-06-10,PG,COMPRA,9.2132,156.08,1438,16:00 cierre,fundamental,,backtest
 2025-06-10,PGR,VENTA,54.0345,249.08,13458.7,16:00 cierre,fundamental,-233.997,backtest
-2025-06-10,QCOM,VENTA,0.0362,154.15,5.58,16:00 cierre,fundamental,0.0497489,backtest
+2025-06-10,QCOM,VENTA,0.0362,154.15,5.58,16:00 cierre,fundamental,0.0497479,backtest
 2025-06-10,SCHW,VENTA,9.8521,86.61,853.27,16:00 cierre,fundamental,128.21,backtest
 2025-06-10,TJX,COMPRA,12.322,123.69,1524.1,16:00 cierre,fundamental,,backtest
 2025-06-10,TXN,VENTA,6.2666,194.82,1220.84,16:00 cierre,fundamental,423.061,backtest
@@ -1967,7 +1967,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-05-23,NFLX,COMPRA,158.899,118.54,18835.8,16:00 cierre,claude,,backtest
 2025-05-23,NTES,COMPRA,159.993,115.15,18423,16:00 cierre,claude,,backtest
 2025-05-23,PM,COMPRA,113.876,167.75,19103.2,16:00 cierre,claude,,backtest
-2025-05-23,SCHW,VENTA,104.494,85.75,8960.82,16:00 cierre,claude,707.874,backtest
+2025-05-23,SCHW,VENTA,104.495,85.75,8960.82,16:00 cierre,claude,707.875,backtest
 2025-05-23,TJX,COMPRA,158.206,123.36,19515.6,16:00 cierre,claude,,backtest
 2025-05-23,UBER,COMPRA,314.564,87.75,27603,16:00 cierre,claude,,backtest
 2025-05-19,AAPL,COMPRA,1.3045,207.62,270.84,16:00 cierre,canasta,,backtest
@@ -1976,7 +1976,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-05-19,ADBE,VENTA,0.8286,420.68,348.56,16:00 cierre,canasta,2.41286,backtest
 2025-05-19,AMD,COMPRA,43.1021,114.74,4945.54,16:00 cierre,canasta,,backtest
 2025-05-19,AMZN,VENTA,1.8257,206.16,376.39,16:00 cierre,canasta,124.418,backtest
-2025-05-19,ASML,VENTA,0.3375,741.37,250.21,16:00 cierre,canasta,13.3782,backtest
+2025-05-19,ASML,VENTA,0.3375,741.37,250.21,16:00 cierre,canasta,13.3768,backtest
 2025-05-19,AVGO,VENTA,4.6043,227.58,1047.84,16:00 cierre,canasta,638.984,backtest
 2025-05-19,AXP,VENTA,1.3082,294.48,385.23,16:00 cierre,canasta,56.8152,backtest
 2025-05-19,BAC,VENTA,6.7866,43.05,292.13,16:00 cierre,canasta,95.1537,backtest
@@ -2037,7 +2037,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-04-24,NFLX,VENTA,198.356,109.69,21757,16:00 cierre,claude,3865.16,backtest
 2025-04-24,NTES,COMPRA,79.6268,101.84,8109.27,16:00 cierre,claude,,backtest
 2025-04-24,PM,VENTA,138.853,160.11,22231.6,16:00 cierre,claude,2334.81,backtest
-2025-04-24,SCHW,VENTA,239.378,77.64,18584.3,16:00 cierre,claude,-319.742,backtest
+2025-04-24,SCHW,VENTA,239.378,77.64,18584.3,16:00 cierre,claude,-319.741,backtest
 2025-04-24,TJX,VENTA,166.033,123.74,20544.7,16:00 cierre,claude,2193.83,backtest
 2025-04-22,CVX,COMPRA,118.919,128.01,15222.2,16:00 cierre,hqdb,,backtest
 2025-04-21,AAPL,COMPRA,0.9038,191.83,173.37,16:00 cierre,canasta,,backtest
@@ -2071,7 +2071,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-04-21,MRK,COMPRA,5.4593,73.68,402.23,16:00 cierre,canasta,,backtest
 2025-04-21,MS,COMPRA,1.7106,101.79,174.11,16:00 cierre,canasta,,backtest
 2025-04-21,MSFT,COMPRA,0.0544,354.27,19.26,16:00 cierre,canasta,,backtest
-2025-04-21,MUFG,VENTA,318.75,11.71,3732.56,16:00 cierre,canasta,-950.434,backtest
+2025-04-21,MUFG,VENTA,318.75,11.71,3732.56,16:00 cierre,canasta,-950.433,backtest
 2025-04-21,NFLX,VENTA,5.0645,98.79,500.33,16:00 cierre,canasta,316.077,backtest
 2025-04-21,NOW,COMPRA,0.2683,151.2,40.56,16:00 cierre,canasta,,backtest
 2025-04-21,NTES,COMPRA,45.063,95.81,4317.56,16:00 cierre,canasta,,backtest
@@ -2081,7 +2081,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-04-21,PEP,VENTA,1.8617,132.01,245.76,16:00 cierre,canasta,-18.0802,backtest
 2025-04-21,PG,VENTA,2.3176,158.87,368.2,16:00 cierre,canasta,71.3647,backtest
 2025-04-21,PLTR,VENTA,3.9355,90.8,357.34,16:00 cierre,canasta,38.5877,backtest
-2025-04-21,PM,VENTA,4.5618,152.68,696.51,16:00 cierre,canasta,139.345,backtest
+2025-04-21,PM,VENTA,4.5618,152.68,696.51,16:00 cierre,canasta,139.346,backtest
 2025-04-21,QCOM,COMPRA,1.924,131.09,252.22,16:00 cierre,canasta,,backtest
 2025-04-21,RTX,VENTA,1.1773,122.64,144.38,16:00 cierre,canasta,-7.15273,backtest
 2025-04-21,T,VENTA,11.9591,24.62,294.4,16:00 cierre,canasta,-0.0841251,backtest
@@ -2104,7 +2104,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-04-09,COP,VENTA,5.0371,86.67,436.59,16:00 cierre,fundamental,-44.889,backtest
 2025-04-09,DE,VENTA,33.0585,444.52,14695.1,16:00 cierre,fundamental,1644.15,backtest
 2025-04-09,ISRG,COMPRA,0.3428,522.95,179.25,16:00 cierre,fundamental,,backtest
-2025-04-09,KLAC,VENTA,7.3297,69.53,509.63,16:00 cierre,fundamental,-30.9366,backtest
+2025-04-09,KLAC,VENTA,7.3297,69.53,509.63,16:00 cierre,fundamental,-30.9369,backtest
 2025-04-09,MCD,VENTA,6.7234,290.97,1956.33,16:00 cierre,fundamental,300.158,backtest
 2025-04-09,MRK,VENTA,183.955,77.52,14260.2,16:00 cierre,fundamental,-3100.56,backtest
 2025-04-09,MUFG,COMPRA,1156.03,11.84,13687.4,16:00 cierre,fundamental,,backtest
@@ -2179,7 +2179,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-03-21,PEP,VENTA,0.3684,135.48,49.91,16:00 cierre,canasta,-2.29943,backtest
 2025-03-21,PG,VENTA,1.0402,158.78,165.17,16:00 cierre,canasta,31.9367,backtest
 2025-03-21,PLTR,COMPRA,2.6341,90.96,239.6,16:00 cierre,canasta,,backtest
-2025-03-21,PM,VENTA,1.5244,142.61,217.39,16:00 cierre,canasta,31.2136,backtest
+2025-03-21,PM,VENTA,1.5244,142.61,217.39,16:00 cierre,canasta,31.214,backtest
 2025-03-21,QCOM,VENTA,0.2364,151,35.7,16:00 cierre,canasta,0.558529,backtest
 2025-03-21,RTX,COMPRA,36.3971,128.72,4684.88,16:00 cierre,canasta,,backtest
 2025-03-21,T,VENTA,13.7055,25,342.6,16:00 cierre,canasta,5.11168,backtest
@@ -2235,7 +2235,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-02-21,GE,COMPRA,0.1072,197.86,21.21,16:00 cierre,canasta,,backtest
 2025-02-21,GS,COMPRA,0.1748,600.68,104.99,16:00 cierre,canasta,,backtest
 2025-02-21,HD,COMPRA,0.9443,365.53,345.16,16:00 cierre,canasta,,backtest
-2025-02-21,HDB,VENTA,170.132,29.37,4997.49,16:00 cierre,canasta,-1.93792,backtest
+2025-02-21,HDB,VENTA,170.132,29.37,4997.49,16:00 cierre,canasta,-1.93757,backtest
 2025-02-21,IBM,VENTA,3.2751,249.74,817.93,16:00 cierre,canasta,201.839,backtest
 2025-02-21,INTU,VENTA,8.4413,554.87,4683.84,16:00 cierre,canasta,-849.744,backtest
 2025-02-21,ISRG,COMPRA,0.2275,591.79,134.63,16:00 cierre,canasta,,backtest
@@ -2256,7 +2256,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-02-21,PEP,COMPRA,34.9491,141.72,4953.05,16:00 cierre,canasta,,backtest
 2025-02-21,PG,VENTA,0.9583,162.15,155.39,16:00 cierre,canasta,32.6517,backtest
 2025-02-21,PLTR,VENTA,13.8765,101.35,1406.39,16:00 cierre,canasta,289.911,backtest
-2025-02-21,PM,VENTA,7.963,144.08,1147.35,16:00 cierre,canasta,174.756,backtest
+2025-02-21,PM,VENTA,7.963,144.08,1147.35,16:00 cierre,canasta,174.758,backtest
 2025-02-21,QCOM,COMPRA,1.5847,158.44,251.08,16:00 cierre,canasta,,backtest
 2025-02-21,T,COMPRA,201.122,24.63,4953.05,16:00 cierre,canasta,,backtest
 2025-02-21,TMUS,VENTA,4.4275,255.16,1129.73,16:00 cierre,canasta,528.409,backtest
@@ -2281,14 +2281,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2025-02-07,KLAC,COMPRA,204.268,73.75,15064.9,16:00 cierre,fundamental,,backtest
 2025-02-07,MCD,COMPRA,0.219,280.11,61.33,16:00 cierre,fundamental,,backtest
 2025-02-07,MRK,COMPRA,25.5641,81.89,2093.57,16:00 cierre,fundamental,,backtest
-2025-02-07,NFLX,VENTA,17.7529,101.39,1800.02,16:00 cierre,fundamental,652.56,backtest
+2025-02-07,NFLX,VENTA,17.7529,101.39,1800.02,16:00 cierre,fundamental,652.559,backtest
 2025-02-07,NVDA,COMPRA,10.8251,129.29,1399.63,16:00 cierre,fundamental,,backtest
 2025-02-07,ORCL,COMPRA,4.262,170.88,728.29,16:00 cierre,fundamental,,backtest
 2025-02-07,PANW,COMPRA,1.9164,193.94,371.66,16:00 cierre,fundamental,,backtest
 2025-02-07,PG,COMPRA,2.5499,160,407.98,16:00 cierre,fundamental,,backtest
 2025-02-07,PLD,VENTA,7.4392,109.79,816.75,16:00 cierre,fundamental,17.3773,backtest
 2025-02-07,PM,VENTA,124.853,134.76,16825.5,16:00 cierre,fundamental,3595.15,backtest
-2025-02-07,QCOM,VENTA,5.7367,160.86,922.8,16:00 cierre,fundamental,41.59,backtest
+2025-02-07,QCOM,VENTA,5.7367,160.86,922.8,16:00 cierre,fundamental,41.5899,backtest
 2025-02-07,TJX,VENTA,0.4367,121.6,53.1,16:00 cierre,fundamental,24.8934,backtest
 2025-02-07,TXN,COMPRA,4.1893,171.88,720.08,16:00 cierre,fundamental,,backtest
 2025-02-03,OSPN,VENTA,1512.61,17.25,26091.5,16:00 cierre,minervini,-1336.36,backtest
@@ -2404,7 +2404,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-12-20,GE,COMPRA,1.1847,166.44,197.18,16:00 cierre,canasta,,backtest
 2024-12-20,GS,COMPRA,0.2544,543.55,138.29,16:00 cierre,canasta,,backtest
 2024-12-20,HD,COMPRA,0.2779,372.46,103.5,16:00 cierre,canasta,,backtest
-2024-12-20,HDB,VENTA,4.2328,31.73,134.33,16:00 cierre,canasta,9.79005,backtest
+2024-12-20,HDB,VENTA,4.2328,31.73,134.33,16:00 cierre,canasta,9.79006,backtest
 2024-12-20,IBM,VENTA,0.4884,211.92,103.51,16:00 cierre,canasta,12.0053,backtest
 2024-12-20,INTU,COMPRA,0.2685,630.28,169.2,16:00 cierre,canasta,,backtest
 2024-12-20,ISRG,COMPRA,0.2815,524.43,147.61,16:00 cierre,canasta,,backtest
@@ -2434,7 +2434,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-12-20,VZ,VENTA,129.828,35.03,4547.48,16:00 cierre,canasta,-292.299,backtest
 2024-12-20,WFC,COMPRA,3.0865,67.33,207.81,16:00 cierre,canasta,,backtest
 2024-12-20,WMT,VENTA,3.3621,90.61,304.63,16:00 cierre,canasta,178.729,backtest
-2024-12-19,AAPL,VENTA,123.686,247.8,30649.7,16:00 cierre,claude,2879.14,backtest
+2024-12-19,AAPL,VENTA,123.686,247.8,30649.7,16:00 cierre,claude,2879.15,backtest
 2024-12-19,ADP,COMPRA,0.0327,277.09,9.06,16:00 cierre,claude,,backtest
 2024-12-19,APO,COMPRA,167.666,164.41,27565.9,16:00 cierre,claude,,backtest
 2024-12-19,FISV,COMPRA,6.1334,202.26,1240.54,16:00 cierre,claude,,backtest
@@ -2468,13 +2468,13 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-12-05,MCD,COMPRA,3.4894,285.03,994.58,16:00 cierre,fundamental,,backtest
 2024-12-05,MRK,COMPRA,158.391,96.39,15267.1,16:00 cierre,fundamental,,backtest
 2024-12-05,MUFG,VENTA,1400.81,11.85,16596.2,16:00 cierre,fundamental,5645.51,backtest
-2024-12-05,NFLX,VENTA,36.7193,91.79,3370.35,16:00 cierre,fundamental,997.22,backtest
+2024-12-05,NFLX,VENTA,36.7193,91.79,3370.35,16:00 cierre,fundamental,997.219,backtest
 2024-12-05,NVDA,VENTA,6.3799,144.45,921.58,16:00 cierre,fundamental,574.238,backtest
 2024-12-05,ORCL,VENTA,2.115,181.97,384.86,16:00 cierre,fundamental,148.169,backtest
 2024-12-05,PANW,VENTA,8.588,201.51,1730.62,16:00 cierre,fundamental,279.454,backtest
 2024-12-05,PG,COMPRA,0.9985,166.66,166.41,16:00 cierre,fundamental,,backtest
 2024-12-05,PLD,COMPRA,16.5951,105.54,1751.42,16:00 cierre,fundamental,,backtest
-2024-12-05,PM,VENTA,5.0143,122.28,613.15,16:00 cierre,fundamental,81.8081,backtest
+2024-12-05,PM,VENTA,5.0143,122.28,613.15,16:00 cierre,fundamental,81.8082,backtest
 2024-12-05,QCOM,COMPRA,99.3889,153.61,15267.1,16:00 cierre,fundamental,,backtest
 2024-12-05,TJX,VENTA,6.4167,122.8,787.97,16:00 cierre,fundamental,373.474,backtest
 2024-12-05,TXN,COMPRA,8.2592,182.94,1510.91,16:00 cierre,fundamental,,backtest
@@ -2484,7 +2484,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-11-21,ABBV,COMPRA,3.253,161.11,524.08,16:00 cierre,canasta,,backtest
 2024-11-21,ABT,COMPRA,0.3941,112.29,44.25,16:00 cierre,canasta,,backtest
 2024-11-21,ADBE,VENTA,0.276,504.44,139.22,16:00 cierre,canasta,23.2857,backtest
-2024-11-21,AIFU,VENTA,7.9171,500,3958.54,16:00 cierre,canasta,-3101.92,backtest
+2024-11-21,AIFU,VENTA,7.9171,500,3958.55,16:00 cierre,canasta,-3101.92,backtest
 2024-11-21,AMD,COMPRA,4.1397,137.49,569.17,16:00 cierre,canasta,,backtest
 2024-11-21,AMZN,VENTA,1.1755,198.38,233.19,16:00 cierre,canasta,85.3866,backtest
 2024-11-21,AVGO,COMPRA,1.7396,160.85,279.82,16:00 cierre,canasta,,backtest
@@ -2502,11 +2502,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-11-21,DIS,COMPRA,43.5105,111.24,4840.17,16:00 cierre,canasta,,backtest
 2024-11-21,GE,COMPRA,0.5733,176.65,101.28,16:00 cierre,canasta,,backtest
 2024-11-21,GOOG,VENTA,29.1958,167.93,4902.92,16:00 cierre,canasta,1685.38,backtest
-2024-11-21,GOOGL,VENTA,29.5209,166.33,4910.29,16:00 cierre,canasta,1673.45,backtest
+2024-11-21,GOOGL,VENTA,29.5209,166.33,4910.3,16:00 cierre,canasta,1673.45,backtest
 2024-11-21,GS,COMPRA,8.4983,569.55,4840.17,16:00 cierre,canasta,,backtest
 2024-11-21,HD,VENTA,0.0472,387.35,18.27,16:00 cierre,canasta,7.67657,backtest
 2024-11-21,HDB,COMPRA,3.9052,31.4,122.62,16:00 cierre,canasta,,backtest
-2024-11-21,HL,VENTA,686.601,5.67,3893.69,16:00 cierre,canasta,4.82493,backtest
+2024-11-21,HL,VENTA,686.601,5.67,3893.69,16:00 cierre,canasta,4.82503,backtest
 2024-11-21,IBM,VENTA,0.2468,211.01,52.08,16:00 cierre,canasta,5.84196,backtest
 2024-11-21,INTU,COMPRA,7.2799,664.87,4840.17,16:00 cierre,canasta,,backtest
 2024-11-21,ISRG,VENTA,0.5258,550.62,289.54,16:00 cierre,canasta,20.4997,backtest
@@ -2610,7 +2610,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-10-24,PDD,COMPRA,2.6167,121.38,317.62,16:00 cierre,canasta,,backtest
 2024-10-24,PEP,VENTA,0.2879,157.61,45.37,16:00 cierre,canasta,9.22228,backtest
 2024-10-24,PG,COMPRA,0.5895,160.59,94.66,16:00 cierre,canasta,,backtest
-2024-10-24,PM,COMPRA,38.8887,122.57,4766.47,16:00 cierre,canasta,,backtest
+2024-10-24,PM,COMPRA,38.8888,122.57,4766.47,16:00 cierre,canasta,,backtest
 2024-10-24,QCOM,VENTA,28.8314,160.16,4617.54,16:00 cierre,canasta,987.072,backtest
 2024-10-24,TMO,COMPRA,0.9005,553.09,498.08,16:00 cierre,canasta,,backtest
 2024-10-24,TMUS,VENTA,3.0527,223.94,683.61,16:00 cierre,canasta,296.221,backtest
@@ -2623,7 +2623,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-10-22,SPY,COMPRA,95.4928,568.31,54269.4,16:00 cierre,minervini,,backtest
 2024-10-21,AXON,VENTA,34.3542,442.63,15206.2,intradía,minervini,2534.31,backtest
 2024-10-21,SPY,VENTA,0.1187,568.61,67.5,16:00 cierre,minervini,4.09247,backtest
-2024-10-21,AAPL,VENTA,0.6263,234.34,146.76,16:00 cierre,claude,6.23415,backtest
+2024-10-21,AAPL,VENTA,0.6263,234.34,146.76,16:00 cierre,claude,6.23417,backtest
 2024-10-21,ADP,VENTA,2.0774,275.26,571.83,16:00 cierre,claude,28.4921,backtest
 2024-10-21,ANET,COMPRA,266.859,101.5,27086.8,16:00 cierre,claude,,backtest
 2024-10-21,BSX,VENTA,313.156,88.05,27573.4,16:00 cierre,claude,6858.39,backtest
@@ -2654,9 +2654,9 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-10-07,JNJ,COMPRA,9.8716,150.38,1484.48,16:00 cierre,fundamental,,backtest
 2024-10-07,MCD,COMPRA,0.2586,284.63,73.62,16:00 cierre,fundamental,,backtest
 2024-10-07,MUFG,COMPRA,7.9784,10.17,81.14,16:00 cierre,fundamental,,backtest
-2024-10-07,NFLX,VENTA,3.3639,70.19,236.12,16:00 cierre,fundamental,18.6963,backtest
+2024-10-07,NFLX,VENTA,3.3639,70.19,236.12,16:00 cierre,fundamental,18.6962,backtest
 2024-10-07,NVDA,VENTA,16.097,127.17,2047.13,16:00 cierre,fundamental,1170.69,backtest
-2024-10-07,ORCL,VENTA,16.8222,165.7,2787.46,16:00 cierre,fundamental,904.804,backtest
+2024-10-07,ORCL,VENTA,16.8222,165.7,2787.46,16:00 cierre,fundamental,904.805,backtest
 2024-10-07,PANW,COMPRA,84.3499,168.97,14252.6,16:00 cierre,fundamental,,backtest
 2024-10-07,PG,COMPRA,11.7354,157.3,1846,16:00 cierre,fundamental,,backtest
 2024-10-07,PLD,COMPRA,13.9449,111.3,1552.04,16:00 cierre,fundamental,,backtest
@@ -2673,7 +2673,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-09-26,AIFU,COMPRA,1.0201,496,505.98,16:00 cierre,canasta,,backtest
 2024-09-26,AMD,VENTA,2.7195,167.49,455.48,16:00 cierre,canasta,152.701,backtest
 2024-09-26,AMZN,VENTA,1.7847,191.16,341.16,16:00 cierre,canasta,120.082,backtest
-2024-09-26,ASML,VENTA,5.2072,837.28,4359.94,16:00 cierre,canasta,-823.348,backtest
+2024-09-26,ASML,VENTA,5.2072,837.28,4359.94,16:00 cierre,canasta,-823.258,backtest
 2024-09-26,AVGO,VENTA,2.222,174.74,388.26,16:00 cierre,canasta,274.052,backtest
 2024-09-26,AXP,COMPRA,0.0187,261.65,4.9,16:00 cierre,canasta,,backtest
 2024-09-26,BABA,COMPRA,46.324,102.38,4742.8,16:00 cierre,canasta,,backtest
@@ -2760,8 +2760,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-08-28,GOOG,COMPRA,1.4946,163.01,243.64,16:00 cierre,canasta,,backtest
 2024-08-28,GOOGL,COMPRA,1.5295,161.38,246.82,16:00 cierre,canasta,,backtest
 2024-08-28,HD,VENTA,0.1089,349.59,38.08,16:00 cierre,canasta,13.5993,backtest
-2024-08-28,HDB,VENTA,3.291,30.05,98.9,16:00 cierre,canasta,2.48077,backtest
-2024-08-28,HL,VENTA,23.8718,5.94,141.68,16:00 cierre,canasta,7.6427,backtest
+2024-08-28,HDB,VENTA,3.291,30.05,98.9,16:00 cierre,canasta,2.48078,backtest
+2024-08-28,HL,VENTA,23.8718,5.94,141.68,16:00 cierre,canasta,7.64271,backtest
 2024-08-28,IBM,COMPRA,24.3141,186.82,4542.48,16:00 cierre,canasta,,backtest
 2024-08-28,ISRG,COMPRA,9.4201,482.21,4542.48,16:00 cierre,canasta,,backtest
 2024-08-28,JNJ,VENTA,1.243,154.52,192.07,16:00 cierre,canasta,31.4992,backtest
@@ -2807,7 +2807,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-08-21,TXN,VENTA,3.4098,196.22,669.08,16:00 cierre,claude,45.2801,backtest
 2024-08-08,NVDA,COMPRA,126.352,104.51,13205.4,16:00 cierre,hqdb,,backtest
 2024-08-07,AAPL,VENTA,4.637,207.68,963.02,16:00 cierre,fundamental,260.014,backtest
-2024-08-07,ADBE,VENTA,2.9106,513.62,1494.97,16:00 cierre,fundamental,403.538,backtest
+2024-08-07,ADBE,VENTA,2.9106,513.62,1494.97,16:00 cierre,fundamental,403.537,backtest
 2024-08-07,ADP,VENTA,2.4661,243.75,601.13,16:00 cierre,fundamental,134.371,backtest
 2024-08-07,AMAT,COMPRA,14.1947,175.1,2485.49,16:00 cierre,fundamental,,backtest
 2024-08-07,ANET,VENTA,10.7301,79.33,851.25,16:00 cierre,fundamental,137.623,backtest
@@ -2822,12 +2822,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-08-07,MUFG,COMPRA,167.722,9.06,1519.29,16:00 cierre,fundamental,,backtest
 2024-08-07,NFLX,COMPRA,12.2547,61.15,749.35,16:00 cierre,fundamental,,backtest
 2024-08-07,NVDA,COMPRA,23.6387,98.48,2327.93,16:00 cierre,fundamental,,backtest
-2024-08-07,ORCL,VENTA,2.0431,122.74,250.76,16:00 cierre,fundamental,22.1193,backtest
+2024-08-07,ORCL,VENTA,2.0431,122.74,250.76,16:00 cierre,fundamental,22.1194,backtest
 2024-08-07,PANW,VENTA,85.0993,152.1,12944,16:00 cierre,fundamental,351.884,backtest
 2024-08-07,PG,VENTA,1.0129,160.03,162.1,16:00 cierre,fundamental,43.1221,backtest
 2024-08-07,PLD,VENTA,11.2872,110.61,1248.53,16:00 cierre,fundamental,37.7798,backtest
 2024-08-07,PM,COMPRA,119.484,105.64,12621.9,16:00 cierre,fundamental,,backtest
-2024-08-07,TJX,VENTA,0.8375,104.57,87.58,16:00 cierre,fundamental,36.5715,backtest
+2024-08-07,TJX,VENTA,0.8375,104.57,87.58,16:00 cierre,fundamental,36.5714,backtest
 2024-08-07,TXN,COMPRA,4.2355,173.34,734.17,16:00 cierre,fundamental,,backtest
 2024-08-01,LMB,VENTA,430.014,59.55,25607.3,16:00 cierre,minervini,-85.9984,backtest
 2024-08-01,SPY,COMPRA,95.2392,527.42,50230.9,16:00 cierre,minervini,,backtest
@@ -2887,7 +2887,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-07-30,SPY,COMPRA,93.7166,526.44,49336,16:00 cierre,minervini,,backtest
 2024-07-26,SKYW,VENTA,308.041,76.35,23519.8,intradía,minervini,-1771.23,backtest
 2024-07-26,SPY,COMPRA,98.0969,528.81,51874.4,16:00 cierre,minervini,,backtest
-2024-07-23,ADP,VENTA,107.435,233.81,25119.6,16:00 cierre,claude,-233.006,backtest
+2024-07-23,ADP,VENTA,107.435,233.81,25119.7,16:00 cierre,claude,-233.006,backtest
 2024-07-23,AMAT,COMPRA,6.5023,215.45,1400.95,16:00 cierre,claude,,backtest
 2024-07-23,ANET,COMPRA,286.203,86.66,24803,16:00 cierre,claude,,backtest
 2024-07-23,BSX,VENTA,7.1533,78.59,562.18,16:00 cierre,claude,91.5133,backtest
@@ -2912,7 +2912,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-07-02,AMD,COMPRA,0.6818,164.31,112.03,16:00 cierre,canasta,,backtest
 2024-07-02,AMZN,VENTA,2.0004,200,400.09,16:00 cierre,canasta,171.27,backtest
 2024-07-02,ARM,COMPRA,27.6319,163.46,4516.7,16:00 cierre,canasta,,backtest
-2024-07-02,ASML,VENTA,0.2354,1027.36,241.83,16:00 cierre,canasta,3.5148,backtest
+2024-07-02,ASML,VENTA,0.2354,1027.36,241.83,16:00 cierre,canasta,3.51967,backtest
 2024-07-02,AVGO,VENTA,6.1573,162.09,998.06,16:00 cierre,canasta,716.259,backtest
 2024-07-02,AXP,VENTA,19.0245,229.57,4367.46,16:00 cierre,canasta,509.64,backtest
 2024-07-02,BAC,VENTA,0.2692,38.64,10.4,16:00 cierre,canasta,3.14696,backtest
@@ -2962,7 +2962,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-06-21,AMAT,COMPRA,108.618,230.91,25081.2,16:00 cierre,claude,,backtest
 2024-06-21,BSX,VENTA,7.0043,77.71,544.3,16:00 cierre,claude,83.4434,backtest
 2024-06-21,CI,VENTA,78.3506,323.08,25313.5,16:00 cierre,claude,370.697,backtest
-2024-06-21,COP,VENTA,223.717,103.14,23073.2,16:00 cierre,claude,-1878.67,backtest
+2024-06-21,COP,VENTA,223.717,103.14,23073.2,16:00 cierre,claude,-1878.66,backtest
 2024-06-21,COST,VENTA,1.6561,813.79,1347.7,16:00 cierre,claude,75.2679,backtest
 2024-06-21,ISRG,VENTA,4.0715,432.56,1761.16,16:00 cierre,claude,259.069,backtest
 2024-06-21,KKR,VENTA,238.062,107.07,25488.6,16:00 cierre,claude,1736.75,backtest
@@ -3013,7 +3013,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-06-03,AMD,VENTA,1.9443,163.55,317.99,16:00 cierre,canasta,113.337,backtest
 2024-06-03,AMGN,VENTA,15.0687,285.79,4306.5,16:00 cierre,canasta,-23.4756,backtest
 2024-06-03,AMZN,COMPRA,1.3308,178.34,237.34,16:00 cierre,canasta,,backtest
-2024-06-03,ASML,VENTA,0.2665,946.56,252.29,16:00 cierre,canasta,-17.554,backtest
+2024-06-03,ASML,VENTA,0.2665,946.56,252.29,16:00 cierre,canasta,-17.5485,backtest
 2024-06-03,AVGO,VENTA,0.7295,128.87,94.01,16:00 cierre,canasta,60.6265,backtest
 2024-06-03,AXP,VENTA,0.2617,230.46,60.3,16:00 cierre,canasta,7.2435,backtest
 2024-06-03,BAC,VENTA,6.7176,37.42,251.37,16:00 cierre,canasta,70.3335,backtest
@@ -3069,7 +3069,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-05-21,ADP,COMPRA,105.723,236.02,24952.8,16:00 cierre,claude,,backtest
 2024-05-21,BSX,VENTA,8.0575,75.67,609.71,16:00 cierre,claude,79.553,backtest
 2024-05-21,CI,COMPRA,78.3506,318.35,24942.8,16:00 cierre,claude,,backtest
-2024-05-21,CMG,VENTA,398.34,63.46,25277,16:00 cierre,claude,2300.41,backtest
+2024-05-21,CMG,VENTA,398.34,63.46,25277,16:00 cierre,claude,2300.42,backtest
 2024-05-21,COP,COMPRA,223.717,111.54,24952.8,16:00 cierre,claude,,backtest
 2024-05-21,COST,COMPRA,32.4762,768.34,24952.8,16:00 cierre,claude,,backtest
 2024-05-21,CP,VENTA,271.175,79.6,21584.3,16:00 cierre,claude,-1383.49,backtest
@@ -3143,8 +3143,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-05-03,VZ,VENTA,124.872,33.05,4126.94,16:00 cierre,canasta,-271.464,backtest
 2024-05-03,WFC,VENTA,4.6749,56.29,263.15,16:00 cierre,canasta,94.2452,backtest
 2024-05-03,WMT,VENTA,1.1381,58.26,66.31,16:00 cierre,canasta,23.6837,backtest
-2024-04-22,ADP,VENTA,105.232,230.56,24262.5,16:00 cierre,claude,-260.287,backtest
-2024-04-22,ANET,VENTA,322.03,61.37,19762.2,16:00 cierre,claude,-4759.6,backtest
+2024-04-22,ADP,VENTA,105.232,230.56,24262.6,16:00 cierre,claude,-260.297,backtest
+2024-04-22,ANET,VENTA,322.03,61.37,19762.2,16:00 cierre,claude,-4759.61,backtest
 2024-04-22,BSX,VENTA,25.1595,68.02,1711.35,16:00 cierre,claude,55.9337,backtest
 2024-04-22,CMG,COMPRA,398.34,57.69,22978.2,16:00 cierre,claude,,backtest
 2024-04-22,COST,VENTA,34.4804,685.25,23627.6,16:00 cierre,claude,5257.16,backtest
@@ -3152,7 +3152,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-04-22,FISV,COMPRA,154.362,148.8,22969,16:00 cierre,claude,,backtest
 2024-04-22,GE,COMPRA,155.26,148,22978.2,16:00 cierre,claude,,backtest
 2024-04-22,ISRG,COMPRA,62.2834,368.93,22978.2,16:00 cierre,claude,,backtest
-2024-04-22,JPM,VENTA,130.48,179.87,23469.9,16:00 cierre,claude,-1053.16,backtest
+2024-04-22,JPM,VENTA,130.48,179.87,23469.9,16:00 cierre,claude,-1053.17,backtest
 2024-04-22,KKR,COMPRA,1.9986,92.79,185.44,16:00 cierre,claude,,backtest
 2024-04-22,LRCX,COMPRA,270.497,84.95,22978.2,16:00 cierre,claude,,backtest
 2024-04-22,MRK,VENTA,18.8807,116.68,2202.98,16:00 cierre,claude,136.608,backtest
@@ -3184,14 +3184,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-04-08,MRK,COMPRA,2.9342,116.33,341.33,16:00 cierre,fundamental,,backtest
 2024-04-08,MUFG,VENTA,86.9934,9.85,856.84,16:00 cierre,fundamental,192.694,backtest
 2024-04-08,NVDA,VENTA,33.2315,86.75,2882.72,16:00 cierre,fundamental,1404.57,backtest
-2024-04-08,ORCL,VENTA,4.4755,120.5,539.28,16:00 cierre,fundamental,39.8066,backtest
+2024-04-08,ORCL,VENTA,4.4755,120.5,539.28,16:00 cierre,fundamental,39.8068,backtest
 2024-04-08,PFE,VENTA,512.848,22.22,11396.5,16:00 cierre,fundamental,-4098.45,backtest
 2024-04-08,PG,COMPRA,4.1556,145.06,602.79,16:00 cierre,fundamental,,backtest
 2024-04-08,PLD,COMPRA,6.016,115.16,692.83,16:00 cierre,fundamental,,backtest
 2024-04-08,PM,COMPRA,149.64,81.38,12177.2,16:00 cierre,fundamental,,backtest
 2024-04-08,TJX,COMPRA,4.8663,92.88,451.99,16:00 cierre,fundamental,,backtest
 2024-04-08,TXN,VENTA,2.7918,157.41,439.47,16:00 cierre,fundamental,124.307,backtest
-2024-04-08,VZ,VENTA,343.05,34.9,11971.7,16:00 cierre,fundamental,-3.32932,backtest
+2024-04-08,VZ,VENTA,343.05,34.9,11971.7,16:00 cierre,fundamental,-3.32944,backtest
 2024-04-05,AAPL,VENTA,0.3547,167.62,59.46,16:00 cierre,canasta,20.4707,backtest
 2024-04-05,ABBV,COMPRA,1.3896,155.33,215.85,16:00 cierre,canasta,,backtest
 2024-04-05,ABT,COMPRA,2.9828,104.91,312.91,16:00 cierre,canasta,,backtest
@@ -3248,7 +3248,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-04-04,META,COMPRA,48.6881,511.67,24912.3,intradía,minervini,,backtest
 2024-04-04,SPY,VENTA,100.865,496.74,50103.4,16:00 cierre,minervini,-27.4206,backtest
 2024-04-01,ADBE,COMPRA,25.7743,502.09,12941,16:00 cierre,hqdb,,backtest
-2024-03-21,AAPL,VENTA,129.001,169.39,21851.9,16:00 cierre,claude,-1396.67,backtest
+2024-03-21,AAPL,VENTA,129.001,169.39,21851.9,16:00 cierre,claude,-1396.68,backtest
 2024-03-21,ADP,COMPRA,105.232,233.03,24522.6,16:00 cierre,claude,,backtest
 2024-03-21,ANET,COMPRA,322.03,76.15,24522.6,16:00 cierre,claude,,backtest
 2024-03-21,BSX,COMPRA,9.3908,67.56,634.45,16:00 cierre,claude,,backtest
@@ -3261,8 +3261,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-03-21,MSFT,VENTA,0.7072,420.36,297.3,16:00 cierre,claude,18.8249,backtest
 2024-03-21,NFLX,COMPRA,393.805,62.27,24522.6,16:00 cierre,claude,,backtest
 2024-03-21,NOW,VENTA,155.415,154.64,24032.7,16:00 cierre,claude,785.16,backtest
-2024-03-21,NVDA,VENTA,76.7195,91.03,6983.74,16:00 cierre,claude,1830.55,backtest
-2024-03-21,QCOM,VENTA,162.838,161.28,26262.3,16:00 cierre,claude,3014.28,backtest
+2024-03-21,NVDA,VENTA,76.7195,91.03,6983.74,16:00 cierre,claude,1830.56,backtest
+2024-03-21,QCOM,VENTA,162.838,161.28,26262.3,16:00 cierre,claude,3014.29,backtest
 2024-03-14,GBX,VENTA,525.824,44.76,23534.5,16:00 cierre,minervini,-385.419,backtest
 2024-03-14,SPY,COMPRA,100.865,497.01,50131.2,16:00 cierre,minervini,,backtest
 2024-03-07,AAPL,COMPRA,3.7432,167.05,625.3,16:00 cierre,canasta,,backtest
@@ -3273,7 +3273,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-03-07,AMD,VENTA,3.9793,211.38,841.14,16:00 cierre,canasta,506.666,backtest
 2024-03-07,AMGN,VENTA,15.7676,251.87,3971.45,16:00 cierre,canasta,-454.752,backtest
 2024-03-07,AMZN,COMPRA,0.0686,176.82,12.12,16:00 cierre,canasta,,backtest
-2024-03-07,ASML,COMPRA,4.3354,1024.73,4442.68,16:00 cierre,canasta,,backtest
+2024-03-07,ASML,COMPRA,4.3355,1024.73,4442.68,16:00 cierre,canasta,,backtest
 2024-03-07,AVGO,VENTA,2.4892,136.58,339.97,16:00 cierre,canasta,240.008,backtest
 2024-03-07,AXP,VENTA,0.5692,216.69,123.33,16:00 cierre,canasta,7.91679,backtest
 2024-03-07,BAC,VENTA,5.3273,33.43,178.1,16:00 cierre,canasta,34.5211,backtest
@@ -3362,7 +3362,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-02-07,GOOG,COMPRA,0.1456,145.19,21.15,16:00 cierre,canasta,,backtest
 2024-02-07,GOOGL,COMPRA,0.0417,144.06,6,16:00 cierre,canasta,,backtest
 2024-02-07,HD,VENTA,0.1679,335.86,56.38,16:00 cierre,canasta,20.7896,backtest
-2024-02-07,HDB,VENTA,130.536,27.16,3545.08,16:00 cierre,canasta,-789.007,backtest
+2024-02-07,HDB,VENTA,130.536,27.16,3545.08,16:00 cierre,canasta,-789.008,backtest
 2024-02-07,IBM,COMPRA,25.3966,168.25,4272.95,16:00 cierre,canasta,,backtest
 2024-02-07,INTC,COMPRA,13.7704,42.34,583.02,16:00 cierre,canasta,,backtest
 2024-02-07,INTU,VENTA,0.1895,627.27,118.84,16:00 cierre,canasta,26.5229,backtest
@@ -3415,12 +3415,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2024-02-06,PFE,COMPRA,58.7931,22.99,1351.72,16:00 cierre,fundamental,,backtest
 2024-02-06,PG,VENTA,0.4529,147.77,66.93,16:00 cierre,fundamental,14.3797,backtest
 2024-02-06,PLD,VENTA,2.1226,118.24,250.98,16:00 cierre,fundamental,21.4458,backtest
-2024-02-06,TJX,VENTA,2.282,93.4,213.14,16:00 cierre,fundamental,76.9722,backtest
+2024-02-06,TJX,VENTA,2.282,93.4,213.14,16:00 cierre,fundamental,76.9721,backtest
 2024-02-06,TXN,COMPRA,5.0839,147.11,747.91,16:00 cierre,fundamental,,backtest
 2024-02-06,VZ,VENTA,1.2589,34.37,43.27,16:00 cierre,fundamental,-0.679435,backtest
 2024-01-29,DECK,VENTA,98.0983,128.44,12599.4,intradía,minervini,2100.29,backtest
 2024-01-24,NVDA,VENTA,431.696,60.25,26009,intradía,minervini,4335.52,backtest
-2024-01-22,AAPL,VENTA,114.568,191.41,21929.4,16:00 cierre,claude,-344.869,backtest
+2024-01-22,AAPL,VENTA,114.568,191.41,21929.4,16:00 cierre,claude,-344.867,backtest
 2024-01-22,ADBE,COMPRA,1.2261,603.59,740.09,16:00 cierre,claude,,backtest
 2024-01-22,AMGN,VENTA,6.4632,284.09,1836.09,16:00 cierre,claude,265.064,backtest
 2024-01-22,ANET,COMPRA,344.722,66.65,22975.7,16:00 cierre,claude,,backtest
@@ -3569,7 +3569,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-12-08,WFC,VENTA,6.9194,42.99,297.47,16:00 cierre,canasta,50.3241,backtest
 2023-12-08,WMT,COMPRA,10.5281,48.81,513.89,16:00 cierre,canasta,,backtest
 2023-12-05,AAPL,VENTA,3.9857,190.95,761.05,16:00 cierre,fundamental,182.376,backtest
-2023-12-05,ADBE,VENTA,2.2904,602.22,1379.35,16:00 cierre,fundamental,664.382,backtest
+2023-12-05,ADBE,VENTA,2.2904,602.22,1379.35,16:00 cierre,fundamental,664.381,backtest
 2023-12-05,ADP,COMPRA,4.0916,214.21,876.47,16:00 cierre,fundamental,,backtest
 2023-12-05,AMAT,VENTA,1.2284,142.86,175.48,16:00 cierre,fundamental,17.4067,backtest
 2023-12-05,BABA,COMPRA,26.2096,68.11,1785.23,16:00 cierre,fundamental,,backtest
@@ -3583,7 +3583,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-12-05,MRK,COMPRA,1.0368,96.33,99.87,16:00 cierre,fundamental,,backtest
 2023-12-05,MUFG,COMPRA,41.0929,8,328.93,16:00 cierre,fundamental,,backtest
 2023-12-05,NVDA,VENTA,1.6394,46.36,76,16:00 cierre,fundamental,3.07581,backtest
-2023-12-05,ORCL,VENTA,2.4741,110.55,273.52,16:00 cierre,fundamental,-2.59004,backtest
+2023-12-05,ORCL,VENTA,2.4741,110.55,273.52,16:00 cierre,fundamental,-2.58989,backtest
 2023-12-05,PFE,COMPRA,67.5813,23.96,1619.24,16:00 cierre,fundamental,,backtest
 2023-12-05,PG,COMPRA,0.6096,135.57,82.64,16:00 cierre,fundamental,,backtest
 2023-12-05,PLD,VENTA,5.2476,106.82,560.57,16:00 cierre,fundamental,-6.90831,backtest
@@ -3634,7 +3634,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-11-09,GOOGL,COMPRA,1.7044,128.91,219.72,16:00 cierre,canasta,,backtest
 2023-11-09,HD,COMPRA,0.1892,264.79,50.11,16:00 cierre,canasta,,backtest
 2023-11-09,HDB,COMPRA,5.5372,27.42,151.84,16:00 cierre,canasta,,backtest
-2023-11-09,HL,VENTA,1036.1,3.85,3993.08,16:00 cierre,canasta,-486.632,backtest
+2023-11-09,HL,VENTA,1036.1,3.85,3993.08,16:00 cierre,canasta,-486.631,backtest
 2023-11-09,INTC,VENTA,3.3811,37.3,126.12,16:00 cierre,canasta,10.1289,backtest
 2023-11-09,INTU,COMPRA,0.366,501.06,183.39,16:00 cierre,canasta,,backtest
 2023-11-09,JNJ,COMPRA,1.4691,134.7,197.89,16:00 cierre,canasta,,backtest
@@ -3670,7 +3670,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-11-01,SPY,COMPRA,383.88,406.29,155967,16:00 cierre,minervini,,backtest
 2023-10-27,TSLA,COMPRA,56.6235,207.3,11738,16:00 cierre,hqdb,,backtest
 2023-10-25,SPY,VENTA,388.744,401.38,156033,16:00 cierre,minervini,-4582.14,backtest
-2023-10-19,AAPL,VENTA,123.067,172.99,21289,16:00 cierre,claude,56.6495,backtest
+2023-10-19,AAPL,VENTA,123.067,172.99,21289,16:00 cierre,claude,56.6518,backtest
 2023-10-19,ADBE,VENTA,1.4932,555.74,829.84,16:00 cierre,claude,53.023,backtest
 2023-10-19,ADP,VENTA,1.0084,227.64,229.56,16:00 cierre,claude,2.05737,backtest
 2023-10-19,COP,VENTA,9.2548,114.92,1063.6,16:00 cierre,claude,48.9008,backtest
@@ -3752,14 +3752,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-10-05,LRCX,VENTA,163.097,60.95,9939.98,16:00 cierre,fundamental,273.209,backtest
 2023-10-05,MCD,COMPRA,3.401,232.99,792.4,16:00 cierre,fundamental,,backtest
 2023-10-05,MRK,VENTA,4.9946,93.94,469.21,16:00 cierre,fundamental,-21.23,backtest
-2023-10-05,MUFG,VENTA,147.081,7.98,1173.12,16:00 cierre,fundamental,52.4445,backtest
+2023-10-05,MUFG,VENTA,147.081,7.98,1173.12,16:00 cierre,fundamental,52.4444,backtest
 2023-10-05,NVDA,COMPRA,236.319,44.48,10512.4,16:00 cierre,fundamental,,backtest
 2023-10-05,ORCL,COMPRA,0.85,104.21,88.58,16:00 cierre,fundamental,,backtest
 2023-10-05,PFE,COMPRA,1.28,27.2,34.82,16:00 cierre,fundamental,,backtest
 2023-10-05,PG,COMPRA,2.0973,132.01,276.86,16:00 cierre,fundamental,,backtest
 2023-10-05,PLD,COMPRA,6.6842,98.16,656.13,16:00 cierre,fundamental,,backtest
-2023-10-05,PM,VENTA,2.5395,80.62,204.74,16:00 cierre,fundamental,23.6544,backtest
-2023-10-05,TJX,VENTA,10.6949,84.17,900.24,16:00 cierre,fundamental,269.8,backtest
+2023-10-05,PM,VENTA,2.5395,80.62,204.74,16:00 cierre,fundamental,23.6545,backtest
+2023-10-05,TJX,VENTA,10.6949,84.17,900.24,16:00 cierre,fundamental,269.799,backtest
 2023-10-05,TXN,COMPRA,1.8253,141.66,258.57,16:00 cierre,fundamental,,backtest
 2023-10-05,VZ,VENTA,16.1276,25.62,413.22,16:00 cierre,fundamental,-149.821,backtest
 2023-10-04,SPY,COMPRA,96.93,408.21,39568,16:00 cierre,minervini,,backtest
@@ -3790,7 +3790,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-09-14,AIFU,VENTA,0.1803,2952,532.11,16:00 cierre,canasta,-1.40551,backtest
 2023-09-14,AMD,COMPRA,0.9782,106.63,104.3,16:00 cierre,canasta,,backtest
 2023-09-14,AMZN,VENTA,1.2988,144.72,187.96,16:00 cierre,canasta,47.3773,backtest
-2023-09-14,ASML,VENTA,6.0532,605.83,3667.23,16:00 cierre,canasta,-95.2786,backtest
+2023-09-14,ASML,VENTA,6.0532,605.83,3667.24,16:00 cierre,canasta,-95.2786,backtest
 2023-09-14,AVGO,VENTA,1.1041,83.77,92.48,16:00 cierre,canasta,49.5256,backtest
 2023-09-14,BA,VENTA,16.5773,209.05,3465.48,16:00 cierre,canasta,-346.453,backtest
 2023-09-14,BABA,COMPRA,1.5975,82.81,132.29,16:00 cierre,canasta,,backtest
@@ -3805,7 +3805,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-09-14,GOOG,VENTA,1.5069,137.58,207.32,16:00 cierre,canasta,69.6093,backtest
 2023-09-14,GOOGL,VENTA,1.4195,136.69,194.03,16:00 cierre,canasta,64.839,backtest
 2023-09-14,HD,COMPRA,0.3272,303.21,99.21,16:00 cierre,canasta,,backtest
-2023-09-14,HDB,VENTA,2.2678,32.32,73.29,16:00 cierre,canasta,-3.61082,backtest
+2023-09-14,HDB,VENTA,2.2678,32.32,73.29,16:00 cierre,canasta,-3.61083,backtest
 2023-09-14,HL,COMPRA,102.108,4.03,411.68,16:00 cierre,canasta,,backtest
 2023-09-14,INTC,VENTA,13.1454,38.03,499.97,16:00 cierre,canasta,49.2289,backtest
 2023-09-14,INTU,VENTA,0.592,532.33,315.15,16:00 cierre,canasta,27.0742,backtest
@@ -3912,7 +3912,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-08-09,SPY,VENTA,93.6202,426.98,39973.8,16:00 cierre,minervini,3049.95,backtest
 2023-08-09,WFRD,COMPRA,246.983,82.8,20451,intradía,minervini,,backtest
 2023-08-07,AAPL,COMPRA,3.529,176.09,621.42,16:00 cierre,fundamental,,backtest
-2023-08-07,ADBE,VENTA,3.3304,529.73,1764.2,16:00 cierre,fundamental,724.637,backtest
+2023-08-07,ADBE,VENTA,3.3304,529.73,1764.2,16:00 cierre,fundamental,724.635,backtest
 2023-08-07,ADP,VENTA,4.9063,230.87,1132.74,16:00 cierre,fundamental,231.478,backtest
 2023-08-07,AMAT,VENTA,4.7629,146.36,697.09,16:00 cierre,fundamental,84.6383,backtest
 2023-08-07,BAC,VENTA,12.2502,29.23,358.02,16:00 cierre,fundamental,-25.199,backtest
@@ -3931,8 +3931,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-08-07,PFE,COMPRA,42.4759,29,1231.66,16:00 cierre,fundamental,,backtest
 2023-08-07,PG,VENTA,2.6474,144.05,381.36,16:00 cierre,fundamental,75.7588,backtest
 2023-08-07,PLD,COMPRA,5.7768,111.24,642.63,16:00 cierre,fundamental,,backtest
-2023-08-07,PM,VENTA,2.3142,84.02,194.45,16:00 cierre,fundamental,29.4241,backtest
-2023-08-07,QCOM,VENTA,98.0153,110.59,10839.9,16:00 cierre,fundamental,-1276.13,backtest
+2023-08-07,PM,VENTA,2.3142,84.02,194.45,16:00 cierre,fundamental,29.4242,backtest
+2023-08-07,QCOM,VENTA,98.0153,110.59,10839.9,16:00 cierre,fundamental,-1276.14,backtest
 2023-08-07,TJX,VENTA,5.1413,82.38,423.54,16:00 cierre,fundamental,120.496,backtest
 2023-08-07,TXN,COMPRA,3.9752,154.31,613.4,16:00 cierre,fundamental,,backtest
 2023-08-07,VZ,COMPRA,41.375,26.19,1083.77,16:00 cierre,fundamental,,backtest
@@ -3940,11 +3940,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-08-02,EXTR,COMPRA,717.006,28.11,20155,intradía,minervini,,backtest
 2023-08-02,IBP,COMPRA,139.76,144.36,20175.2,intradía,minervini,,backtest
 2023-08-02,SPY,VENTA,187.371,431.17,80789.6,16:00 cierre,minervini,6889.23,backtest
-2023-07-21,AAPL,VENTA,2.8603,188.98,540.53,16:00 cierre,claude,47.2568,backtest
+2023-07-21,AAPL,VENTA,2.8603,188.98,540.53,16:00 cierre,claude,47.2569,backtest
 2023-07-21,ADBE,COMPRA,40.9933,520.23,21326,16:00 cierre,claude,,backtest
 2023-07-21,GE,VENTA,8.105,86.5,701.06,16:00 cierre,claude,39.0847,backtest
 2023-07-21,GOOG,VENTA,174.603,119.09,20793.2,16:00 cierre,claude,-163.849,backtest
-2023-07-21,GOOGL,VENTA,175.638,118.8,20865.2,16:00 cierre,claude,-91.6231,backtest
+2023-07-21,GOOGL,VENTA,175.638,118.8,20865.2,16:00 cierre,claude,-91.6112,backtest
 2023-07-21,ISRG,COMPRA,63.3456,336.66,21326,16:00 cierre,claude,,backtest
 2023-07-21,LLY,VENTA,0.1101,451.1,49.65,16:00 cierre,claude,0.971445,backtest
 2023-07-21,MCD,COMPRA,1.0715,271.6,291.01,16:00 cierre,claude,,backtest
@@ -4011,12 +4011,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-06-30,SPY,VENTA,93.7397,424.61,39803.1,16:00 cierre,minervini,2831.68,backtest
 2023-06-23,FRHC,VENTA,236.108,78.9,18628.9,16:00 cierre,minervini,-968.045,backtest
 2023-06-23,SPY,COMPRA,92.1772,414.97,38250.5,16:00 cierre,minervini,,backtest
-2023-06-21,AAPL,VENTA,5.8283,181.12,1055.63,16:00 cierre,claude,50.4826,backtest
-2023-06-21,BSX,VENTA,390.753,53.96,21085,16:00 cierre,claude,125.04,backtest
+2023-06-21,AAPL,VENTA,5.8283,181.12,1055.63,16:00 cierre,claude,50.4827,backtest
+2023-06-21,BSX,VENTA,390.753,53.96,21085,16:00 cierre,claude,125.046,backtest
 2023-06-21,GE,VENTA,1.9614,82.3,161.42,16:00 cierre,claude,1.22056,backtest
 2023-06-21,GOOG,COMPRA,174.603,120.03,20957.4,16:00 cierre,claude,,backtest
 2023-06-21,GOOGL,COMPRA,175.638,119.32,20957.4,16:00 cierre,claude,,backtest
-2023-06-21,KO,VENTA,371.406,55.6,20649,16:00 cierre,claude,-309.802,backtest
+2023-06-21,KO,VENTA,371.406,55.6,20649,16:00 cierre,claude,-309.796,backtest
 2023-06-21,LLY,COMPRA,47.3852,442.28,20957.4,16:00 cierre,claude,,backtest
 2023-06-21,MCD,VENTA,0.1494,270.6,40.43,16:00 cierre,claude,3.66585,backtest
 2023-06-21,MRK,COMPRA,6.4768,100.12,648.44,16:00 cierre,claude,,backtest
@@ -4024,7 +4024,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-06-21,ORCL,COMPRA,179.093,117.02,20957.4,16:00 cierre,claude,,backtest
 2023-06-21,PG,VENTA,150.006,136.33,20449.6,16:00 cierre,claude,995.783,backtest
 2023-06-21,SYK,VENTA,76.0582,287.36,21856,16:00 cierre,claude,896.114,backtest
-2023-06-21,TJX,VENTA,276.68,77.21,21361.5,16:00 cierre,claude,1484.07,backtest
+2023-06-21,TJX,VENTA,276.68,77.21,21361.5,16:00 cierre,claude,1484.06,backtest
 2023-06-21,ZTS,COMPRA,6.9663,161.6,1125.79,16:00 cierre,claude,,backtest
 2023-06-20,AAPL,VENTA,0.0302,182.16,5.49,16:00 cierre,canasta,2.98137,backtest
 2023-06-20,ABBV,COMPRA,3.1747,122.14,387.77,16:00 cierre,canasta,,backtest
@@ -4080,7 +4080,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-06-13,FRHC,COMPRA,236.108,83,19597,intradía,minervini,,backtest
 2023-06-13,SPY,VENTA,93.6701,416.72,39034.6,16:00 cierre,minervini,2718.94,backtest
 2023-06-06,AAPL,VENTA,4.2495,176.45,749.8,16:00 cierre,fundamental,140.565,backtest
-2023-06-06,ADBE,VENTA,2.6221,432.89,1135.09,16:00 cierre,fundamental,316.599,backtest
+2023-06-06,ADBE,VENTA,2.6221,432.89,1135.09,16:00 cierre,fundamental,316.598,backtest
 2023-06-06,ADP,COMPRA,0.3395,198.35,67.34,16:00 cierre,fundamental,,backtest
 2023-06-06,AMAT,VENTA,9.6144,130.36,1253.3,16:00 cierre,fundamental,17.0206,backtest
 2023-06-06,BAC,VENTA,16.4584,26.8,441.02,16:00 cierre,fundamental,-73.8493,backtest
@@ -4088,7 +4088,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-06-06,COP,COMPRA,115.778,91.29,10569.2,16:00 cierre,fundamental,,backtest
 2023-06-06,CP,VENTA,140.042,74.62,10450.1,16:00 cierre,fundamental,-695.981,backtest
 2023-06-06,CVX,COMPRA,7.4393,134.99,1004.24,16:00 cierre,fundamental,,backtest
-2023-06-06,JPM,VENTA,87.4913,128.91,11278.3,16:00 cierre,fundamental,949.635,backtest
+2023-06-06,JPM,VENTA,87.4913,128.91,11278.3,16:00 cierre,fundamental,949.633,backtest
 2023-06-06,KO,COMPRA,195.109,54.17,10569.2,16:00 cierre,fundamental,,backtest
 2023-06-06,LLY,VENTA,4.8484,432.58,2097.33,16:00 cierre,fundamental,501.57,backtest
 2023-06-06,LRCX,COMPRA,178.308,59.27,10569.2,16:00 cierre,fundamental,,backtest
@@ -4110,16 +4110,16 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-05-30,SPY,VENTA,94.975,401,38084.6,16:00 cierre,minervini,1601.79,backtest
 2023-05-19,AAPL,COMPRA,121.536,172.46,20960,16:00 cierre,claude,,backtest
 2023-05-19,AMAT,VENTA,180.394,123.24,22231.1,16:00 cierre,claude,2200.12,backtest
-2023-05-19,ASML,VENTA,32.6231,674.57,22006.5,16:00 cierre,claude,1718.58,backtest
+2023-05-19,ASML,VENTA,32.6231,674.57,22006.5,16:00 cierre,claude,1718.57,backtest
 2023-05-19,AVGO,VENTA,331.027,65.22,21589.5,16:00 cierre,claude,1557.91,backtest
-2023-05-19,BKNG,VENTA,193.21,107.75,20818.3,16:00 cierre,claude,1455.69,backtest
+2023-05-19,BKNG,VENTA,193.21,107.75,20818.3,16:00 cierre,claude,1455.68,backtest
 2023-05-19,BSX,COMPRA,390.753,53.64,20960,16:00 cierre,claude,,backtest
 2023-05-19,GE,COMPRA,256.618,81.68,20960,16:00 cierre,claude,,backtest
 2023-05-19,KO,COMPRA,371.406,56.43,20960,16:00 cierre,claude,,backtest
 2023-05-19,LRCX,VENTA,392.939,57.02,22403.4,16:00 cierre,claude,2373.71,backtest
 2023-05-19,MCD,COMPRA,2.2772,270.11,615.11,16:00 cierre,claude,,backtest
 2023-05-19,MRK,COMPRA,202.851,103.33,20960,16:00 cierre,claude,,backtest
-2023-05-19,MUFG,VENTA,3208.05,6.33,20298.8,16:00 cierre,claude,283.316,backtest
+2023-05-19,MUFG,VENTA,3208.05,6.33,20298.8,16:00 cierre,claude,283.317,backtest
 2023-05-19,PG,COMPRA,4.4389,139.73,620.24,16:00 cierre,claude,,backtest
 2023-05-19,SYK,COMPRA,76.0582,275.58,20960,16:00 cierre,claude,,backtest
 2023-05-19,TJX,COMPRA,10.1886,75.76,771.84,16:00 cierre,claude,,backtest
@@ -4177,7 +4177,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-05-19,TSLA,VENTA,1.6828,180.14,303.14,16:00 cierre,canasta,22.326,backtest
 2023-05-19,TXN,COMPRA,0.952,154.27,146.87,16:00 cierre,canasta,,backtest
 2023-05-19,UNH,COMPRA,0.1553,443.22,68.85,16:00 cierre,canasta,,backtest
-2023-05-19,VZ,VENTA,124.061,28.52,3537.94,16:00 cierre,canasta,-167.329,backtest
+2023-05-19,VZ,VENTA,124.061,28.52,3537.94,16:00 cierre,canasta,-167.328,backtest
 2023-05-19,WFC,COMPRA,3.0138,36.71,110.65,16:00 cierre,canasta,,backtest
 2023-05-19,WMT,COMPRA,1.2706,48.15,61.18,16:00 cierre,canasta,,backtest
 2023-05-16,RNR,VENTA,91.6273,194.37,17809.7,16:00 cierre,minervini,-1229.29,backtest
@@ -4242,19 +4242,19 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-04-20,ASML,COMPRA,1.7259,614.03,1059.76,16:00 cierre,claude,,backtest
 2023-04-20,AVGO,COMPRA,331.027,60.51,20031.7,16:00 cierre,claude,,backtest
 2023-04-20,BKNG,COMPRA,1.2975,103.68,134.52,16:00 cierre,claude,,backtest
-2023-04-20,CSCO,VENTA,418.582,42.55,17808.9,16:00 cierre,claude,-1417.57,backtest
+2023-04-20,CSCO,VENTA,418.582,42.55,17808.9,16:00 cierre,claude,-1417.58,backtest
 2023-04-20,LLY,VENTA,59.6401,364.99,21767.9,16:00 cierre,claude,2342.63,backtest
 2023-04-20,LRCX,COMPRA,392.939,50.98,20031.7,16:00 cierre,claude,,backtest
 2023-04-20,MCD,VENTA,2.5417,265.95,675.99,16:00 cierre,claude,52.3956,backtest
 2023-04-20,MUFG,COMPRA,3208.05,6.24,20023.6,16:00 cierre,claude,,backtest
 2023-04-20,NFLX,VENTA,628.805,32.53,20458.2,16:00 cierre,claude,1226.8,backtest
-2023-04-20,ORCL,VENTA,230.041,90.88,20907.2,16:00 cierre,claude,1677.94,backtest
+2023-04-20,ORCL,VENTA,230.041,90.88,20907.2,16:00 cierre,claude,1677.93,backtest
 2023-04-20,PG,VENTA,1.643,137.61,226.1,16:00 cierre,claude,13.5126,backtest
-2023-04-20,PM,VENTA,238.724,82.49,19692.5,16:00 cierre,claude,-683.31,backtest
+2023-04-20,PM,VENTA,238.724,82.49,19692.5,16:00 cierre,claude,-683.302,backtest
 2023-04-20,TJX,COMPRA,1.6101,75.17,121.03,16:00 cierre,claude,,backtest
 2023-04-20,TXN,COMPRA,126.022,158.95,20031.7,16:00 cierre,claude,,backtest
 2023-04-05,AAPL,VENTA,6.328,161.01,1018.88,16:00 cierre,fundamental,111.613,backtest
-2023-04-05,ADBE,VENTA,1.1431,382.02,436.7,16:00 cierre,fundamental,79.8713,backtest
+2023-04-05,ADBE,VENTA,1.1431,382.02,436.7,16:00 cierre,fundamental,79.8708,backtest
 2023-04-05,ADP,COMPRA,0.8089,195.08,157.81,16:00 cierre,fundamental,,backtest
 2023-04-05,AMAT,VENTA,1.3028,113.89,148.37,16:00 cierre,fundamental,-19.1507,backtest
 2023-04-05,BAC,COMPRA,86.1565,25.14,2165.78,16:00 cierre,fundamental,,backtest
@@ -4432,7 +4432,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-02-10,AMKR,VENTA,675.017,26.78,18077.9,intradía,minervini,-1361.66,backtest
 2023-02-10,SPY,COMPRA,95.3998,387.93,37008.5,16:00 cierre,minervini,,backtest
 2023-02-03,AAPL,VENTA,0.7091,151.68,107.56,16:00 cierre,fundamental,5.8912,backtest
-2023-02-03,ADBE,VENTA,2.065,379.33,783.31,16:00 cierre,fundamental,138.732,backtest
+2023-02-03,ADBE,VENTA,2.065,379.33,783.31,16:00 cierre,fundamental,138.731,backtest
 2023-02-03,ADP,COMPRA,9.8753,205.03,2024.77,16:00 cierre,fundamental,,backtest
 2023-02-03,AMAT,VENTA,7.957,116.2,924.59,16:00 cierre,fundamental,-98.5846,backtest
 2023-02-03,BABA,VENTA,121.884,100.06,12195.9,16:00 cierre,fundamental,2518.98,backtest
@@ -4442,7 +4442,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-02-03,CVX,COMPRA,74.1676,144.13,10689.8,16:00 cierre,fundamental,,backtest
 2023-02-03,EOG,VENTA,86.6616,108.81,9429.33,16:00 cierre,fundamental,-896.001,backtest
 2023-02-03,GS,COMPRA,1.9291,336.16,648.5,16:00 cierre,fundamental,,backtest
-2023-02-03,JPM,VENTA,83.8747,129.51,10862.6,16:00 cierre,fundamental,2351.5,backtest
+2023-02-03,JPM,VENTA,83.8747,129.51,10862.6,16:00 cierre,fundamental,2351.49,backtest
 2023-02-03,LLY,COMPRA,32.4789,329.13,10689.8,16:00 cierre,fundamental,,backtest
 2023-02-03,LRCX,COMPRA,209.365,51.06,10689.8,16:00 cierre,fundamental,,backtest
 2023-02-03,MCD,COMPRA,44.5218,240.1,10689.8,16:00 cierre,fundamental,,backtest
@@ -4452,7 +4452,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-02-03,PG,COMPRA,6.5537,129.29,847.29,16:00 cierre,fundamental,,backtest
 2023-02-03,PLD,VENTA,8.7453,115.99,1014.33,16:00 cierre,fundamental,64.1426,backtest
 2023-02-03,PM,COMPRA,4.6308,86.34,399.84,16:00 cierre,fundamental,,backtest
-2023-02-03,QCOM,VENTA,3.3152,123.51,409.46,16:00 cierre,fundamental,-6.293,backtest
+2023-02-03,QCOM,VENTA,3.3152,123.51,409.46,16:00 cierre,fundamental,-6.29342,backtest
 2023-02-03,TJX,COMPRA,4.1628,76.26,317.47,16:00 cierre,fundamental,,backtest
 2023-02-03,TXN,COMPRA,0.0929,164.06,15.24,16:00 cierre,fundamental,,backtest
 2023-02-03,VZ,VENTA,22.2128,32.3,717.53,16:00 cierre,fundamental,-109.268,backtest
@@ -4510,7 +4510,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2023-01-25,TSLA,VENTA,3.1081,144.43,448.9,16:00 cierre,canasta,-67.3681,backtest
 2023-01-25,TXN,VENTA,0.484,156.42,75.71,16:00 cierre,canasta,3.54294,backtest
 2023-01-25,UNH,COMPRA,0.8828,454.27,401.02,16:00 cierre,canasta,,backtest
-2023-01-25,VZ,VENTA,2.5934,31.38,81.39,16:00 cierre,canasta,3.85202,backtest
+2023-01-25,VZ,VENTA,2.5934,31.38,81.39,16:00 cierre,canasta,3.85203,backtest
 2023-01-25,WFC,VENTA,5.3496,41,219.33,16:00 cierre,canasta,26.8218,backtest
 2023-01-25,WMT,COMPRA,4.0314,45.36,182.88,16:00 cierre,canasta,,backtest
 2023-01-20,SPY,COMPRA,392.743,376.37,147816,16:00 cierre,minervini,,backtest
@@ -4582,7 +4582,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-12-23,TSLA,COMPRA,8.4336,123.15,1038.6,16:00 cierre,canasta,,backtest
 2022-12-23,TXN,COMPRA,0.8396,146.89,123.32,16:00 cierre,canasta,,backtest
 2022-12-23,UNH,VENTA,0.2098,490.06,102.84,16:00 cierre,canasta,51.608,backtest
-2022-12-23,VZ,VENTA,2.6474,29.43,77.9,16:00 cierre,canasta,-1.2302,backtest
+2022-12-23,VZ,VENTA,2.6474,29.43,77.9,16:00 cierre,canasta,-1.23019,backtest
 2022-12-23,WFC,COMPRA,9.5793,37.06,354.98,16:00 cierre,canasta,,backtest
 2022-12-23,WMT,COMPRA,1.5589,45.82,71.43,16:00 cierre,canasta,,backtest
 2022-12-21,TTC,VENTA,178.717,98.67,17634.8,intradía,minervini,-1328.16,backtest
@@ -4609,7 +4609,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-12-02,SPY,VENTA,100.59,385.09,38735.8,16:00 cierre,minervini,-73.0448,backtest
 2022-12-02,AAPL,COMPRA,6.7123,145.11,974.01,16:00 cierre,fundamental,,backtest
 2022-12-02,ABBV,VENTA,75.5041,142.37,10749.5,16:00 cierre,fundamental,1517.3,backtest
-2022-12-02,ADBE,VENTA,1.0532,341.53,359.72,16:00 cierre,fundamental,30.9457,backtest
+2022-12-02,ADBE,VENTA,1.0532,341.53,359.72,16:00 cierre,fundamental,30.9453,backtest
 2022-12-02,ADP,VENTA,0.822,244.43,200.93,16:00 cierre,fundamental,54.304,backtest
 2022-12-02,AMAT,VENTA,6.9245,103.35,715.62,16:00 cierre,fundamental,-174.772,backtest
 2022-12-02,BABA,COMPRA,5.2444,84.75,444.47,16:00 cierre,fundamental,,backtest
@@ -4728,7 +4728,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-10-27,GOOG,COMPRA,3.3534,91.66,307.37,16:00 cierre,canasta,,backtest
 2022-10-27,GOOGL,COMPRA,3.275,91.28,298.95,16:00 cierre,canasta,,backtest
 2022-10-27,HD,VENTA,0.0896,260.65,23.35,16:00 cierre,canasta,6.22746,backtest
-2022-10-27,HDB,VENTA,3.6294,29.11,105.67,16:00 cierre,canasta,-3.83142,backtest
+2022-10-27,HDB,VENTA,3.6294,29.11,105.67,16:00 cierre,canasta,-3.8314,backtest
 2022-10-27,JNJ,VENTA,0.1855,153.04,28.39,16:00 cierre,canasta,6.6629,backtest
 2022-10-27,JPM,VENTA,4.1714,113.54,473.6,16:00 cierre,canasta,79.0833,backtest
 2022-10-27,KO,VENTA,0.8497,52.69,44.77,16:00 cierre,canasta,9.83288,backtest
@@ -4781,7 +4781,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-10-04,CI,VENTA,6.1874,270.28,1672.29,16:00 cierre,fundamental,234.795,backtest
 2022-10-04,COP,VENTA,43.3911,100.9,4378.27,16:00 cierre,fundamental,249.105,backtest
 2022-10-04,INTC,COMPRA,44.2548,26.35,1166.31,16:00 cierre,fundamental,,backtest
-2022-10-04,JPM,VENTA,11.6789,101.84,1189.43,16:00 cierre,fundamental,4.27256,backtest
+2022-10-04,JPM,VENTA,11.6789,101.84,1189.43,16:00 cierre,fundamental,4.27141,backtest
 2022-10-04,LRCX,VENTA,203.918,38.51,7852.13,16:00 cierre,fundamental,-2822.32,backtest
 2022-10-04,MCD,VENTA,44.3313,215.51,9553.73,16:00 cierre,fundamental,-766.108,backtest
 2022-10-04,MRK,VENTA,136.593,78.02,10656.8,16:00 cierre,fundamental,745.802,backtest
@@ -4792,9 +4792,9 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-10-04,PFE,VENTA,266.587,34.73,9259.17,16:00 cierre,fundamental,577.499,backtest
 2022-10-04,PG,VENTA,0.9199,116.38,107.06,16:00 cierre,fundamental,3.02333,backtest
 2022-10-04,PLD,COMPRA,8.2025,92.78,761.01,16:00 cierre,fundamental,,backtest
-2022-10-04,PM,VENTA,1.628,72.3,117.71,16:00 cierre,fundamental,3.76026,backtest
+2022-10-04,PM,VENTA,1.628,72.3,117.71,16:00 cierre,fundamental,3.76027,backtest
 2022-10-04,QCOM,COMPRA,6.9281,111.23,770.59,16:00 cierre,fundamental,,backtest
-2022-10-04,TJX,VENTA,25.1748,61.71,1553.45,16:00 cierre,fundamental,87.5208,backtest
+2022-10-04,TJX,VENTA,25.1748,61.71,1553.45,16:00 cierre,fundamental,87.52,backtest
 2022-10-04,TXN,VENTA,0.2862,146.41,41.9,16:00 cierre,fundamental,12.6384,backtest
 2022-10-04,VZ,VENTA,2.3938,29.99,71.8,16:00 cierre,fundamental,-20.1151,backtest
 2022-10-04,ZTS,COMPRA,63.105,146.24,9228.53,16:00 cierre,fundamental,,backtest
@@ -4822,7 +4822,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-09-29,GOOG,COMPRA,0.8682,97.09,84.3,16:00 cierre,canasta,,backtest
 2022-09-29,GOOGL,COMPRA,0.8182,96.43,78.9,16:00 cierre,canasta,,backtest
 2022-09-29,HD,VENTA,0.6,249.25,149.54,16:00 cierre,canasta,34.8618,backtest
-2022-09-29,HDB,VENTA,1.1167,27.18,30.35,16:00 cierre,canasta,-3.33409,backtest
+2022-09-29,HDB,VENTA,1.1167,27.18,30.35,16:00 cierre,canasta,-3.33408,backtest
 2022-09-29,JNJ,VENTA,2.344,146.13,342.53,16:00 cierre,canasta,67.9962,backtest
 2022-09-29,JPM,VENTA,0.3989,95.87,38.24,16:00 cierre,canasta,0.513965,backtest
 2022-09-29,KO,VENTA,0.0565,50.07,2.83,16:00 cierre,canasta,0.505798,backtest
@@ -4853,7 +4853,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-09-29,VZ,VENTA,0.1927,29.11,5.61,16:00 cierre,canasta,-1.24795,backtest
 2022-09-29,WFC,VENTA,0.3848,36.39,14,16:00 cierre,canasta,0.24776,backtest
 2022-09-29,WMT,VENTA,6.3081,41.99,264.87,16:00 cierre,canasta,49.0685,backtest
-2022-09-19,ABBV,VENTA,48.0199,122.85,5899.32,16:00 cierre,claude,-473.572,backtest
+2022-09-19,ABBV,VENTA,48.0199,122.85,5899.32,16:00 cierre,claude,-473.568,backtest
 2022-09-19,ADP,COMPRA,2.2276,213.47,475.54,16:00 cierre,claude,,backtest
 2022-09-19,AMAL,COMPRA,266.458,21.6,5756.66,16:00 cierre,claude,,backtest
 2022-09-19,AMGN,COMPRA,1.8573,202.88,376.82,16:00 cierre,claude,,backtest
@@ -4865,7 +4865,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-09-19,NOC,VENTA,0.0651,455.06,29.63,16:00 cierre,claude,2.77327,backtest
 2022-09-19,PM,COMPRA,73.497,78.59,5776.31,16:00 cierre,claude,,backtest
 2022-09-19,TJX,COMPRA,93.4383,61.82,5776.31,16:00 cierre,claude,,backtest
-2022-09-19,TXN,VENTA,36.9295,147.39,5442.91,16:00 cierre,claude,-399.621,backtest
+2022-09-19,TXN,VENTA,36.9295,147.39,5442.92,16:00 cierre,claude,-399.621,backtest
 2022-09-19,VRTX,COMPRA,0.4044,285.14,115.31,16:00 cierre,claude,,backtest
 2022-09-01,ABBV,COMPRA,88.6121,119.23,10564.9,16:00 cierre,hqdb,,backtest
 2022-09-01,VZ,COMPRA,335.379,31.5,10564.9,16:00 cierre,hqdb,,backtest
@@ -4934,11 +4934,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-08-18,VRTX,VENTA,0.2748,294.29,80.86,16:00 cierre,claude,8.57376,backtest
 2022-08-17,SPY,VENTA,385.933,402.12,155190,16:00 cierre,minervini,-1108.23,backtest
 2022-08-16,SPY,COMPRA,385.933,404.99,156299,16:00 cierre,minervini,,backtest
-2022-08-04,ADBE,VENTA,0.3537,430.59,152.3,16:00 cierre,fundamental,40.083,backtest
+2022-08-04,ADBE,VENTA,0.3537,430.59,152.3,16:00 cierre,fundamental,40.0828,backtest
 2022-08-04,ADP,VENTA,5.8996,220.01,1297.98,16:00 cierre,fundamental,245.678,backtest
 2022-08-04,AMAT,COMPRA,2.1,107.02,224.75,16:00 cierre,fundamental,,backtest
 2022-08-04,BX,VENTA,101.008,89.34,9023.58,16:00 cierre,fundamental,-2923.85,backtest
-2022-08-04,CI,VENTA,4.9112,257.35,1263.92,16:00 cierre,fundamental,122.865,backtest
+2022-08-04,CI,VENTA,4.9112,257.35,1263.91,16:00 cierre,fundamental,122.865,backtest
 2022-08-04,COP,COMPRA,30.1375,76.98,2320.01,16:00 cierre,fundamental,,backtest
 2022-08-04,INTC,COMPRA,48.7551,33.93,1654.16,16:00 cierre,fundamental,,backtest
 2022-08-04,ISRG,VENTA,48.284,242.46,11706.9,16:00 cierre,fundamental,2076.03,backtest
@@ -4954,8 +4954,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-08-04,PG,VENTA,0.8524,129.4,110.3,16:00 cierre,fundamental,13.8997,backtest
 2022-08-04,PLD,VENTA,4.1377,113.73,470.58,16:00 cierre,fundamental,14.6916,backtest
 2022-08-04,PM,COMPRA,6.1632,80.3,494.88,16:00 cierre,fundamental,,backtest
-2022-08-04,QCOM,VENTA,6.308,136.49,860.99,16:00 cierre,fundamental,55.8025,backtest
-2022-08-04,TJX,VENTA,5.7889,59.41,343.9,16:00 cierre,fundamental,6.81079,backtest
+2022-08-04,QCOM,VENTA,6.308,136.49,860.99,16:00 cierre,fundamental,55.8015,backtest
+2022-08-04,TJX,VENTA,5.7889,59.41,343.9,16:00 cierre,fundamental,6.8106,backtest
 2022-08-04,TXN,VENTA,5.9413,163.93,973.95,16:00 cierre,fundamental,366.456,backtest
 2022-08-04,VZ,COMPRA,32.0457,33.48,1072.74,16:00 cierre,fundamental,,backtest
 2022-08-04,AMZN,VENTA,80.8263,142.57,11523.4,16:00 cierre,hqdb,237.026,backtest
@@ -5011,7 +5011,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-08-03,VZ,COMPRA,17.2865,34.15,590.39,16:00 cierre,canasta,,backtest
 2022-08-03,WFC,VENTA,4.4936,39.16,175.99,16:00 cierre,canasta,15.3406,backtest
 2022-08-03,WMT,COMPRA,1.4939,41.25,61.63,16:00 cierre,canasta,,backtest
-2022-07-20,ABBV,VENTA,2.842,127.18,361.45,16:00 cierre,claude,-17.6912,backtest
+2022-07-20,ABBV,VENTA,2.842,127.18,361.45,16:00 cierre,claude,-17.691,backtest
 2022-07-20,ADP,VENTA,1.8757,194.82,365.41,16:00 cierre,claude,26.6785,backtest
 2022-07-20,AMGN,VENTA,0.961,215.17,206.77,16:00 cierre,claude,2.38691,backtest
 2022-07-20,CI,VENTA,1.769,245.06,433.51,16:00 cierre,claude,11.7996,backtest
@@ -5164,7 +5164,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-06-03,PG,VENTA,1.6997,129.67,220.4,16:00 cierre,fundamental,28.1752,backtest
 2022-06-03,PLD,COMPRA,95.404,110.18,10511.5,16:00 cierre,fundamental,,backtest
 2022-06-03,PM,VENTA,21.572,85.39,1841.97,16:00 cierre,fundamental,343.329,backtest
-2022-06-03,QCOM,COMPRA,82.3837,127.64,10515.8,16:00 cierre,fundamental,,backtest
+2022-06-03,QCOM,COMPRA,82.3836,127.64,10515.8,16:00 cierre,fundamental,,backtest
 2022-06-03,TGT,VENTA,61.4088,138.48,8503.84,16:00 cierre,fundamental,-2771.72,backtest
 2022-06-03,TJX,COMPRA,180.579,58.23,10515.8,16:00 cierre,fundamental,,backtest
 2022-06-03,TXN,VENTA,1.2622,151.78,191.57,16:00 cierre,fundamental,62.516,backtest
@@ -5180,7 +5180,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-05-18,LLY,VENTA,0.4031,284.8,114.81,16:00 cierre,claude,-0.320253,backtest
 2022-05-18,LMT,COMPRA,15.0565,383.46,5773.57,16:00 cierre,claude,,backtest
 2022-05-18,MRK,VENTA,7.0701,79.99,565.52,16:00 cierre,claude,79.7755,backtest
-2022-05-18,PFE,VENTA,153.036,39.07,5979.04,16:00 cierre,claude,-435.192,backtest
+2022-05-18,PFE,VENTA,153.036,39.07,5979.04,16:00 cierre,claude,-435.191,backtest
 2022-05-18,PG,COMPRA,2.8774,128.91,370.93,16:00 cierre,claude,,backtest
 2022-05-18,PLD,VENTA,40.3078,103.23,4160.86,16:00 cierre,claude,-1469.29,backtest
 2022-05-18,PM,COMPRA,67.1963,85.92,5773.57,16:00 cierre,claude,,backtest
@@ -5240,7 +5240,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-05-06,VZ,VENTA,2.9354,35.92,105.43,16:00 cierre,canasta,-0.312272,backtest
 2022-05-06,WFC,VENTA,4.857,39.75,193.08,16:00 cierre,canasta,19.1883,backtest
 2022-05-06,WMT,VENTA,5.8343,47.28,275.84,16:00 cierre,canasta,83.3556,backtest
-2022-04-19,ABBV,VENTA,99.001,133.39,13206,16:00 cierre,claude,-127.695,backtest
+2022-04-19,ABBV,VENTA,99.0011,133.39,13206,16:00 cierre,claude,-127.686,backtest
 2022-04-19,ADP,VENTA,100.143,206.06,20635.2,16:00 cierre,claude,-105.788,backtest
 2022-04-19,CB,COMPRA,29.8938,197.53,5904.78,16:00 cierre,claude,,backtest
 2022-04-19,CI,COMPRA,24.7179,238.79,5902.42,16:00 cierre,claude,,backtest
@@ -5313,7 +5313,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-04-04,ADP,VENTA,9.1275,211.06,1926.5,16:00 cierre,fundamental,298.407,backtest
 2022-04-04,AMAT,COMPRA,4.6405,124.43,577.43,16:00 cierre,fundamental,,backtest
 2022-04-04,AMD,COMPRA,7.4162,110.53,819.71,16:00 cierre,fundamental,,backtest
-2022-04-04,AMT,VENTA,53.8665,220.28,11865.5,16:00 cierre,fundamental,716.792,backtest
+2022-04-04,AMT,VENTA,53.8665,220.28,11865.5,16:00 cierre,fundamental,716.772,backtest
 2022-04-04,BX,COMPRA,1.5029,110.65,166.3,16:00 cierre,fundamental,,backtest
 2022-04-04,CB,VENTA,59.6951,200.96,11996.3,16:00 cierre,fundamental,1834.03,backtest
 2022-04-04,CI,VENTA,55.4268,221.62,12283.7,16:00 cierre,fundamental,675.513,backtest
@@ -5335,7 +5335,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-04-04,PYPL,VENTA,88.7888,120.23,10674.7,16:00 cierre,fundamental,-7324.89,backtest
 2022-04-04,TGT,COMPRA,61.4088,183.62,11275.6,16:00 cierre,fundamental,,backtest
 2022-04-04,TXN,VENTA,0.1256,159.83,20.07,16:00 cierre,fundamental,7.23197,backtest
-2022-04-04,VZ,VENTA,1.2442,38.56,47.98,16:00 cierre,fundamental,-0.497134,backtest
+2022-04-04,VZ,VENTA,1.2442,38.56,47.98,16:00 cierre,fundamental,-0.497136,backtest
 2022-03-18,SPY,COMPRA,378.821,417.16,158028,16:00 cierre,minervini,,backtest
 2022-03-18,ABBV,COMPRA,143.267,134.68,19295.2,16:00 cierre,claude,,backtest
 2022-03-18,ADP,VENTA,5.8541,192.68,1127.95,16:00 cierre,claude,-84.5119,backtest
@@ -5344,12 +5344,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-03-18,HD,COMPRA,64.0479,301.26,19295.2,16:00 cierre,claude,,backtest
 2022-03-18,MCD,COMPRA,4.418,213.53,943.37,16:00 cierre,claude,,backtest
 2022-03-18,MRK,COMPRA,280.835,68.71,19295.2,16:00 cierre,claude,,backtest
-2022-03-18,MUFG,VENTA,3124.73,6.12,19116.5,16:00 cierre,claude,-201.574,backtest
+2022-03-18,MUFG,VENTA,3124.73,6.12,19116.5,16:00 cierre,claude,-201.573,backtest
 2022-03-18,PFE,COMPRA,460.355,41.91,19295.2,16:00 cierre,claude,,backtest
 2022-03-18,PG,COMPRA,6.964,132.71,924.18,16:00 cierre,claude,,backtest
 2022-03-18,PLD,VENTA,16.3375,138.32,2259.73,16:00 cierre,claude,-22.2463,backtest
 2022-03-18,PM,COMPRA,40.3407,74.97,3024.33,16:00 cierre,claude,,backtest
-2022-03-18,PNC,VENTA,111.02,161.03,17877.8,16:00 cierre,claude,-1447.32,backtest
+2022-03-18,PNC,VENTA,111.021,161.03,17877.8,16:00 cierre,claude,-1447.3,backtest
 2022-03-18,QCOM,VENTA,125.094,138.46,17320.2,16:00 cierre,claude,-2012.2,backtest
 2022-03-18,UNP,COMPRA,82.239,234.62,19295.2,16:00 cierre,claude,,backtest
 2022-03-10,AAPL,COMPRA,0.3966,154.92,61.45,16:00 cierre,canasta,,backtest
@@ -5423,7 +5423,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-02-16,PG,VENTA,5.3262,139.65,743.83,16:00 cierre,claude,-10.544,backtest
 2022-02-16,PLD,COMPRA,5.5926,124.05,693.77,16:00 cierre,claude,,backtest
 2022-02-16,PM,COMPRA,217.032,89.08,19332.7,16:00 cierre,claude,,backtest
-2022-02-16,PNC,COMPRA,111.02,174.07,19325,16:00 cierre,claude,,backtest
+2022-02-16,PNC,COMPRA,111.021,174.07,19325,16:00 cierre,claude,,backtest
 2022-02-16,QCOM,COMPRA,125.094,154.55,19332.7,16:00 cierre,claude,,backtest
 2022-02-16,TMO,VENTA,34.0584,542.38,18472.7,16:00 cierre,claude,-3619.42,backtest
 2022-02-15,SPY,COMPRA,291.432,417.34,121627,16:00 cierre,minervini,,backtest
@@ -5448,7 +5448,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-02-09,GOOG,VENTA,1.3678,140.02,191.51,16:00 cierre,canasta,77.4724,backtest
 2022-02-09,GOOGL,VENTA,1.4599,140.15,204.6,16:00 cierre,canasta,83.3382,backtest
 2022-02-09,HD,COMPRA,0.3188,320.22,102.09,16:00 cierre,canasta,,backtest
-2022-02-09,HDB,VENTA,0.3564,32.5,11.58,16:00 cierre,canasta,-0.818403,backtest
+2022-02-09,HDB,VENTA,0.3564,32.5,11.58,16:00 cierre,canasta,-0.818405,backtest
 2022-02-09,INTC,COMPRA,6.1592,46.64,287.28,16:00 cierre,canasta,,backtest
 2022-02-09,INTU,VENTA,0.2732,557.39,152.27,16:00 cierre,canasta,-10.6578,backtest
 2022-02-09,JNJ,VENTA,1.026,149.37,153.25,16:00 cierre,canasta,36.9818,backtest
@@ -5522,7 +5522,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-01-18,BX,VENTA,204.423,95.5,19522.2,16:00 cierre,claude,-4884.78,backtest
 2022-01-18,COST,COMPRA,2.3345,449.95,1050.43,16:00 cierre,claude,,backtest
 2022-01-18,ISRG,VENTA,63.4847,295.49,18759.1,16:00 cierre,claude,-3217.33,backtest
-2022-01-18,LOW,VENTA,1.1677,216.53,252.85,16:00 cierre,claude,-14.8478,backtest
+2022-01-18,LOW,VENTA,1.1677,216.53,252.85,16:00 cierre,claude,-14.8477,backtest
 2022-01-18,MCD,COMPRA,86.8901,227.95,19806.9,16:00 cierre,claude,,backtest
 2022-01-18,MRSH,COMPRA,135.166,146.48,19799,16:00 cierre,claude,,backtest
 2022-01-18,MSFT,COMPRA,0.0819,290.43,23.79,16:00 cierre,claude,,backtest
@@ -5550,7 +5550,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2022-01-11,GOOG,COMPRA,1.3918,138.6,192.9,16:00 cierre,canasta,,backtest
 2022-01-11,GOOGL,COMPRA,1.2753,138.31,176.39,16:00 cierre,canasta,,backtest
 2022-01-11,HD,COMPRA,0.5707,339.82,193.95,16:00 cierre,canasta,,backtest
-2022-01-11,HDB,VENTA,13.236,33.56,444.13,16:00 cierre,canasta,-16.3637,backtest
+2022-01-11,HDB,VENTA,13.236,33.56,444.13,16:00 cierre,canasta,-16.3638,backtest
 2022-01-11,INTC,VENTA,9.946,51.85,515.75,16:00 cierre,canasta,68.7654,backtest
 2022-01-11,INTU,COMPRA,1.0306,556.73,573.76,16:00 cierre,canasta,,backtest
 2022-01-11,JNJ,VENTA,0.5111,149.16,76.24,16:00 cierre,canasta,18.3151,backtest
@@ -5654,10 +5654,10 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-12-13,WFC,COMPRA,2.195,42.9,94.17,16:00 cierre,canasta,,backtest
 2021-12-13,WMT,VENTA,0.143,45.05,6.44,16:00 cierre,canasta,1.74114,backtest
 2021-12-02,AAPL,VENTA,5.4316,159.84,868.18,16:00 cierre,fundamental,544.841,backtest
-2021-12-02,ADBE,VENTA,1.6871,671.88,1133.51,16:00 cierre,fundamental,716.537,backtest
+2021-12-02,ADBE,VENTA,1.6871,671.88,1133.51,16:00 cierre,fundamental,716.536,backtest
 2021-12-02,ADP,VENTA,3.3406,206.64,690.3,16:00 cierre,fundamental,96.4026,backtest
 2021-12-02,AMAT,VENTA,90.7781,140.57,12760.6,16:00 cierre,fundamental,1872.2,backtest
-2021-12-02,AMD,VENTA,29.1048,150.68,4385.52,16:00 cierre,fundamental,1465.13,backtest
+2021-12-02,AMD,VENTA,29.1048,150.68,4385.51,16:00 cierre,fundamental,1465.13,backtest
 2021-12-02,AMT,COMPRA,4.576,226.34,1035.71,16:00 cierre,fundamental,,backtest
 2021-12-02,BX,COMPRA,101.06,118.4,11965.6,16:00 cierre,fundamental,,backtest
 2021-12-02,CB,COMPRA,70.2883,170.24,11965.6,16:00 cierre,fundamental,,backtest
@@ -5775,7 +5775,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-10-18,ISRG,COMPRA,1.5012,332.3,498.85,16:00 cierre,claude,,backtest
 2021-10-18,LLY,VENTA,94.1132,228.1,21467.1,16:00 cierre,claude,797.791,backtest
 2021-10-18,MSFT,VENTA,71.9591,294.35,21180.9,16:00 cierre,claude,511.731,backtest
-2021-10-18,NVDA,VENTA,27.5927,22.09,609.5,16:00 cierre,claude,8.85265,backtest
+2021-10-18,NVDA,VENTA,27.5927,22.09,609.5,16:00 cierre,claude,8.85268,backtest
 2021-10-18,PG,COMPRA,163.751,124.36,20363.8,16:00 cierre,claude,,backtest
 2021-10-15,AAPL,COMPRA,0.0674,141.17,9.52,16:00 cierre,canasta,,backtest
 2021-10-15,ABBV,VENTA,1.5775,91.54,144.41,16:00 cierre,canasta,26.0862,backtest
@@ -5796,7 +5796,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-10-15,GOOG,VENTA,0.2366,140.24,33.17,16:00 cierre,canasta,14.0634,backtest
 2021-10-15,GOOGL,VENTA,0.3157,139.93,44.18,16:00 cierre,canasta,18.6943,backtest
 2021-10-15,HD,VENTA,0.7077,306.68,217.04,16:00 cierre,canasta,100.759,backtest
-2021-10-15,HDB,VENTA,3.3229,35.45,117.78,16:00 cierre,canasta,0.655208,backtest
+2021-10-15,HDB,VENTA,3.3229,35.45,117.78,16:00 cierre,canasta,0.655177,backtest
 2021-10-15,INTC,VENTA,0.8507,50.16,42.67,16:00 cierre,canasta,4.60288,backtest
 2021-10-15,IRLA,COMPRA,0.0944,12610,1190.85,16:00 cierre,canasta,,backtest
 2021-10-15,JNJ,COMPRA,0.4591,139.58,64.08,16:00 cierre,canasta,,backtest
@@ -5859,14 +5859,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-10-04,QCOM,VENTA,84.7783,113,9580.09,16:00 cierre,fundamental,-744.632,backtest
 2021-10-04,SCHW,VENTA,17.7925,68.25,1214.43,16:00 cierre,fundamental,329.919,backtest
 2021-10-04,TXN,VENTA,0.935,164.45,153.77,16:00 cierre,fundamental,62.7374,backtest
-2021-10-04,VZ,VENTA,2.3847,39.12,93.29,16:00 cierre,fundamental,-0.45658,backtest
+2021-10-04,VZ,VENTA,2.3847,39.12,93.29,16:00 cierre,fundamental,-0.456586,backtest
 2021-09-28,IT,VENTA,67.7374,303.78,20577.3,16:00 cierre,minervini,-415.923,backtest
 2021-09-28,SPY,COMPRA,99.9211,404.34,40402.2,16:00 cierre,minervini,,backtest
 2021-09-23,CACC,VENTA,35.7668,581.08,20783.4,16:00 cierre,minervini,-204.968,backtest
 2021-09-23,SPY,COMPRA,99.8291,413.16,41245.4,16:00 cierre,minervini,,backtest
 2021-09-22,SPY,COMPRA,103.38,408.2,42199.7,16:00 cierre,minervini,,backtest
 2021-09-22,WST,VENTA,46.9818,443.04,20814.8,16:00 cierre,minervini,-178.373,backtest
-2021-09-17,AAPL,VENTA,144.009,142.35,20500.4,16:00 cierre,claude,-42.75,backtest
+2021-09-17,AAPL,VENTA,144.009,142.35,20500.4,16:00 cierre,claude,-42.7438,backtest
 2021-09-17,ADBE,VENTA,1.1937,654.48,781.25,16:00 cierre,claude,54.5508,backtest
 2021-09-17,ADP,VENTA,111.342,176.63,19666,16:00 cierre,claude,-354.465,backtest
 2021-09-17,AMT,VENTA,2.5136,248.56,624.79,16:00 cierre,claude,57.9956,backtest
@@ -5879,7 +5879,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-09-17,LLY,COMPRA,94.1132,219.62,20669.4,16:00 cierre,claude,,backtest
 2021-09-17,MSFT,COMPRA,71.9591,287.24,20669.4,16:00 cierre,claude,,backtest
 2021-09-17,NVDA,COMPRA,949.482,21.77,20669.4,16:00 cierre,claude,,backtest
-2021-09-17,ORCL,VENTA,247.989,80.46,19953.5,16:00 cierre,claude,1795.54,backtest
+2021-09-17,ORCL,VENTA,247.989,80.46,19953.5,16:00 cierre,claude,1795.55,backtest
 2021-09-17,PLD,VENTA,181.95,111.35,20259.6,16:00 cierre,claude,424.803,backtest
 2021-09-17,TGT,VENTA,97.6411,209.61,20467,16:00 cierre,claude,-75.929,backtest
 2021-09-17,AAPL,COMPRA,0.7112,142.35,101.24,16:00 cierre,canasta,,backtest
@@ -6010,14 +6010,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-08-18,ORCL,COMPRA,7.2155,82.84,597.7,16:00 cierre,claude,,backtest
 2021-08-18,PLD,VENTA,0.3551,112.86,40.07,16:00 cierre,claude,1.36526,backtest
 2021-08-18,PM,VENTA,269.177,78.55,21142.8,16:00 cierre,claude,1261.89,backtest
-2021-08-18,SPGI,VENTA,52.8597,388.43,20532.3,16:00 cierre,claude,650.322,backtest
+2021-08-18,SPGI,VENTA,52.8597,388.43,20532.3,16:00 cierre,claude,650.303,backtest
 2021-08-18,TGT,COMPRA,97.6411,210.39,20542.5,16:00 cierre,claude,,backtest
 2021-08-16,AN,COMPRA,172.33,121.31,20905.3,intradía,minervini,,backtest
 2021-08-16,SPY,VENTA,100.762,415.36,41852.7,16:00 cierre,minervini,2497.16,backtest
 2021-08-04,AAPL,VENTA,6.6361,143.01,949.01,16:00 cierre,fundamental,568.701,backtest
 2021-08-04,ADBE,VENTA,2.7253,625.68,1705.16,16:00 cierre,fundamental,1110.76,backtest
 2021-08-04,AMD,VENTA,127.128,118.77,15099,16:00 cierre,fundamental,4083.13,backtest
-2021-08-04,AMT,VENTA,0.1378,241.05,33.23,16:00 cierre,fundamental,5.0957,backtest
+2021-08-04,AMT,VENTA,0.1378,241.05,33.23,16:00 cierre,fundamental,5.09564,backtest
 2021-08-04,BABA,COMPRA,59.0701,188.88,11157.1,16:00 cierre,fundamental,,backtest
 2021-08-04,BAC,COMPRA,333.436,33.46,11157.1,16:00 cierre,fundamental,,backtest
 2021-08-04,CI,VENTA,45.6311,208.74,9525.07,16:00 cierre,fundamental,2422.5,backtest
@@ -6028,7 +6028,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-08-04,ISRG,VENTA,3.6413,330.29,1202.69,16:00 cierre,fundamental,570.799,backtest
 2021-08-04,LOW,COMPRA,4.3396,171.29,743.32,16:00 cierre,fundamental,,backtest
 2021-08-04,MCD,COMPRA,54.0479,206.43,11157.1,16:00 cierre,fundamental,,backtest
-2021-08-04,MRK,VENTA,167.002,63.79,10653.6,16:00 cierre,fundamental,301.046,backtest
+2021-08-04,MRK,VENTA,167.002,63.79,10653.6,16:00 cierre,fundamental,301.04,backtest
 2021-08-04,NVDA,VENTA,40.064,20.15,807.26,16:00 cierre,fundamental,433.471,backtest
 2021-08-04,ORCL,VENTA,1.8059,83.87,151.46,16:00 cierre,fundamental,63.8928,backtest
 2021-08-04,PG,COMPRA,1.7944,124.44,223.29,16:00 cierre,fundamental,,backtest
@@ -6099,10 +6099,10 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-07-20,GS,VENTA,62.0532,319.68,19837,16:00 cierre,claude,2882.43,backtest
 2021-07-20,JPM,VENTA,146.907,131.45,19310.8,16:00 cierre,claude,340.318,backtest
 2021-07-20,LOW,COMPRA,0.5447,175.08,95.37,16:00 cierre,claude,,backtest
-2021-07-20,ORCL,VENTA,27.4096,82.58,2263.36,16:00 cierre,claude,264.464,backtest
+2021-07-20,ORCL,VENTA,27.4096,82.58,2263.36,16:00 cierre,claude,264.465,backtest
 2021-07-20,PLD,COMPRA,182.305,109.02,19874,16:00 cierre,claude,,backtest
 2021-07-20,PM,COMPRA,269.177,73.86,19882,16:00 cierre,claude,,backtest
-2021-07-20,SCHW,VENTA,292.174,63.17,18457.2,16:00 cierre,claude,2209.97,backtest
+2021-07-20,SCHW,VENTA,292.174,63.17,18457.2,16:00 cierre,claude,2209.96,backtest
 2021-07-20,SPGI,COMPRA,52.8597,376.13,19882,16:00 cierre,claude,,backtest
 2021-07-20,TGT,VENTA,97.1712,215.71,20960.4,16:00 cierre,claude,1990.18,backtest
 2021-07-16,BOOT,VENTA,255.599,77.34,19768,16:00 cierre,minervini,-89.4665,backtest
@@ -6183,7 +6183,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-06-04,ADBE,COMPRA,0.3958,504.5,199.68,16:00 cierre,fundamental,,backtest
 2021-06-04,ADP,VENTA,59.3736,174.16,10340.7,16:00 cierre,fundamental,434.386,backtest
 2021-06-04,AMD,COMPRA,5.4912,81.58,447.97,16:00 cierre,fundamental,,backtest
-2021-06-04,AMT,VENTA,2.1193,223.4,473.45,16:00 cierre,fundamental,40.9638,backtest
+2021-06-04,AMT,VENTA,2.1193,223.4,473.45,16:00 cierre,fundamental,40.9629,backtest
 2021-06-04,CI,VENTA,0.4712,227.19,107.04,16:00 cierre,fundamental,33.7091,backtest
 2021-06-04,GOOG,VENTA,4.498,121.34,545.81,16:00 cierre,fundamental,50.5226,backtest
 2021-06-04,GOOGL,VENTA,3.0511,118.46,361.43,16:00 cierre,fundamental,27.8336,backtest
@@ -6268,7 +6268,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-05-19,BAC,VENTA,23.3981,36.54,855.02,16:00 cierre,claude,79.1965,backtest
 2021-05-19,C,VENTA,303.757,63.63,19329.4,16:00 cierre,claude,1806.72,backtest
 2021-05-19,CI,VENTA,76.9601,235.71,18139.9,16:00 cierre,claude,625.925,backtest
-2021-05-19,GM,VENTA,328.503,53.11,17446,16:00 cierre,claude,-74.561,backtest
+2021-05-19,GM,VENTA,328.503,53.11,17446,16:00 cierre,claude,-74.5557,backtest
 2021-05-19,GOOG,COMPRA,7.1734,114.26,819.65,16:00 cierre,claude,,backtest
 2021-05-19,GOOGL,COMPRA,164.175,112.42,18456.2,16:00 cierre,claude,,backtest
 2021-05-19,GS,VENTA,1.4829,313.03,464.2,16:00 cierre,claude,61.5478,backtest
@@ -6340,7 +6340,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-04-23,HOV,COMPRA,346.346,121.94,42233.5,intradía,minervini,,backtest
 2021-04-23,SPY,VENTA,216.839,386.01,83701.7,16:00 cierre,minervini,6839.95,backtest
 2021-04-20,ADP,COMPRA,103.165,169.84,17521.3,16:00 cierre,claude,,backtest
-2021-04-20,AMAT,VENTA,150.174,122.75,18434.5,16:00 cierre,claude,2781.66,backtest
+2021-04-20,AMAT,VENTA,150.174,122.75,18434.5,16:00 cierre,claude,2781.65,backtest
 2021-04-20,BAC,COMPRA,528.464,33.16,17521.3,16:00 cierre,claude,,backtest
 2021-04-20,C,COMPRA,303.757,57.68,17521.3,16:00 cierre,claude,,backtest
 2021-04-20,CI,COMPRA,76.9601,227.58,17514.3,16:00 cierre,claude,,backtest
@@ -6348,7 +6348,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-04-20,GOOG,VENTA,8.484,113.52,963.08,16:00 cierre,claude,105.181,backtest
 2021-04-20,GOOGL,VENTA,164.144,112.79,18513.8,16:00 cierre,claude,2047.65,backtest
 2021-04-20,GS,COMPRA,5.6731,289.88,1644.52,16:00 cierre,claude,,backtest
-2021-04-20,INTU,VENTA,45.1188,388.57,17531.7,16:00 cierre,claude,926.318,backtest
+2021-04-20,INTU,VENTA,45.1188,388.57,17531.7,16:00 cierre,claude,926.308,backtest
 2021-04-20,JPM,COMPRA,12.162,130.31,1584.86,16:00 cierre,claude,,backtest
 2021-04-20,LOW,VENTA,102.433,182.14,18656.8,16:00 cierre,claude,2190.89,backtest
 2021-04-20,LRCX,VENTA,321.347,57.92,18613.5,16:00 cierre,claude,2146.19,backtest
@@ -6364,7 +6364,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-04-06,ADP,COMPRA,59.3736,166.84,9906.12,16:00 cierre,fundamental,,backtest
 2021-04-06,AMAT,VENTA,94.7693,133.21,12624,16:00 cierre,fundamental,3606.26,backtest
 2021-04-06,AMD,COMPRA,19.0319,81.44,1549.96,16:00 cierre,fundamental,,backtest
-2021-04-06,AMT,COMPRA,48.5425,204.07,9906.12,16:00 cierre,fundamental,,backtest
+2021-04-06,AMT,COMPRA,48.5424,204.07,9906.12,16:00 cierre,fundamental,,backtest
 2021-04-06,CI,COMPRA,0.1708,214.79,36.68,16:00 cierre,fundamental,,backtest
 2021-04-06,GOOG,COMPRA,89.9675,110.11,9906.12,16:00 cierre,fundamental,,backtest
 2021-04-06,GOOGL,COMPRA,90.6013,109.34,9906.12,16:00 cierre,fundamental,,backtest
@@ -6451,7 +6451,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-03-19,MRK,VENTA,263.689,61.98,16342.4,16:00 cierre,claude,-202.552,backtest
 2021-03-19,MU,VENTA,182.579,88.25,16111.8,16:00 cierre,claude,351.456,backtest
 2021-03-19,ORCL,VENTA,274.825,61.22,16825.1,16:00 cierre,claude,1589.42,backtest
-2021-03-19,SCHW,VENTA,5.6074,61.25,343.48,16:00 cierre,claude,36.4354,backtest
+2021-03-19,SCHW,VENTA,5.6074,61.25,343.48,16:00 cierre,claude,36.4353,backtest
 2021-03-19,TXN,COMPRA,5.0051,150.32,752.38,16:00 cierre,claude,,backtest
 2021-03-09,ADBE,COMPRA,25.4759,439.18,11188.5,16:00 cierre,hqdb,,backtest
 2021-03-01,AAPL,COMPRA,2.0204,124.15,250.83,16:00 cierre,canasta,,backtest
@@ -6514,18 +6514,18 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2021-02-25,SPY,COMPRA,108.494,352.98,38296.3,16:00 cierre,minervini,,backtest
 2021-02-24,CPRI,VENTA,429.382,48.5,20826.7,intradía,minervini,3469.4,backtest
 2021-02-24,SPY,COMPRA,3.0853,361.69,1115.95,16:00 cierre,minervini,,backtest
-2021-02-18,AAPL,VENTA,126.984,126.02,16002.1,16:00 cierre,claude,5741.61,backtest
-2021-02-18,AMAT,VENTA,5.4818,108.08,592.45,16:00 cierre,claude,22.0055,backtest
-2021-02-18,AMD,VENTA,176.038,88.64,15604,16:00 cierre,claude,-142.586,backtest
+2021-02-18,AAPL,VENTA,126.984,126.02,16002.1,16:00 cierre,claude,5741.62,backtest
+2021-02-18,AMAT,VENTA,5.4818,108.08,592.45,16:00 cierre,claude,22.0052,backtest
+2021-02-18,AMD,VENTA,176.038,88.64,15604,16:00 cierre,claude,-142.596,backtest
 2021-02-18,GM,COMPRA,315.953,49.88,15761.1,16:00 cierre,claude,,backtest
 2021-02-18,GS,COMPRA,58.4561,269.62,15761.1,16:00 cierre,claude,,backtest
-2021-02-18,INTU,VENTA,3.0952,397.6,1230.65,16:00 cierre,claude,90.1772,backtest
+2021-02-18,INTU,VENTA,3.0952,397.6,1230.65,16:00 cierre,claude,90.1765,backtest
 2021-02-18,JPM,COMPRA,124.737,126.36,15761.1,16:00 cierre,claude,,backtest
 2021-02-18,MRK,COMPRA,24.8805,59.77,1487.15,16:00 cierre,claude,,backtest
 2021-02-18,MU,COMPRA,182.579,86.33,15761.1,16:00 cierre,claude,,backtest
 2021-02-18,ORCL,VENTA,3.2413,57.35,185.89,16:00 cierre,claude,6.20184,backtest
 2021-02-18,QCOM,VENTA,109.363,126.52,13837.1,16:00 cierre,claude,-436.419,backtest
-2021-02-18,SCHW,VENTA,13.1747,57.43,756.67,16:00 cierre,claude,35.2784,backtest
+2021-02-18,SCHW,VENTA,13.1747,57.43,756.67,16:00 cierre,claude,35.2782,backtest
 2021-02-18,TGT,VENTA,99.4941,161.57,16075.7,16:00 cierre,claude,1706.97,backtest
 2021-02-18,TXN,VENTA,1.9364,150.78,291.97,16:00 cierre,claude,64.5598,backtest
 2021-02-03,AAPL,VENTA,2.6198,129.93,340.39,16:00 cierre,fundamental,227.816,backtest
@@ -6776,7 +6776,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-12-01,VCEL,VENTA,30.2127,25.82,780.09,16:00 cierre,canasta,299.031,backtest
 2020-12-01,VZ,COMPRA,4.5228,42.1,190.39,16:00 cierre,canasta,,backtest
 2020-12-01,WMT,COMPRA,1.5122,46.97,71.03,16:00 cierre,canasta,,backtest
-2020-12-01,WWD,VENTA,39.1119,109.57,4285.61,16:00 cierre,canasta,1098.1,backtest
+2020-12-01,WWD,VENTA,39.1119,109.57,4285.61,16:00 cierre,canasta,1098.12,backtest
 2020-11-16,GRBK,VENTA,810.352,22.75,18437.1,intradía,minervini,3071.23,backtest
 2020-11-16,SPY,COMPRA,8.1718,333.32,2723.77,16:00 cierre,minervini,,backtest
 2020-11-16,AAPL,VENTA,3.3155,116.7,386.92,16:00 cierre,claude,123.004,backtest
@@ -6788,7 +6788,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-11-16,LOW,COMPRA,7.6694,144.49,1108.15,16:00 cierre,claude,,backtest
 2020-11-16,MCD,COMPRA,3.4269,187.2,641.52,16:00 cierre,claude,,backtest
 2020-11-16,MRK,COMPRA,238.136,63.05,15015.6,16:00 cierre,claude,,backtest
-2020-11-16,NVDA,VENTA,1109.21,13.42,14886.1,16:00 cierre,claude,4735.63,backtest
+2020-11-16,NVDA,VENTA,1109.21,13.42,14886.1,16:00 cierre,claude,4735.64,backtest
 2020-11-16,ORCL,COMPRA,11.3205,52.6,595.49,16:00 cierre,claude,,backtest
 2020-11-16,QCOM,COMPRA,115.064,130.5,15015.6,16:00 cierre,claude,,backtest
 2020-11-16,TXN,VENTA,6.1408,134.41,825.41,16:00 cierre,claude,104.21,backtest
@@ -6847,7 +6847,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-11-02,VCEL,COMPRA,8.9785,19.08,171.31,16:00 cierre,canasta,,backtest
 2020-11-02,VZ,VENTA,0.3294,40.09,13.21,16:00 cierre,canasta,2.11617,backtest
 2020-11-02,WMT,VENTA,1.2716,43.2,54.94,16:00 cierre,canasta,20.3868,backtest
-2020-11-02,WWD,VENTA,1.5079,81.86,123.43,16:00 cierre,canasta,0.551959,backtest
+2020-11-02,WWD,VENTA,1.5079,81.86,123.43,16:00 cierre,canasta,0.552262,backtest
 2020-10-27,INTC,COMPRA,262.867,40.96,10767.5,16:00 cierre,hqdb,,backtest
 2020-10-16,AAPL,VENTA,0.164,115.26,18.9,16:00 cierre,claude,5.84819,backtest
 2020-10-16,AJG,COMPRA,149.713,101.57,15206.3,16:00 cierre,claude,,backtest
@@ -6881,7 +6881,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-10-05,DHR,COMPRA,17.5234,187.77,3290.4,16:00 cierre,canasta,,backtest
 2020-10-05,DIS,COMPRA,2.0994,118.69,249.18,16:00 cierre,canasta,,backtest
 2020-10-05,HD,VENTA,0.4695,241.53,113.41,16:00 cierre,canasta,48.8643,backtest
-2020-10-05,HDB,VENTA,4.9369,24.39,120.43,16:00 cierre,canasta,5.53337,backtest
+2020-10-05,HDB,VENTA,4.9369,24.39,120.43,16:00 cierre,canasta,5.53338,backtest
 2020-10-05,INTC,VENTA,1.4639,46.39,67.91,16:00 cierre,canasta,5.2432,backtest
 2020-10-05,IRLA,VENTA,0.0527,10234,539.57,16:00 cierre,canasta,155.978,backtest
 2020-10-05,JNJ,COMPRA,0.3564,125.07,44.57,16:00 cierre,canasta,,backtest
@@ -6948,7 +6948,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-09-17,HD,COMPRA,58.9097,239.7,14120.5,16:00 cierre,claude,,backtest
 2020-09-17,ISRG,COMPRA,62.2167,226.96,14120.5,16:00 cierre,claude,,backtest
 2020-09-17,LLY,VENTA,97.3824,143.09,13934,16:00 cierre,claude,-58.0324,backtest
-2020-09-17,LOW,VENTA,2.692,145.67,392.14,16:00 cierre,claude,48.4442,backtest
+2020-09-17,LOW,VENTA,2.692,145.67,392.14,16:00 cierre,claude,48.4443,backtest
 2020-09-17,NOW,VENTA,159.885,90.76,14511.1,16:00 cierre,claude,1809.66,backtest
 2020-09-17,NVDA,VENTA,8.6969,12.38,107.63,16:00 cierre,claude,28.0856,backtest
 2020-09-17,ORCL,VENTA,276.616,55.17,15260.4,16:00 cierre,claude,1664.25,backtest
@@ -7012,7 +7012,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-09-04,VCEL,COMPRA,5.1618,15.89,82.02,16:00 cierre,canasta,,backtest
 2020-09-04,VZ,COMPRA,0.1782,41.58,7.41,16:00 cierre,canasta,,backtest
 2020-09-04,WMT,VENTA,4.8455,43.95,212.97,16:00 cierre,canasta,82.8048,backtest
-2020-09-04,WWD,COMPRA,39.9053,81.5,3252.41,16:00 cierre,canasta,,backtest
+2020-09-04,WWD,COMPRA,39.9054,81.5,3252.41,16:00 cierre,canasta,,backtest
 2020-09-03,PZZA,VENTA,202.444,78.41,15873.8,16:00 cierre,minervini,1092.75,backtest
 2020-09-03,SPY,COMPRA,94.0759,316.26,29752,16:00 cierre,minervini,,backtest
 2020-08-18,AAPL,VENTA,19.7089,111.91,2205.64,16:00 cierre,claude,667.358,backtest
@@ -7086,7 +7086,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-08-04,ABBV,COMPRA,4.0011,74.32,297.37,16:00 cierre,fundamental,,backtest
 2020-08-04,ADBE,VENTA,1.5668,446.92,700.21,16:00 cierre,fundamental,447.42,backtest
 2020-08-04,ADP,VENTA,58.2655,118.4,6898.77,16:00 cierre,fundamental,-867.819,backtest
-2020-08-04,AMGN,VENTA,41.4663,200.05,8295.52,16:00 cierre,fundamental,773.213,backtest
+2020-08-04,AMGN,VENTA,41.4663,200.05,8295.51,16:00 cierre,fundamental,773.213,backtest
 2020-08-04,BAC,VENTA,328.503,21.38,7024.95,16:00 cierre,fundamental,1436.22,backtest
 2020-08-04,CI,COMPRA,51.621,155.18,8010.39,16:00 cierre,fundamental,,backtest
 2020-08-04,CL,COMPRA,120.859,66.28,8010.39,16:00 cierre,fundamental,,backtest
@@ -7110,7 +7110,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-08-04,VZ,COMPRA,7.9182,39.82,315.27,16:00 cierre,fundamental,,backtest
 2020-07-29,MPWR,COMPRA,62.4652,244.57,15277,intradía,minervini,,backtest
 2020-07-29,SPY,VENTA,101.488,297.7,30212.5,16:00 cierre,minervini,2542.06,backtest
-2020-07-20,AAPL,VENTA,1.6144,95.08,153.49,16:00 cierre,claude,27.4944,backtest
+2020-07-20,AAPL,VENTA,1.6144,95.08,153.49,16:00 cierre,claude,27.4945,backtest
 2020-07-20,ABBV,COMPRA,175.396,78.46,13761.7,16:00 cierre,claude,,backtest
 2020-07-20,ADBE,COMPRA,0.6402,455.27,291.46,16:00 cierre,claude,,backtest
 2020-07-20,AMZN,VENTA,93.7485,159.84,14985,16:00 cierre,claude,2850.42,backtest
@@ -7183,7 +7183,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-06-18,ADBE,COMPRA,29.5874,420.46,12440.3,16:00 cierre,claude,,backtest
 2020-06-18,AMZN,COMPRA,63.8452,132.7,8472.19,16:00 cierre,claude,,backtest
 2020-06-18,BIIB,VENTA,11.8056,260.3,3073.01,16:00 cierre,claude,-349.975,backtest
-2020-06-18,GDS,VENTA,57.7943,72.94,4215.52,16:00 cierre,claude,769.819,backtest
+2020-06-18,GDS,VENTA,57.7944,72.94,4215.52,16:00 cierre,claude,769.82,backtest
 2020-06-18,GILD,VENTA,64.7108,58.44,3781.59,16:00 cierre,claude,-282.101,backtest
 2020-06-18,ILMN,COMPRA,35.2241,353.04,12435.4,16:00 cierre,claude,,backtest
 2020-06-18,LLY,COMPRA,57.6777,150.42,8676.05,16:00 cierre,claude,,backtest
@@ -7273,7 +7273,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-06-04,TXN,VENTA,5.7561,107.65,619.65,16:00 cierre,fundamental,114.107,backtest
 2020-06-04,VZ,COMPRA,22.6278,38.91,880.34,16:00 cierre,fundamental,,backtest
 2020-05-26,SPY,COMPRA,409.142,272.65,111553,16:00 cierre,minervini,,backtest
-2020-05-19,AAPL,VENTA,6.4267,75.67,486.34,16:00 cierre,claude,75.1451,backtest
+2020-05-19,AAPL,VENTA,6.4267,75.67,486.34,16:00 cierre,claude,75.1453,backtest
 2020-05-19,ABBV,VENTA,55.9416,71.02,3972.98,16:00 cierre,claude,922.851,backtest
 2020-05-19,ADBE,VENTA,10.6091,372.2,3948.72,16:00 cierre,claude,-117.547,backtest
 2020-05-19,AMZN,COMPRA,29.9034,122.47,3662.16,16:00 cierre,claude,,backtest
@@ -7342,11 +7342,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-05-13,WFC,VENTA,110.338,19.47,2148.05,16:00 cierre,canasta,-2120.67,backtest
 2020-05-13,WMT,COMPRA,3.4141,37.91,129.44,16:00 cierre,canasta,,backtest
 2020-04-30,TXN,VENTA,127.572,96.42,12301.1,16:00 cierre,hqdb,1702.48,backtest
-2020-04-20,AAPL,VENTA,3.9259,66.74,262.03,16:00 cierre,claude,10.8459,backtest
+2020-04-20,AAPL,VENTA,3.9259,66.74,262.03,16:00 cierre,claude,10.846,backtest
 2020-04-20,ABBV,VENTA,7.6224,65.41,498.54,16:00 cierre,claude,82.9827,backtest
 2020-04-20,ADBE,VENTA,0.6611,344.88,228,16:00 cierre,claude,-25.3861,backtest
 2020-04-20,BIIB,VENTA,1.2523,339.41,425.04,16:00 cierre,claude,64.356,backtest
-2020-04-20,BMY,VENTA,92.2641,47.88,4417.6,16:00 cierre,claude,-319.04,backtest
+2020-04-20,BMY,VENTA,92.2641,47.88,4417.6,16:00 cierre,claude,-319.039,backtest
 2020-04-20,CI,VENTA,26.4359,168.77,4461.64,16:00 cierre,claude,997.257,backtest
 2020-04-20,CL,COMPRA,59.0542,61.93,3657.42,16:00 cierre,claude,,backtest
 2020-04-20,COST,COMPRA,13.2338,276.48,3658.88,16:00 cierre,claude,,backtest
@@ -7412,7 +7412,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-04-15,WMT,COMPRA,1.6978,39.29,66.7,16:00 cierre,canasta,,backtest
 2020-04-03,AAPL,COMPRA,5.3042,58.18,308.61,16:00 cierre,fundamental,,backtest
 2020-04-03,ABBV,COMPRA,111.584,56.3,6281.71,16:00 cierre,fundamental,,backtest
-2020-04-03,ADBE,VENTA,0.0659,293.61,19.35,16:00 cierre,fundamental,8.71546,backtest
+2020-04-03,ADBE,VENTA,0.0659,293.61,19.35,16:00 cierre,fundamental,8.71545,backtest
 2020-04-03,ADP,COMPRA,4.4637,110.68,494.04,16:00 cierre,fundamental,,backtest
 2020-04-03,AMGN,VENTA,43.806,167.56,7340.3,16:00 cierre,fundamental,846.379,backtest
 2020-04-03,AMT,COMPRA,34.2904,183.19,6281.71,16:00 cierre,fundamental,,backtest
@@ -7426,7 +7426,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-04-03,LLY,VENTA,10.9468,129.82,1421.08,16:00 cierre,fundamental,230.569,backtest
 2020-04-03,LOW,COMPRA,11.8917,72.41,861.07,16:00 cierre,fundamental,,backtest
 2020-04-03,MCD,COMPRA,2.6713,136.77,365.34,16:00 cierre,fundamental,,backtest
-2020-04-03,MRK,VENTA,9.5867,59.06,566.21,16:00 cierre,fundamental,-26.9906,backtest
+2020-04-03,MRK,VENTA,9.5867,59.06,566.21,16:00 cierre,fundamental,-26.9911,backtest
 2020-04-03,MUFG,COMPRA,240.539,3.33,799.97,16:00 cierre,fundamental,,backtest
 2020-04-03,ORCL,VENTA,20.3421,44.88,913,16:00 cierre,fundamental,-67.4866,backtest
 2020-04-03,PFE,VENTA,308.794,22.75,7024.76,16:00 cierre,fundamental,-840.501,backtest
@@ -7437,8 +7437,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-04-03,TXN,COMPRA,0.7194,83.06,59.75,16:00 cierre,fundamental,,backtest
 2020-04-03,UNP,VENTA,50.0433,119.63,5986.87,16:00 cierre,fundamental,-1883.81,backtest
 2020-04-03,USB,VENTA,193.291,23.69,4579.45,16:00 cierre,fundamental,-2601.56,backtest
-2020-04-03,VZ,VENTA,30.0043,36.8,1104.04,16:00 cierre,fundamental,-72.3429,backtest
-2020-03-19,AAPL,VENTA,150.071,59,8853.42,16:00 cierre,claude,-746.956,backtest
+2020-04-03,VZ,VENTA,30.0043,36.8,1104.04,16:00 cierre,fundamental,-72.3431,backtest
+2020-03-19,AAPL,VENTA,150.071,59,8853.42,16:00 cierre,claude,-746.952,backtest
 2020-03-19,ABBV,COMPRA,63.564,54.52,3465.72,16:00 cierre,claude,,backtest
 2020-03-19,ADBE,VENTA,31.2234,307.51,9601.49,16:00 cierre,claude,-2365.79,backtest
 2020-03-19,ASML,VENTA,54.4959,201.54,10983,16:00 cierre,claude,-5303.85,backtest
@@ -7619,7 +7619,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-01-31,SPY,COMPRA,108.739,291.59,31706.9,16:00 cierre,minervini,,backtest
 2020-01-17,DAR,COMPRA,548.724,29.36,16110.5,intradía,minervini,,backtest
 2020-01-17,SPY,VENTA,108.055,300.85,32508.1,16:00 cierre,minervini,2028.41,backtest
-2020-01-17,AAPL,VENTA,20.4786,76.64,1569.4,16:00 cierre,claude,260.901,backtest
+2020-01-17,AAPL,VENTA,20.4786,76.64,1569.4,16:00 cierre,claude,260.902,backtest
 2020-01-17,ABBV,COMPRA,235.701,67.52,15914.8,16:00 cierre,claude,,backtest
 2020-01-17,AMGN,COMPRA,3.1604,195.61,618.19,16:00 cierre,claude,,backtest
 2020-01-17,BAC,COMPRA,543.422,29.29,15914.8,16:00 cierre,claude,,backtest
@@ -7627,13 +7627,13 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2020-01-17,CVS,VENTA,0.4482,60.79,27.25,16:00 cierre,claude,0.955785,backtest
 2020-01-17,GOOG,VENTA,229.352,73.27,16804.1,16:00 cierre,claude,1422.47,backtest
 2020-01-17,GOOGL,VENTA,229.399,73.22,16797.1,16:00 cierre,claude,1414.42,backtest
-2020-01-17,INTC,VENTA,304.332,52.57,15999.6,16:00 cierre,claude,444.8,backtest
+2020-01-17,INTC,VENTA,304.333,52.57,15999.6,16:00 cierre,claude,444.805,backtest
 2020-01-17,JPM,COMPRA,137.614,115.65,15914.8,16:00 cierre,claude,,backtest
 2020-01-17,LLY,COMPRA,123.3,129.07,15914.8,16:00 cierre,claude,,backtest
 2020-01-17,LOW,COMPRA,1.312,107.3,140.78,16:00 cierre,claude,,backtest
-2020-01-17,MUFG,VENTA,3015.42,4.93,14873.7,16:00 cierre,claude,-509.992,backtest
+2020-01-17,MUFG,VENTA,3015.42,4.93,14873.7,16:00 cierre,claude,-509.991,backtest
 2020-01-17,NVDA,COMPRA,2575.25,6.18,15914.8,16:00 cierre,claude,,backtest
-2020-01-17,ORCL,VENTA,321.838,50.09,16120.2,16:00 cierre,claude,738.71,backtest
+2020-01-17,ORCL,VENTA,321.838,50.09,16120.2,16:00 cierre,claude,738.715,backtest
 2020-01-17,USB,VENTA,339.942,41.55,14124.7,16:00 cierre,claude,-1251.4,backtest
 2020-01-17,AAPL,VENTA,3.6688,76.64,281.17,16:00 cierre,canasta,114.961,backtest
 2020-01-17,ABBV,VENTA,43.099,67.52,2910.09,16:00 cierre,canasta,5.09448,backtest
@@ -7747,7 +7747,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-12-18,WMT,COMPRA,2.8419,36.41,103.48,16:00 cierre,canasta,,backtest
 2019-12-17,MHO,VENTA,660.214,42.39,27986.1,intradía,minervini,-2106.09,backtest
 2019-12-17,SPY,COMPRA,104.319,288.21,30066,16:00 cierre,minervini,,backtest
-2019-12-17,AAPL,VENTA,7.9873,67.42,538.52,16:00 cierre,claude,28.1169,backtest
+2019-12-17,AAPL,VENTA,7.9873,67.42,538.52,16:00 cierre,claude,28.1171,backtest
 2019-12-17,AMGN,VENTA,6.1433,196.7,1208.4,16:00 cierre,claude,109.368,backtest
 2019-12-17,COST,VENTA,56.2065,261.28,14685.9,16:00 cierre,claude,-308.095,backtest
 2019-12-17,CVS,COMPRA,262.237,58.66,15382.1,16:00 cierre,claude,,backtest
@@ -7785,7 +7785,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-12-03,LOW,VENTA,0.0299,100.45,3,16:00 cierre,fundamental,0.431179,backtest
 2019-12-03,MCD,COMPRA,45.7597,163.71,7491.53,16:00 cierre,fundamental,,backtest
 2019-12-03,MRK,COMPRA,2.6701,66.67,178.02,16:00 cierre,fundamental,,backtest
-2019-12-03,MU,VENTA,163.434,44.1,7207.2,16:00 cierre,fundamental,282.279,backtest
+2019-12-03,MU,VENTA,163.434,44.1,7207.2,16:00 cierre,fundamental,282.28,backtest
 2019-12-03,MUFG,COMPRA,1521.04,4.92,7488.53,16:00 cierre,fundamental,,backtest
 2019-12-03,ORCL,COMPRA,8.9354,49.38,441.21,16:00 cierre,fundamental,,backtest
 2019-12-03,PFE,COMPRA,294.119,25.47,7491.53,16:00 cierre,fundamental,,backtest
@@ -7859,7 +7859,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-11-15,EW,COMPRA,184.207,81.88,15082.9,16:00 cierre,claude,,backtest
 2019-11-15,HD,COMPRA,76.0931,198.3,15088.9,16:00 cierre,claude,,backtest
 2019-11-15,INTC,COMPRA,295.131,51.13,15088.9,16:00 cierre,claude,,backtest
-2019-11-15,LMT,VENTA,48.245,324.57,15658.8,16:00 cierre,claude,-99.6228,backtest
+2019-11-15,LMT,VENTA,48.245,324.57,15658.8,16:00 cierre,claude,-99.5903,backtest
 2019-11-15,MCD,VENTA,86.1051,163.39,14068.5,16:00 cierre,claude,-1353.69,backtest
 2019-11-15,MDT,VENTA,4.4584,90.76,404.65,16:00 cierre,claude,12.8118,backtest
 2019-11-15,MRK,VENTA,234.64,64.78,15199.7,16:00 cierre,claude,197.24,backtest
@@ -7922,7 +7922,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-10-22,VZ,VENTA,1.3043,40.46,52.77,16:00 cierre,canasta,12.5039,backtest
 2019-10-22,WMT,VENTA,1.1031,36.16,39.89,16:00 cierre,canasta,14.7471,backtest
 2019-10-17,COST,COMPRA,56.2402,266.76,15002.7,16:00 cierre,claude,,backtest
-2019-10-17,DIS,VENTA,114.793,126.59,14532.1,16:00 cierre,claude,-790.617,backtest
+2019-10-17,DIS,VENTA,114.793,126.59,14532.1,16:00 cierre,claude,-790.604,backtest
 2019-10-17,ECL,VENTA,82.7327,179.59,14857.7,16:00 cierre,claude,-210.138,backtest
 2019-10-17,ICE,VENTA,176.599,85.91,15171.3,16:00 cierre,claude,275.896,backtest
 2019-10-17,LMT,COMPRA,2.3798,310.97,740.05,16:00 cierre,claude,,backtest
@@ -7933,7 +7933,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-10-17,NEE,COMPRA,311.683,48.13,15002.7,16:00 cierre,claude,,backtest
 2019-10-17,SIRI,VENTA,4.3486,52.23,227.14,16:00 cierre,claude,3.14635,backtest
 2019-10-17,SYK,COMPRA,1.4207,199.95,284.06,16:00 cierre,claude,,backtest
-2019-10-17,T,VENTA,881.951,17.84,15730.8,16:00 cierre,claude,715.579,backtest
+2019-10-17,T,VENTA,881.951,17.84,15730.8,16:00 cierre,claude,715.58,backtest
 2019-10-17,USB,COMPRA,367.736,40.78,14996.7,16:00 cierre,claude,,backtest
 2019-10-17,ZTS,VENTA,5.4728,119.28,652.78,16:00 cierre,claude,26.582,backtest
 2019-10-15,SPY,COMPRA,100.52,269.55,27095.5,16:00 cierre,minervini,,backtest
@@ -8019,11 +8019,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-09-18,AAPL,VENTA,301.026,53.4,16075.7,16:00 cierre,claude,1510.71,backtest
 2019-09-18,ADP,VENTA,106.103,134.25,14243.9,16:00 cierre,claude,-211.944,backtest
 2019-09-18,DHR,VENTA,125.261,123.1,15419.4,16:00 cierre,claude,250.646,backtest
-2019-09-18,DIS,VENTA,2.5255,130.83,330.41,16:00 cierre,claude,-6.68576,backtest
+2019-09-18,DIS,VENTA,2.5255,130.83,330.41,16:00 cierre,claude,-6.68547,backtest
 2019-09-18,ECL,COMPRA,3.9464,181.46,716.1,16:00 cierre,claude,,backtest
-2019-09-18,HDB,VENTA,600.095,23.9,14341.4,16:00 cierre,claude,-831.065,backtest
+2019-09-18,HDB,VENTA,600.095,23.9,14341.4,16:00 cierre,claude,-831.062,backtest
 2019-09-18,ICE,VENTA,3.3639,85.04,286.07,16:00 cierre,claude,2.32875,backtest
-2019-09-18,LMT,COMPRA,45.8651,327.45,15018.4,16:00 cierre,claude,,backtest
+2019-09-18,LMT,COMPRA,45.8652,327.45,15018.4,16:00 cierre,claude,,backtest
 2019-09-18,MCD,COMPRA,1.9247,177.25,341.15,16:00 cierre,claude,,backtest
 2019-09-18,MSFT,VENTA,1.3312,130,173.06,16:00 cierre,claude,0.139216,backtest
 2019-09-18,SIRI,COMPRA,291.466,51.51,15012.4,16:00 cierre,claude,,backtest
@@ -8121,7 +8121,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-08-05,MUFG,VENTA,1513.63,4.4,6653.62,16:00 cierre,fundamental,146.43,backtest
 2019-08-05,ORCL,VENTA,1.5548,48.41,75.27,16:00 cierre,fundamental,0.552945,backtest
 2019-08-05,PM,VENTA,123.972,55.43,6872.26,16:00 cierre,fundamental,355.618,backtest
-2019-08-05,SCHW,VENTA,165.361,34.96,5780.89,16:00 cierre,fundamental,-840.376,backtest
+2019-08-05,SCHW,VENTA,165.361,34.96,5780.89,16:00 cierre,fundamental,-840.366,backtest
 2019-08-05,SIRI,VENTA,16.5308,48.67,804.56,16:00 cierre,fundamental,103.725,backtest
 2019-08-05,SYK,VENTA,2.2481,190.31,427.83,16:00 cierre,fundamental,35.3855,backtest
 2019-08-05,T,VENTA,22.6421,15.51,351.27,16:00 cierre,fundamental,25.4485,backtest
@@ -8266,7 +8266,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-06-19,NSC,COMPRA,86.5487,165.59,14331.4,16:00 cierre,claude,,backtest
 2019-06-19,ORCL,COMPRA,12.8464,47.25,606.95,16:00 cierre,claude,,backtest
 2019-06-19,PYPL,VENTA,2.3427,115.57,270.74,16:00 cierre,claude,22.6076,backtest
-2019-06-19,SPGI,VENTA,4.5239,204.76,926.32,16:00 cierre,claude,56.4717,backtest
+2019-06-19,SPGI,VENTA,4.5239,204.76,926.32,16:00 cierre,claude,56.4715,backtest
 2019-06-19,SYK,COMPRA,77.4787,185.05,14337.1,16:00 cierre,claude,,backtest
 2019-06-19,TBB,COMPRA,829.886,17.22,14288.3,16:00 cierre,claude,,backtest
 2019-06-19,TJX,COMPRA,292.322,49.05,14337.1,16:00 cierre,claude,,backtest
@@ -8284,17 +8284,17 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-06-05,BIIB,VENTA,29.5852,226.09,6688.91,16:00 cierre,fundamental,-2183.43,backtest
 2019-06-05,BMY,COMPRA,185.959,35.04,6516.15,16:00 cierre,fundamental,,backtest
 2019-06-05,ISRG,COMPRA,40.3011,161.69,6516.15,16:00 cierre,fundamental,,backtest
-2019-06-05,LLY,VENTA,60.9115,106.99,6517.11,16:00 cierre,fundamental,-439.559,backtest
+2019-06-05,LLY,VENTA,60.9115,106.99,6517.1,16:00 cierre,fundamental,-439.559,backtest
 2019-06-05,LOW,COMPRA,6.9723,83.54,582.46,16:00 cierre,fundamental,,backtest
 2019-06-05,LVS,VENTA,120.614,48.39,5836.61,16:00 cierre,fundamental,-1117.18,backtest
 2019-06-05,MCD,COMPRA,38.8583,167.69,6516.15,16:00 cierre,fundamental,,backtest
 2019-06-05,MRK,COMPRA,105.941,61.51,6516.15,16:00 cierre,fundamental,,backtest
-2019-06-05,MU,VENTA,166.355,32.51,5407.53,16:00 cierre,fundamental,-846.741,backtest
+2019-06-05,MU,VENTA,166.355,32.51,5407.53,16:00 cierre,fundamental,-846.737,backtest
 2019-06-05,MUFG,COMPRA,1513.63,4.3,6513.55,16:00 cierre,fundamental,,backtest
-2019-06-05,NVDA,VENTA,1494.79,3.5,5226.46,16:00 cierre,fundamental,81.5608,backtest
+2019-06-05,NVDA,VENTA,1494.79,3.5,5226.46,16:00 cierre,fundamental,81.561,backtest
 2019-06-05,ORCL,VENTA,5.3109,46.73,248.16,16:00 cierre,fundamental,-7.03356,backtest
 2019-06-05,PM,COMPRA,123.972,52.56,6516.15,16:00 cierre,fundamental,,backtest
-2019-06-05,SCHW,VENTA,7.5567,39.41,297.78,16:00 cierre,fundamental,-4.77633,backtest
+2019-06-05,SCHW,VENTA,7.5567,39.41,297.78,16:00 cierre,fundamental,-4.7759,backtest
 2019-06-05,SIRI,COMPRA,153.638,42.4,6513.55,16:00 cierre,fundamental,,backtest
 2019-06-05,SPGI,VENTA,36.9343,195.62,7224.97,16:00 cierre,fundamental,883.26,backtest
 2019-06-05,SYK,COMPRA,37.3269,174.57,6516.15,16:00 cierre,fundamental,,backtest
@@ -8304,7 +8304,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-06-05,TXN,VENTA,2.8479,89.09,253.72,16:00 cierre,fundamental,8.03845,backtest
 2019-06-05,USB,VENTA,21.2613,38.57,820.02,16:00 cierre,fundamental,42.5006,backtest
 2019-06-05,VRTX,VENTA,37.7762,173.27,6545.47,16:00 cierre,fundamental,-410.998,backtest
-2019-06-05,VZ,VENTA,182.72,37.19,6794.63,16:00 cierre,fundamental,1151.65,backtest
+2019-06-05,VZ,VENTA,182.72,37.19,6794.63,16:00 cierre,fundamental,1151.64,backtest
 2019-06-05,MO,COMPRA,6.7349,27.51,185.25,16:00 cierre,fundamental,,backtest
 2019-06-04,CTRE,VENTA,795.126,16.41,13048.4,16:00 cierre,minervini,348.709,backtest
 2019-06-04,SPY,COMPRA,108.285,250.62,27138.4,16:00 cierre,minervini,,backtest
@@ -8468,20 +8468,20 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-04-04,LMT,VENTA,26.7924,244.15,6541.35,16:00 cierre,fundamental,31.5688,backtest
 2019-04-04,LOW,VENTA,5.5213,97.94,540.75,16:00 cierre,fundamental,64.3248,backtest
 2019-04-04,LVS,COMPRA,120.614,57.65,6953.69,16:00 cierre,fundamental,,backtest
-2019-04-04,MU,VENTA,1.9042,41.82,79.63,16:00 cierre,fundamental,8.03579,backtest
+2019-04-04,MU,VENTA,1.9042,41.82,79.63,16:00 cierre,fundamental,8.03583,backtest
 2019-04-04,NVDA,VENTA,262.847,4.65,1223.24,16:00 cierre,fundamental,316.616,backtest
 2019-04-04,ORCL,COMPRA,144.763,48.05,6956.48,16:00 cierre,fundamental,,backtest
 2019-04-04,PFE,VENTA,234.332,27.83,6520.83,16:00 cierre,fundamental,-419.046,backtest
 2019-04-04,PNC,VENTA,68.5274,97.32,6669.29,16:00 cierre,fundamental,196.627,backtest
-2019-04-04,SCHW,COMPRA,19.3429,40.23,778.17,16:00 cierre,fundamental,,backtest
+2019-04-04,SCHW,COMPRA,19.3429,40.23,778.16,16:00 cierre,fundamental,,backtest
 2019-04-04,SPGI,VENTA,0.7759,188.35,146.14,16:00 cierre,fundamental,12.9144,backtest
 2019-04-04,TJX,VENTA,4.9461,48.93,242.01,16:00 cierre,fundamental,-0.78707,backtest
 2019-04-04,TXN,VENTA,2.6896,91.55,246.23,16:00 cierre,fundamental,14.208,backtest
 2019-04-04,UNP,VENTA,47.862,142.45,6818.14,16:00 cierre,fundamental,1560.38,backtest
 2019-04-04,USB,COMPRA,190.142,36.57,6953.69,16:00 cierre,fundamental,,backtest
 2019-04-04,VRTX,COMPRA,37.7762,184.15,6956.48,16:00 cierre,fundamental,,backtest
-2019-04-04,VZ,VENTA,2.9335,38.07,111.68,16:00 cierre,fundamental,21.0707,backtest
-2019-04-04,MO,VENTA,11.4157,30.22,345.03,16:00 cierre,fundamental,-4.76075,backtest
+2019-04-04,VZ,VENTA,2.9335,38.07,111.69,16:00 cierre,fundamental,21.0706,backtest
+2019-04-04,MO,VENTA,11.4156,30.22,345.03,16:00 cierre,fundamental,-4.76053,backtest
 2019-04-03,AAPL,VENTA,4.1858,46.47,194.53,16:00 cierre,canasta,3.15221,backtest
 2019-04-03,ABBV,VENTA,0.8729,60.26,52.61,16:00 cierre,canasta,6.92694,backtest
 2019-04-03,ABT,COMPRA,0.749,68.95,51.65,16:00 cierre,canasta,,backtest
@@ -8537,7 +8537,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-03-21,PAYC,COMPRA,72.8734,180.12,13125.7,intradía,minervini,,backtest
 2019-03-21,SPY,VENTA,104.238,254.37,26515.2,16:00 cierre,minervini,751.728,backtest
 2019-03-20,AMT,VENTA,93.6799,154.74,14495.6,16:00 cierre,claude,1478.9,backtest
-2019-03-20,AVGO,VENTA,580.214,24.15,14011.8,16:00 cierre,claude,980.803,backtest
+2019-03-20,AVGO,VENTA,580.214,24.15,14011.8,16:00 cierre,claude,980.793,backtest
 2019-03-20,BA,COMPRA,37.5982,367.35,13811.7,16:00 cierre,claude,,backtest
 2019-03-20,CSCO,COMPRA,323.066,42.75,13811.7,16:00 cierre,claude,,backtest
 2019-03-20,ECL,VENTA,1.5002,160.73,241.12,16:00 cierre,claude,10.5068,backtest
@@ -8546,11 +8546,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-03-20,MDLZ,COMPRA,348.23,39.66,13811.7,16:00 cierre,claude,,backtest
 2019-03-20,MRK,VENTA,3.3199,61.8,205.18,16:00 cierre,claude,12.7851,backtest
 2019-03-20,ORCL,COMPRA,293.861,47,13811.7,16:00 cierre,claude,,backtest
-2019-03-20,PFE,VENTA,484.589,27.46,13305,16:00 cierre,claude,-190.029,backtest
+2019-03-20,PFE,VENTA,484.589,27.46,13305,16:00 cierre,claude,-190.039,backtest
 2019-03-20,PG,COMPRA,1.6594,83.45,138.48,16:00 cierre,claude,,backtest
 2019-03-20,SBUX,COMPRA,1.6096,60.41,97.24,16:00 cierre,claude,,backtest
 2019-03-20,VRTX,VENTA,71.929,179.98,12945.8,16:00 cierre,claude,-494.869,backtest
-2019-03-20,VZ,VENTA,375.641,37.22,13981.3,16:00 cierre,claude,696.447,backtest
+2019-03-20,VZ,VENTA,375.641,37.22,13981.3,16:00 cierre,claude,696.448,backtest
 2019-03-12,OFG,VENTA,765.141,16.87,12905,16:00 cierre,minervini,-157.268,backtest
 2019-03-12,SPY,COMPRA,103.606,248.6,25756,16:00 cierre,minervini,,backtest
 2019-03-07,CTRE,COMPRA,795.126,15.97,12699.3,intradía,minervini,,backtest
@@ -8619,12 +8619,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-02-19,OFG,COMPRA,765.141,17.08,13065.2,intradía,minervini,,backtest
 2019-02-19,SPY,VENTA,211.89,247.14,52365.9,16:00 cierre,minervini,707.279,backtest
 2019-02-19,AMT,COMPRA,63.7924,143.47,9152.56,16:00 cierre,claude,,backtest
-2019-02-19,AVGO,COMPRA,391.214,23.16,9062.47,16:00 cierre,claude,,backtest
+2019-02-19,AVGO,COMPRA,391.214,23.16,9062.48,16:00 cierre,claude,,backtest
 2019-02-19,ECL,COMPRA,87.3973,153.73,13435.3,16:00 cierre,claude,,backtest
 2019-02-19,HCA,VENTA,31.6927,134.13,4251.04,16:00 cierre,claude,282.042,backtest
 2019-02-19,MCD,COMPRA,64.1111,148.38,9512.52,16:00 cierre,claude,,backtest
 2019-02-19,MRK,COMPRA,156.608,59.26,9280.66,16:00 cierre,claude,,backtest
-2019-02-19,PFE,COMPRA,339.803,27.74,9424.83,16:00 cierre,claude,,backtest
+2019-02-19,PFE,COMPRA,339.803,27.74,9424.84,16:00 cierre,claude,,backtest
 2019-02-19,PG,COMPRA,110.474,82.03,9062.34,16:00 cierre,claude,,backtest
 2019-02-19,SBUX,COMPRA,153.42,59.21,9083.61,16:00 cierre,claude,,backtest
 2019-02-19,TMO,VENTA,17.0284,245.46,4179.87,16:00 cierre,claude,210.891,backtest
@@ -8696,10 +8696,10 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-02-04,INTU,VENTA,0.0959,208.35,19.97,16:00 cierre,fundamental,-0.515428,backtest
 2019-02-04,LMT,COMPRA,0.8976,241.67,216.92,16:00 cierre,fundamental,,backtest
 2019-02-04,LOW,VENTA,0.9976,84.59,84.39,16:00 cierre,fundamental,-1.69562,backtest
-2019-02-04,MU,COMPRA,0.8742,38.48,33.64,16:00 cierre,fundamental,,backtest
+2019-02-04,MU,COMPRA,0.8743,38.48,33.64,16:00 cierre,fundamental,,backtest
 2019-02-04,NVDA,COMPRA,198.388,3.68,730.85,16:00 cierre,fundamental,,backtest
 2019-02-04,ORCL,VENTA,145.116,45.56,6611.94,16:00 cierre,fundamental,154.847,backtest
-2019-02-04,PFE,COMPRA,23.4366,27.63,647.6,16:00 cierre,fundamental,,backtest
+2019-02-04,PFE,COMPRA,23.4367,27.63,647.6,16:00 cierre,fundamental,,backtest
 2019-02-04,PG,VENTA,81.8034,80.42,6578.9,16:00 cierre,fundamental,285.729,backtest
 2019-02-04,PNC,COMPRA,68.5274,94.45,6472.46,16:00 cierre,fundamental,,backtest
 2019-02-04,SBUX,VENTA,112.413,56.7,6374.02,16:00 cierre,fundamental,80.9284,backtest
@@ -8709,7 +8709,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-02-04,TXN,COMPRA,0.1232,82.3,10.14,16:00 cierre,fundamental,,backtest
 2019-02-04,UNP,VENTA,0.8768,135.29,118.62,16:00 cierre,fundamental,22.3073,backtest
 2019-02-04,VZ,COMPRA,22.2665,34.88,776.59,16:00 cierre,fundamental,,backtest
-2019-02-04,MO,COMPRA,27.8054,26.8,745.27,16:00 cierre,fundamental,,backtest
+2019-02-04,MO,COMPRA,27.8052,26.8,745.26,16:00 cierre,fundamental,,backtest
 2019-01-17,AMT,VENTA,0.7106,132.79,94.37,16:00 cierre,claude,2.47714,backtest
 2019-01-17,AVGO,COMPRA,189,21,3968.9,16:00 cierre,claude,,backtest
 2019-01-17,ECL,VENTA,28.7647,140.14,4031.01,16:00 cierre,claude,76.1951,backtest
@@ -8722,7 +8722,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2019-01-17,SBUX,COMPRA,0.4466,53.93,24.08,16:00 cierre,claude,,backtest
 2019-01-17,TJX,VENTA,99.321,43.12,4283.06,16:00 cierre,claude,-395.116,backtest
 2019-01-17,TMO,COMPRA,17.0284,233.08,3968.9,16:00 cierre,claude,,backtest
-2019-01-17,VZ,VENTA,2.5014,36.68,91.75,16:00 cierre,claude,5.84971,backtest
+2019-01-17,VZ,VENTA,2.5014,36.68,91.75,16:00 cierre,claude,5.84973,backtest
 2019-01-07,AAPL,COMPRA,7.7459,35.04,271.43,16:00 cierre,canasta,,backtest
 2019-01-07,ABBV,VENTA,1.6091,64.76,104.2,16:00 cierre,canasta,22.1223,backtest
 2019-01-07,ABT,VENTA,0.349,59.68,20.83,16:00 cierre,canasta,2.58676,backtest
@@ -8778,12 +8778,12 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-12-21,GOOGL,COMPRA,195.085,49.06,9570.4,16:00 cierre,hqdb,,backtest
 2018-12-17,AMT,COMPRA,30.5982,129.3,3956.47,16:00 cierre,claude,,backtest
 2018-12-17,BIIB,VENTA,12.8182,313.1,4013.37,16:00 cierre,claude,-5.76158,backtest
-2018-12-17,BSX,VENTA,111.04,34.05,3780.9,16:00 cierre,claude,-239.852,backtest
+2018-12-17,BSX,VENTA,111.04,34.05,3780.9,16:00 cierre,claude,-239.848,backtest
 2018-12-17,ECL,COMPRA,28.7647,137.49,3954.89,16:00 cierre,claude,,backtest
 2018-12-17,HCA,VENTA,30.8521,115.01,3548.35,16:00 cierre,claude,-472.45,backtest
 2018-12-17,HD,VENTA,27.4621,137.52,3776.57,16:00 cierre,claude,-249.785,backtest
 2018-12-17,ICE,COMPRA,57.4186,68.91,3956.47,16:00 cierre,claude,,backtest
-2018-12-17,LOW,VENTA,49.2658,77.78,3831.8,16:00 cierre,claude,-951.812,backtest
+2018-12-17,LOW,VENTA,49.2658,77.78,3831.8,16:00 cierre,claude,-951.808,backtest
 2018-12-17,MCD,COMPRA,26.4381,149.65,3956.47,16:00 cierre,claude,,backtest
 2018-12-17,MRK,VENTA,2.7507,56.26,154.76,16:00 cierre,claude,3.40202,backtest
 2018-12-17,PFE,VENTA,2.9833,27.83,83.01,16:00 cierre,claude,-0.916924,backtest
@@ -8874,7 +8874,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-11-30,UNP,VENTA,1.3892,129.11,179.37,16:00 cierre,fundamental,26.7584,backtest
 2018-11-30,USB,VENTA,179.072,39.37,7050.43,16:00 cierre,fundamental,222.326,backtest
 2018-11-30,VZ,VENTA,35.2972,38.52,1359.48,16:00 cierre,fundamental,288.608,backtest
-2018-11-30,MO,COMPRA,6.1946,29.44,182.35,16:00 cierre,fundamental,,backtest
+2018-11-30,MO,COMPRA,6.1947,29.44,182.35,16:00 cierre,fundamental,,backtest
 2018-11-29,SPY,VENTA,438.544,242.28,106251,16:00 cierre,minervini,-232.904,backtest
 2018-11-28,SPY,COMPRA,438.544,242.81,106483,16:00 cierre,minervini,,backtest
 2018-11-21,UVV,VENTA,321.583,39.79,12795.6,16:00 cierre,minervini,-928.057,backtest
@@ -8885,14 +8885,14 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-11-14,HCA,COMPRA,30.8521,130.32,4020.75,16:00 cierre,claude,,backtest
 2018-11-14,HD,VENTA,60.1453,146.41,8805.9,16:00 cierre,claude,-12.3666,backtest
 2018-11-14,INTU,VENTA,68.2466,197.02,13446.2,16:00 cierre,claude,-995.805,backtest
-2018-11-14,LOW,VENTA,102.927,81.61,8400.2,16:00 cierre,claude,-1594.33,backtest
+2018-11-14,LOW,VENTA,102.927,81.61,8400.2,16:00 cierre,claude,-1594.32,backtest
 2018-11-14,MRK,COMPRA,73.0737,55.02,4020.75,16:00 cierre,claude,,backtest
 2018-11-14,NSC,VENTA,94.3436,142.72,13464.4,16:00 cierre,claude,-331.771,backtest
 2018-11-14,PFE,VENTA,345.349,27.7,9564.83,16:00 cierre,claude,-151.039,backtest
-2018-11-14,SPGI,VENTA,82.5278,157.72,13016.3,16:00 cierre,claude,-798.242,backtest
+2018-11-14,SPGI,VENTA,82.5279,157.72,13016.3,16:00 cierre,claude,-798.242,backtest
 2018-11-14,TJX,VENTA,189.702,47.29,8971.39,16:00 cierre,claude,-195.371,backtest
 2018-11-14,UNP,VENTA,75.4993,124.08,9367.62,16:00 cierre,claude,684.472,backtest
-2018-11-14,VZ,VENTA,295.593,37.65,11128.1,16:00 cierre,claude,993.093,backtest
+2018-11-14,VZ,VENTA,295.593,37.65,11128.1,16:00 cierre,claude,993.095,backtest
 2018-11-12,SPY,VENTA,331.829,241.03,79982,16:00 cierre,minervini,-749.418,backtest
 2018-11-07,SPY,VENTA,110.745,248.5,27519.9,16:00 cierre,minervini,577.155,backtest
 2018-11-07,UVV,COMPRA,321.583,42.68,13723.9,intradía,minervini,,backtest
@@ -8965,7 +8965,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-10-16,SPGI,COMPRA,5.6844,167.24,950.66,16:00 cierre,claude,,backtest
 2018-10-16,TJX,VENTA,21.2997,50.24,1070.1,16:00 cierre,claude,40.8979,backtest
 2018-10-16,UNP,VENTA,1.382,127.91,176.77,16:00 cierre,claude,17.8222,backtest
-2018-10-16,VZ,VENTA,11.5398,34.3,395.81,16:00 cierre,claude,0.111456,backtest
+2018-10-16,VZ,VENTA,11.5398,34.3,395.81,16:00 cierre,claude,0.111551,backtest
 2018-10-12,SPY,COMPRA,445.283,244.02,108659,16:00 cierre,minervini,,backtest
 2018-10-11,SPY,VENTA,451.654,240.68,108704,16:00 cierre,minervini,-6830.96,backtest
 2018-10-09,ABBV,VENTA,0.6642,67.05,44.53,16:00 cierre,canasta,11.1536,backtest
@@ -9029,7 +9029,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-10-02,ROCK,VENTA,323.102,44.5,14378.1,16:00 cierre,minervini,-581.583,backtest
 2018-10-02,SPY,COMPRA,111.362,257.83,28712.1,16:00 cierre,minervini,,backtest
 2018-10-02,ABBV,VENTA,96.8365,66.81,6469.36,16:00 cierre,fundamental,2031.93,backtest
-2018-10-02,ADBE,VENTA,0.7798,272,212.12,16:00 cierre,fundamental,95.1415,backtest
+2018-10-02,ADBE,VENTA,0.7799,272,212.12,16:00 cierre,fundamental,95.1537,backtest
 2018-10-02,ADP,VENTA,5.1244,126.51,648.29,16:00 cierre,fundamental,222.073,backtest
 2018-10-02,AVGO,VENTA,35.3886,20.19,714.57,16:00 cierre,fundamental,96.0158,backtest
 2018-10-02,BIIB,COMPRA,1.0051,345.41,347.18,16:00 cierre,fundamental,,backtest
@@ -9054,8 +9054,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-10-02,TXN,COMPRA,79.1724,86.27,6830.49,16:00 cierre,fundamental,,backtest
 2018-10-02,UNP,VENTA,2.2986,136.26,313.22,16:00 cierre,fundamental,60.71,backtest
 2018-10-02,USB,COMPRA,179.072,38.13,6827.75,16:00 cierre,fundamental,,backtest
-2018-10-02,VZ,VENTA,0.1897,34.38,6.52,16:00 cierre,fundamental,0.765727,backtest
-2018-10-02,MO,VENTA,1.8221,32.91,59.96,16:00 cierre,fundamental,3.14055,backtest
+2018-10-02,VZ,VENTA,0.1897,34.38,6.52,16:00 cierre,fundamental,0.765724,backtest
+2018-10-02,MO,VENTA,1.822,32.91,59.95,16:00 cierre,fundamental,3.14035,backtest
 2018-09-26,SPSC,VENTA,310.317,47.6,14771.1,16:00 cierre,minervini,-83.7818,backtest
 2018-09-26,SPY,COMPRA,116.451,256.34,29851.2,16:00 cierre,minervini,,backtest
 2018-09-18,ROCK,COMPRA,323.102,46.3,14959.6,intradía,minervini,,backtest
@@ -9151,8 +9151,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-08-16,HUM,COMPRA,45.2151,306.14,13842.1,16:00 cierre,claude,,backtest
 2018-08-16,ICE,VENTA,203.448,65.7,13367.2,16:00 cierre,claude,-637.28,backtest
 2018-08-16,ISRG,VENTA,0.2852,174.63,49.8,16:00 cierre,claude,3.15812,backtest
-2018-08-16,NVDA,VENTA,2256.48,6.35,14323.1,16:00 cierre,claude,-381.765,backtest
-2018-08-16,SIRI,VENTA,245.915,55.49,13646.8,16:00 cierre,claude,86.9282,backtest
+2018-08-16,NVDA,VENTA,2256.48,6.35,14323.1,16:00 cierre,claude,-381.764,backtest
+2018-08-16,SIRI,VENTA,245.915,55.49,13646.8,16:00 cierre,claude,86.9334,backtest
 2018-08-16,SPGI,COMPRA,3.3696,178.07,600.03,16:00 cierre,claude,,backtest
 2018-08-16,TXN,COMPRA,159.129,87.02,13847.6,16:00 cierre,claude,,backtest
 2018-08-16,UNP,VENTA,7.6563,123.99,949.31,16:00 cierre,claude,68.7225,backtest
@@ -9193,7 +9193,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-08-13,MRK,COMPRA,50.2949,49.21,2475.22,16:00 cierre,canasta,,backtest
 2018-08-13,MS,VENTA,65.5844,36.98,2425.53,16:00 cierre,canasta,-235.371,backtest
 2018-08-13,MSFT,VENTA,0.937,99.6,93.32,16:00 cierre,canasta,14.7055,backtest
-2018-08-13,MUFG,VENTA,13.9976,5.42,75.91,16:00 cierre,canasta,-6.87368,backtest
+2018-08-13,MUFG,VENTA,13.9976,5.42,75.91,16:00 cierre,canasta,-6.87366,backtest
 2018-08-13,NFLX,COMPRA,10.3405,34.13,352.93,16:00 cierre,canasta,,backtest
 2018-08-13,NTES,COMPRA,12.9159,36.43,470.47,16:00 cierre,canasta,,backtest
 2018-08-13,NVDA,VENTA,14.9567,6.32,94.45,16:00 cierre,canasta,34.2319,backtest
@@ -9236,7 +9236,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-08-02,SPGI,COMPRA,1.5502,173.32,268.68,16:00 cierre,fundamental,,backtest
 2018-08-02,T,COMPRA,8.6022,13.59,116.88,16:00 cierre,fundamental,,backtest
 2018-08-02,UNP,VENTA,1.4119,124.56,175.87,16:00 cierre,fundamental,20.7715,backtest
-2018-08-02,VZ,VENTA,15.2422,32.84,500.51,16:00 cierre,fundamental,38.0524,backtest
+2018-08-02,VZ,VENTA,15.2422,32.84,500.51,16:00 cierre,fundamental,38.0522,backtest
 2018-08-02,MO,COMPRA,209.401,31.19,6530.46,16:00 cierre,fundamental,,backtest
 2018-07-30,SHAK,VENTA,238.466,61.95,14773,16:00 cierre,minervini,486.473,backtest
 2018-07-30,SPY,COMPRA,111.248,246.44,27416.4,16:00 cierre,minervini,,backtest
@@ -9312,15 +9312,15 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-06-20,STAA,COMPRA,463.865,31.75,14727.7,intradía,minervini,,backtest
 2018-06-18,ADBE,VENTA,1.8689,255.69,477.87,16:00 cierre,claude,98.5284,backtest
 2018-06-18,BA,COMPRA,0.5135,341.43,175.34,16:00 cierre,claude,,backtest
-2018-06-18,CSCO,VENTA,392.774,34.71,13632.3,16:00 cierre,claude,97.426,backtest
+2018-06-18,CSCO,VENTA,392.774,34.71,13632.3,16:00 cierre,claude,97.4294,backtest
 2018-06-18,ECL,VENTA,99.9678,132.42,13237.8,16:00 cierre,claude,-157.924,backtest
 2018-06-18,EOG,COMPRA,164.754,84.88,13983.5,16:00 cierre,claude,,backtest
 2018-06-18,HD,VENTA,3.7158,162.5,603.81,16:00 cierre,claude,61.3617,backtest
-2018-06-18,HUM,VENTA,49.7301,282.5,14048.6,16:00 cierre,claude,327.663,backtest
+2018-06-18,HUM,VENTA,49.7301,282.5,14048.6,16:00 cierre,claude,327.653,backtest
 2018-06-18,ISRG,COMPRA,85.5308,163.56,13989.1,16:00 cierre,claude,,backtest
 2018-06-18,NVDA,COMPRA,2140.26,6.54,13989.1,16:00 cierre,claude,,backtest
 2018-06-18,PSX,COMPRA,168.304,83.12,13989.1,16:00 cierre,claude,,backtest
-2018-06-18,SIRI,VENTA,14.2684,60.99,870.29,16:00 cierre,claude,85.3715,backtest
+2018-06-18,SIRI,VENTA,14.2684,60.99,870.29,16:00 cierre,claude,85.3718,backtest
 2018-06-18,SPGI,VENTA,0.6641,182.39,121.12,16:00 cierre,claude,10.2733,backtest
 2018-06-18,UNP,COMPRA,1.1176,121.75,136.06,16:00 cierre,claude,,backtest
 2018-06-18,VZ,VENTA,448.47,29.64,13291.8,16:00 cierre,claude,-70.3858,backtest
@@ -9531,11 +9531,11 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-04-19,WMT,VENTA,0.5379,25.71,13.83,16:00 cierre,canasta,2.3606,backtest
 2018-04-18,ADBE,VENTA,2.6553,231.1,613.64,16:00 cierre,claude,74.6936,backtest
 2018-04-18,BA,VENTA,1.3805,326.57,450.82,16:00 cierre,claude,104.966,backtest
-2018-04-18,CSCO,VENTA,8.4772,35.04,297.02,16:00 cierre,claude,4.76715,backtest
+2018-04-18,CSCO,VENTA,8.4772,35.04,297.02,16:00 cierre,claude,4.76722,backtest
 2018-04-18,HD,VENTA,1.9863,144.81,287.64,16:00 cierre,claude,-2.33643,backtest
 2018-04-18,HUM,COMPRA,47.6263,276.2,13154.4,16:00 cierre,claude,,backtest
 2018-04-18,MAR,COMPRA,0.4737,128.72,60.97,16:00 cierre,claude,,backtest
-2018-04-18,NVDA,VENTA,2229.79,5.82,12987.3,16:00 cierre,claude,-264.312,backtest
+2018-04-18,NVDA,VENTA,2229.79,5.82,12987.3,16:00 cierre,claude,-264.311,backtest
 2018-04-18,PNC,VENTA,112.582,104.98,11819.2,16:00 cierre,claude,-1417.55,backtest
 2018-04-18,SCHW,COMPRA,16.1624,46.29,748.11,16:00 cierre,claude,,backtest
 2018-04-18,SPGI,VENTA,2.2006,170.6,375.43,16:00 cierre,claude,8.13825,backtest
@@ -9651,7 +9651,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-02-21,AVTX,VENTA,0.0426,11664,496.71,16:00 cierre,canasta,352.112,backtest
 2018-02-21,AXP,VENTA,1.1875,86.81,103.09,16:00 cierre,canasta,8.41039,backtest
 2018-02-21,BA,VENTA,0.7571,337.46,255.48,16:00 cierre,canasta,144.348,backtest
-2018-02-21,BIIB,VENTA,7.3117,286.1,2091.89,16:00 cierre,canasta,-443.463,backtest
+2018-02-21,BIIB,VENTA,7.3117,286.1,2091.89,16:00 cierre,canasta,-443.473,backtest
 2018-02-21,C,VENTA,1.304,57.93,75.55,16:00 cierre,canasta,16.9439,backtest
 2018-02-21,CAT,COMPRA,0.7476,129.83,97.06,16:00 cierre,canasta,,backtest
 2018-02-21,COST,VENTA,0.1329,161.36,21.45,16:00 cierre,canasta,-0.82593,backtest
@@ -9748,7 +9748,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-01-23,AXP,COMPRA,1.8262,87.23,159.31,16:00 cierre,canasta,,backtest
 2018-01-23,BA,VENTA,0.5387,319.81,172.27,16:00 cierre,canasta,93.2003,backtest
 2018-01-23,BABA,VENTA,14.4332,180.95,2611.62,16:00 cierre,canasta,627.626,backtest
-2018-01-23,BIIB,COMPRA,7.3117,346.75,2535.34,16:00 cierre,canasta,,backtest
+2018-01-23,BIIB,COMPRA,7.3117,346.75,2535.35,16:00 cierre,canasta,,backtest
 2018-01-23,C,COMPRA,1.1783,58.86,69.35,16:00 cierre,canasta,,backtest
 2018-01-23,CAT,VENTA,0.5981,141.71,84.76,16:00 cierre,canasta,16.6036,backtest
 2018-01-23,CHRN,VENTA,4.9518,348.75,1726.95,16:00 cierre,canasta,-1532.29,backtest
@@ -9799,7 +9799,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2018-01-17,ADP,COMPRA,136.561,100.2,13682.8,16:00 cierre,claude,,backtest
 2018-01-17,BA,VENTA,3.1669,334.51,1059.36,16:00 cierre,claude,279.41,backtest
 2018-01-17,BABA,VENTA,76.3661,172.99,13210.9,16:00 cierre,claude,529.554,backtest
-2018-01-17,BIIB,VENTA,38.1326,344.87,13150.8,16:00 cierre,claude,1341.51,backtest
+2018-01-17,BIIB,VENTA,38.1326,344.87,13150.8,16:00 cierre,claude,1341.5,backtest
 2018-01-17,CAT,VENTA,3.8124,140.28,534.81,16:00 cierre,claude,70.5221,backtest
 2018-01-17,HD,COMPRA,0.8828,159.98,141.23,16:00 cierre,claude,,backtest
 2018-01-17,MAR,COMPRA,103.778,131.85,13682.8,16:00 cierre,claude,,backtest
@@ -9847,7 +9847,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-12-21,MMM,COMPRA,0.468,145.67,68.17,16:00 cierre,canasta,,backtest
 2017-12-21,MRK,VENTA,58.3235,41.07,2395.35,16:00 cierre,canasta,-90.7921,backtest
 2017-12-21,MS,COMPRA,58.5287,40.69,2381.26,16:00 cierre,canasta,,backtest
-2017-12-21,MUFG,VENTA,13.537,6.8,92.08,16:00 cierre,canasta,11.8224,backtest
+2017-12-21,MUFG,VENTA,13.537,6.8,92.08,16:00 cierre,canasta,11.8225,backtest
 2017-12-21,NFLX,COMPRA,10.03,18.86,189.19,16:00 cierre,canasta,,backtest
 2017-12-21,NVDA,COMPRA,62.5657,4.82,301.82,16:00 cierre,canasta,,backtest
 2017-12-21,ORCL,COMPRA,3.8845,41.38,160.75,16:00 cierre,canasta,,backtest
@@ -9871,7 +9871,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-12-14,ADP,VENTA,131.787,95.61,12599.7,16:00 cierre,claude,540.263,backtest
 2017-12-14,BA,VENTA,4.2742,280.07,1197.06,16:00 cierre,claude,144.418,backtest
 2017-12-14,BABA,COMPRA,5.8706,161.63,948.84,16:00 cierre,claude,,backtest
-2017-12-14,BIIB,VENTA,0.7938,323.55,256.85,16:00 cierre,claude,11.0022,backtest
+2017-12-14,BIIB,VENTA,0.7938,323.55,256.85,16:00 cierre,claude,11.002,backtest
 2017-12-14,CAT,COMPRA,101.351,121.78,12342.7,16:00 cierre,claude,,backtest
 2017-12-14,GM,VENTA,324.9,35.55,11549.9,16:00 cierre,claude,-509.731,backtest
 2017-12-14,HD,COMPRA,84.6454,145.82,12342.7,16:00 cierre,claude,,backtest
@@ -9970,7 +9970,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-11-14,GILD,VENTA,203.016,51.12,10379,16:00 cierre,claude,-1284.49,backtest
 2017-11-14,GM,COMPRA,324.9,37.12,12059.9,16:00 cierre,claude,,backtest
 2017-11-14,LHX,VENTA,101.909,117.29,11953.1,16:00 cierre,claude,294.881,backtest
-2017-11-14,NVDA,VENTA,106.288,5.27,560.21,16:00 cierre,claude,89.0375,backtest
+2017-11-14,NVDA,VENTA,106.288,5.27,560.21,16:00 cierre,claude,89.0376,backtest
 2017-11-14,PYPL,VENTA,11.5223,73.49,846.78,16:00 cierre,claude,161.278,backtest
 2017-11-14,SPGI,COMPRA,4.4939,138.88,624.13,16:00 cierre,claude,,backtest
 2017-11-14,TMO,VENTA,62.5393,184.34,11528.5,16:00 cierre,claude,-134.165,backtest
@@ -10046,7 +10046,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-10-16,HDB,VENTA,496.023,22.14,10982,16:00 cierre,claude,-316.337,backtest
 2017-10-16,ICE,VENTA,194.597,60.77,11824.9,16:00 cierre,claude,522.862,backtest
 2017-10-16,LHX,COMPRA,101.909,114.4,11658,16:00 cierre,claude,,backtest
-2017-10-16,MCD,VENTA,89.7528,132.43,11885.5,16:00 cierre,claude,981.411,backtest
+2017-10-16,MCD,VENTA,89.7528,132.43,11885.5,16:00 cierre,claude,981.424,backtest
 2017-10-16,NVDA,VENTA,155.711,4.87,758.44,16:00 cierre,claude,68.155,backtest
 2017-10-16,PYPL,VENTA,7.6801,66.41,510.01,16:00 cierre,claude,53.1232,backtest
 2017-10-16,SPGI,VENTA,1.8432,141.64,261.07,16:00 cierre,claude,13.597,backtest
@@ -10116,7 +10116,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-09-27,MCD,COMPRA,1.0417,123.63,128.78,16:00 cierre,canasta,,backtest
 2017-09-27,MDT,COMPRA,1.9946,60.28,120.24,16:00 cierre,canasta,,backtest
 2017-09-27,MRK,COMPRA,0.1834,46.46,8.52,16:00 cierre,canasta,,backtest
-2017-09-27,MUFG,VENTA,16.7345,6.02,100.82,16:00 cierre,canasta,1.68917,backtest
+2017-09-27,MUFG,VENTA,16.7345,6.02,100.82,16:00 cierre,canasta,1.6892,backtest
 2017-09-27,NFLX,VENTA,4.9466,18.2,90.01,16:00 cierre,canasta,0.247176,backtest
 2017-09-27,NTES,COMPRA,2.9797,43.32,129.07,16:00 cierre,canasta,,backtest
 2017-09-27,NVDA,VENTA,15.5539,4.32,67.26,16:00 cierre,canasta,10.8344,backtest
@@ -10147,7 +10147,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-09-15,ICE,COMPRA,194.597,58.08,11302.8,16:00 cierre,claude,,backtest
 2017-09-15,ISRG,VENTA,98.6941,115.34,11383,16:00 cierre,claude,1002.4,backtest
 2017-09-15,LVS,VENTA,217.124,51.31,11141.2,16:00 cierre,claude,300.682,backtest
-2017-09-15,MCD,COMPRA,4.2094,125.93,530.11,16:00 cierre,claude,,backtest
+2017-09-15,MCD,COMPRA,4.2095,125.93,530.11,16:00 cierre,claude,,backtest
 2017-09-15,NVDA,COMPRA,2550.1,4.43,11302.8,16:00 cierre,claude,,backtest
 2017-09-15,ORCL,VENTA,252.557,42.49,10732,16:00 cierre,claude,-113.152,backtest
 2017-09-15,PYPL,COMPRA,0.9894,61.66,61.01,16:00 cierre,claude,,backtest
@@ -10215,7 +10215,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-08-16,CSX,VENTA,676.059,14.79,9997.54,16:00 cierre,claude,-843.991,backtest
 2017-08-16,GOOG,COMPRA,236.376,45.88,10844.3,16:00 cierre,claude,,backtest
 2017-08-16,GOOGL,COMPRA,232.051,46.73,10844.3,16:00 cierre,claude,,backtest
-2017-08-16,HD,VENTA,89.98,120.57,10848.6,16:00 cierre,claude,221.698,backtest
+2017-08-16,HD,VENTA,89.98,120.57,10848.6,16:00 cierre,claude,221.689,backtest
 2017-08-16,ISRG,VENTA,4.3917,109.88,482.55,16:00 cierre,claude,20.6263,backtest
 2017-08-16,LVS,COMPRA,217.124,49.93,10840,16:00 cierre,claude,,backtest
 2017-08-16,MCD,VENTA,2.7335,126.77,346.52,16:00 cierre,claude,15.0153,backtest
@@ -10223,7 +10223,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-08-16,PM,VENTA,145.181,73.49,10669.8,16:00 cierre,claude,426.493,backtest
 2017-08-16,PYPL,COMPRA,182.315,59.48,10844.3,16:00 cierre,claude,,backtest
 2017-08-16,TMO,COMPRA,1.3912,170.91,237.77,16:00 cierre,claude,,backtest
-2017-08-16,MO,VENTA,291.039,33.25,9677.73,16:00 cierre,claude,-843.194,backtest
+2017-08-16,MO,VENTA,291.039,33.25,9677.73,16:00 cierre,claude,-843.188,backtest
 2017-08-10,MRCY,COMPRA,294.288,45.18,13295.9,intradía,minervini,,backtest
 2017-08-10,SPY,VENTA,124.434,210.65,26211.7,16:00 cierre,minervini,-130.278,backtest
 2017-08-07,MTZ,VENTA,277.039,45.57,12624.7,intradía,minervini,-950.247,backtest
@@ -10252,7 +10252,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-08-02,SCHW,VENTA,6.7701,37.95,256.92,16:00 cierre,fundamental,25.794,backtest
 2017-08-02,TJX,COMPRA,171.076,30.88,5283.41,16:00 cierre,fundamental,,backtest
 2017-08-02,USB,COMPRA,1.9797,37.17,73.59,16:00 cierre,fundamental,,backtest
-2017-08-02,VZ,COMPRA,0.2672,29.05,7.76,16:00 cierre,fundamental,,backtest
+2017-08-02,VZ,COMPRA,0.2671,29.05,7.76,16:00 cierre,fundamental,,backtest
 2017-08-02,MO,COMPRA,26.141,33.3,870.58,16:00 cierre,fundamental,,backtest
 2017-08-01,ABBV,COMPRA,1.6878,48.2,81.36,16:00 cierre,canasta,,backtest
 2017-08-01,ABT,COMPRA,0.2351,41.47,9.75,16:00 cierre,canasta,,backtest
@@ -10315,7 +10315,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-07-18,HD,COMPRA,4.7855,120.5,576.67,16:00 cierre,claude,,backtest
 2017-07-18,ISRG,COMPRA,103.086,105.18,10842.9,16:00 cierre,claude,,backtest
 2017-07-18,MCD,COMPRA,1.1246,122.83,138.13,16:00 cierre,claude,,backtest
-2017-07-18,ORCL,VENTA,269.839,43.98,11868.6,16:00 cierre,claude,1432.34,backtest
+2017-07-18,ORCL,VENTA,269.839,43.98,11868.6,16:00 cierre,claude,1432.33,backtest
 2017-07-18,PM,COMPRA,5.0449,74.69,376.78,16:00 cierre,claude,,backtest
 2017-07-18,TMO,COMPRA,62.0597,174.72,10842.9,16:00 cierre,claude,,backtest
 2017-07-18,MO,COMPRA,21.8824,37.26,815.25,16:00 cierre,claude,,backtest
@@ -10354,8 +10354,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-07-03,MCD,COMPRA,0.3077,121.66,37.44,16:00 cierre,canasta,,backtest
 2017-07-03,MDT,VENTA,0.5166,68.42,35.35,16:00 cierre,canasta,6.5649,backtest
 2017-07-03,MRK,COMPRA,0.9451,45.91,43.39,16:00 cierre,canasta,,backtest
-2017-07-03,MUFG,VENTA,13.5922,6.29,85.53,16:00 cierre,canasta,4.88259,backtest
-2017-07-03,NFLX,VENTA,125.373,14.62,1832.58,16:00 cierre,canasta,30.838,backtest
+2017-07-03,MUFG,VENTA,13.5922,6.29,85.53,16:00 cierre,canasta,4.88261,backtest
+2017-07-03,NFLX,VENTA,125.373,14.62,1832.58,16:00 cierre,canasta,30.8393,backtest
 2017-07-03,NTES,COMPRA,0.2059,49.73,10.24,16:00 cierre,canasta,,backtest
 2017-07-03,NVDA,COMPRA,45.208,3.43,154.87,16:00 cierre,canasta,,backtest
 2017-07-03,ORCL,VENTA,2.8344,42.87,121.52,16:00 cierre,canasta,26.3613,backtest
@@ -10382,16 +10382,16 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-06-16,ABBV,COMPRA,219.122,48.23,10567.8,16:00 cierre,claude,,backtest
 2017-06-16,ADBE,COMPRA,1.0153,137.84,139.95,16:00 cierre,claude,,backtest
 2017-06-16,AMAT,VENTA,263.219,39.01,10268.5,16:00 cierre,claude,1225.22,backtest
-2017-06-16,ASML,VENTA,83.3,119.08,9918.99,16:00 cierre,claude,-242.946,backtest
+2017-06-16,ASML,VENTA,83.3001,119.08,9918.99,16:00 cierre,claude,-242.934,backtest
 2017-06-16,BA,VENTA,3.2325,185.1,598.35,16:00 cierre,claude,129.792,backtest
 2017-06-16,GOOG,COMPRA,3.9283,46.51,182.71,16:00 cierre,claude,,backtest
 2017-06-16,GOOGL,COMPRA,222.749,47.44,10567.8,16:00 cierre,claude,,backtest
 2017-06-16,HD,COMPRA,2.5052,124.04,310.75,16:00 cierre,claude,,backtest
 2017-06-16,MCD,COMPRA,87.1522,121.26,10567.8,16:00 cierre,claude,,backtest
-2017-06-16,ORCL,COMPRA,5.3085,39.16,207.9,16:00 cierre,claude,,backtest
+2017-06-16,ORCL,COMPRA,5.3084,39.16,207.9,16:00 cierre,claude,,backtest
 2017-06-16,PM,VENTA,4.2071,75.41,317.26,16:00 cierre,claude,21.0626,backtest
 2017-06-16,SYK,VENTA,84.4152,128.23,10824.4,16:00 cierre,claude,662.251,backtest
-2017-06-16,MO,VENTA,16.6753,39.26,654.72,16:00 cierre,claude,53.4102,backtest
+2017-06-16,MO,VENTA,16.6752,39.26,654.72,16:00 cierre,claude,53.4103,backtest
 2017-06-15,LRCX,VENTA,984.208,13.12,12911.7,16:00 cierre,minervini,-256.245,backtest
 2017-06-15,SPY,COMPRA,125.046,209.63,26213.7,16:00 cierre,minervini,,backtest
 2017-06-12,KLIC,VENTA,699.329,18.24,12757.9,16:00 cierre,minervini,-466.864,backtest
@@ -10426,8 +10426,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-06-05,MCD,VENTA,0.8524,121.9,103.9,16:00 cierre,canasta,21.4547,backtest
 2017-06-05,MDT,VENTA,0.1931,66.22,12.78,16:00 cierre,canasta,2.02907,backtest
 2017-06-05,MSFT,VENTA,32.8547,65.25,2143.91,16:00 cierre,canasta,279.504,backtest
-2017-06-05,MUFG,COMPRA,8.9484,5.95,53.25,16:00 cierre,canasta,,backtest
-2017-06-05,NFLX,VENTA,4.5728,16.51,75.48,16:00 cierre,canasta,9.76736,backtest
+2017-06-05,MUFG,COMPRA,8.9485,5.95,53.25,16:00 cierre,canasta,,backtest
+2017-06-05,NFLX,VENTA,4.5728,16.51,75.48,16:00 cierre,canasta,9.76741,backtest
 2017-06-05,NTES,VENTA,4.0095,49.18,197.19,16:00 cierre,canasta,20.1613,backtest
 2017-06-05,NVDA,COMPRA,568.652,3.64,2069.41,16:00 cierre,canasta,,backtest
 2017-06-05,ORCL,COMPRA,0.4833,39.88,19.28,16:00 cierre,canasta,,backtest
@@ -10446,7 +10446,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-06-05,VZ,COMPRA,1.7551,27.58,48.4,16:00 cierre,canasta,,backtest
 2017-06-05,WFC,COMPRA,3.9996,39.91,159.63,16:00 cierre,canasta,,backtest
 2017-06-05,WMT,VENTA,3.4604,23.08,79.85,16:00 cierre,canasta,9.82211,backtest
-2017-06-05,MO,VENTA,2.2295,37.83,84.34,16:00 cierre,canasta,9.20531,backtest
+2017-06-05,MO,VENTA,2.2296,37.83,84.34,16:00 cierre,canasta,9.20572,backtest
 2017-06-02,ABBV,VENTA,1.5619,45.65,71.3,16:00 cierre,fundamental,6.63951,backtest
 2017-06-02,ADBE,VENTA,37.5883,143.48,5393.17,16:00 cierre,fundamental,522.099,backtest
 2017-06-02,ADP,COMPRA,1.9504,81.55,159.05,16:00 cierre,fundamental,,backtest
@@ -10462,7 +10462,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-06-02,GOOGL,COMPRA,101.751,49.3,5016.17,16:00 cierre,fundamental,,backtest
 2017-06-02,HD,VENTA,1.4205,123.02,174.75,16:00 cierre,fundamental,24.1856,backtest
 2017-06-02,JPM,COMPRA,77.8811,64.41,5016.17,16:00 cierre,fundamental,,backtest
-2017-06-02,MUFG,VENTA,3.0069,6,18.03,16:00 cierre,fundamental,0.17009,backtest
+2017-06-02,MUFG,VENTA,3.007,6,18.03,16:00 cierre,fundamental,0.170096,backtest
 2017-06-02,NVDA,VENTA,409.556,3.53,1446.43,16:00 cierre,fundamental,305.151,backtest
 2017-06-02,ORCL,COMPRA,0.2263,39.66,8.98,16:00 cierre,fundamental,,backtest
 2017-06-02,PG,COMPRA,2.4413,68.6,167.47,16:00 cierre,fundamental,,backtest
@@ -10478,10 +10478,10 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-05-17,ADBE,COMPRA,75.6519,134.33,10162.3,16:00 cierre,claude,,backtest
 2017-05-17,ADP,VENTA,121.121,78.58,9517.59,16:00 cierre,claude,-452.753,backtest
 2017-05-17,AMAT,VENTA,26.9984,38.61,1042.35,16:00 cierre,claude,114.872,backtest
-2017-05-17,ASML,COMPRA,83.3,122,10162.3,16:00 cierre,claude,,backtest
+2017-05-17,ASML,COMPRA,83.3001,122,10162.3,16:00 cierre,claude,,backtest
 2017-05-17,BA,COMPRA,0.3738,168.46,62.98,16:00 cierre,claude,,backtest
 2017-05-17,GOOG,COMPRA,223.279,45.51,10162.3,16:00 cierre,claude,,backtest
-2017-05-17,HD,VENTA,3.0127,122.9,370.25,16:00 cierre,claude,15.4022,backtest
+2017-05-17,HD,VENTA,3.0127,122.9,370.25,16:00 cierre,claude,15.4019,backtest
 2017-05-17,JPM,VENTA,150.221,65.68,9866.28,16:00 cierre,claude,-29.9449,backtest
 2017-05-17,NFLX,VENTA,695.485,15.32,10654.8,16:00 cierre,claude,760.162,backtest
 2017-05-17,ORCL,COMPRA,6.6841,38.42,256.78,16:00 cierre,claude,,backtest
@@ -10533,7 +10533,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-05-05,PG,COMPRA,1.2551,66.98,84.06,16:00 cierre,canasta,,backtest
 2017-05-05,PM,COMPRA,0.5761,69.48,40.02,16:00 cierre,canasta,,backtest
 2017-05-05,PVLA,VENTA,3.1013,284.8,883.26,16:00 cierre,canasta,188.825,backtest
-2017-05-05,QCOM,VENTA,45.8311,42.42,1944.34,16:00 cierre,canasta,-107.655,backtest
+2017-05-05,QCOM,VENTA,45.8311,42.42,1944.34,16:00 cierre,canasta,-107.65,backtest
 2017-05-05,SBUX,VENTA,1.4343,49.29,70.7,16:00 cierre,canasta,4.26792,backtest
 2017-05-05,SIRI,COMPRA,3.2977,38.67,127.54,16:00 cierre,canasta,,backtest
 2017-05-05,SLB,COMPRA,3.7163,54.69,203.23,16:00 cierre,canasta,,backtest
@@ -10551,8 +10551,8 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-04-18,ADP,COMPRA,121.121,82.32,9970.48,16:00 cierre,claude,,backtest
 2017-04-18,AMAT,COMPRA,290.217,34.36,9970.48,16:00 cierre,claude,,backtest
 2017-04-18,BA,VENTA,2.9014,166.31,482.54,16:00 cierre,claude,62.4058,backtest
-2017-04-18,BAC,VENTA,532.303,18.17,9669.8,16:00 cierre,claude,-913.314,backtest
-2017-04-18,HD,VENTA,4.1653,116.34,484.59,16:00 cierre,claude,-6.02952,backtest
+2017-04-18,BAC,VENTA,532.303,18.17,9669.8,16:00 cierre,claude,-913.324,backtest
+2017-04-18,HD,VENTA,4.1653,116.34,484.59,16:00 cierre,claude,-6.02999,backtest
 2017-04-18,JPM,VENTA,0.4149,66.37,27.54,16:00 cierre,claude,0.203575,backtest
 2017-04-18,MUFG,VENTA,1709.06,5.55,9489.7,16:00 cierre,claude,-1095.74,backtest
 2017-04-18,NFLX,VENTA,33.979,14.34,487.12,16:00 cierre,claude,3.83946,backtest
@@ -10560,7 +10560,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-04-18,PNC,COMPRA,0.1742,84.44,14.71,16:00 cierre,claude,,backtest
 2017-04-18,SCHW,VENTA,280.534,33.37,9362.74,16:00 cierre,claude,-191.907,backtest
 2017-04-18,USB,COMPRA,8.0615,34.74,280.09,16:00 cierre,claude,,backtest
-2017-04-18,MO,VENTA,5.9694,36.46,217.62,16:00 cierre,claude,2.26984,backtest
+2017-04-18,MO,VENTA,5.9695,36.46,217.62,16:00 cierre,claude,2.27002,backtest
 2017-04-06,ABBV,VENTA,1.4533,43.74,63.57,16:00 cierre,canasta,3.43694,backtest
 2017-04-06,ABT,COMPRA,1.1731,36.42,42.72,16:00 cierre,canasta,,backtest
 2017-04-06,ADBE,COMPRA,15.3744,130.15,2000.98,16:00 cierre,canasta,,backtest
@@ -10648,17 +10648,17 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-03-17,SPY,VENTA,127.914,203.84,26073.6,16:00 cierre,minervini,1017.18,backtest
 2017-03-17,ADP,VENTA,130.512,84.89,11078.7,16:00 cierre,claude,633.404,backtest
 2017-03-17,BA,VENTA,3.1283,168.41,526.86,16:00 cierre,claude,73.8556,backtest
-2017-03-17,BAC,COMPRA,532.303,19.89,10585.2,16:00 cierre,claude,,backtest
+2017-03-17,BAC,COMPRA,532.303,19.89,10585.3,16:00 cierre,claude,,backtest
 2017-03-17,COF,VENTA,135.929,74.57,10135.6,16:00 cierre,claude,-144.924,backtest
-2017-03-17,HD,COMPRA,89.8673,117.79,10585.2,16:00 cierre,claude,,backtest
+2017-03-17,HD,COMPRA,89.8673,117.79,10585.3,16:00 cierre,claude,,backtest
 2017-03-17,JPM,COMPRA,1.8375,70.27,129.12,16:00 cierre,claude,,backtest
 2017-03-17,MET,VENTA,300.409,34.39,10331.2,16:00 cierre,claude,-110.528,backtest
 2017-03-17,MUFG,COMPRA,1709.06,6.19,10581,16:00 cierre,claude,,backtest
-2017-03-17,NFLX,VENTA,4.7564,14.51,69.02,16:00 cierre,claude,1.34604,backtest
+2017-03-17,NFLX,VENTA,4.7563,14.51,69.02,16:00 cierre,claude,1.34601,backtest
 2017-03-17,PNC,COMPRA,4.6573,89.78,418.14,16:00 cierre,claude,,backtest
-2017-03-17,SCHW,VENTA,0.8994,37.73,33.94,16:00 cierre,claude,3.30612,backtest
+2017-03-17,SCHW,VENTA,0.8993,37.73,33.93,16:00 cierre,claude,3.30576,backtest
 2017-03-17,USB,COMPRA,5.9193,37.95,224.66,16:00 cierre,claude,,backtest
-2017-03-17,MO,VENTA,10.0527,37.88,380.76,16:00 cierre,claude,18.0973,backtest
+2017-03-17,MO,VENTA,10.0529,37.88,380.77,16:00 cierre,claude,18.0979,backtest
 2017-03-09,ABBV,VENTA,1.8179,43.35,78.81,16:00 cierre,canasta,3.5902,backtest
 2017-03-09,ABT,COMPRA,53.7727,38.05,2046.15,16:00 cierre,canasta,,backtest
 2017-03-09,AMGN,VENTA,0.6755,133.83,90.4,16:00 cierre,canasta,16.266,backtest
@@ -10701,7 +10701,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-03-09,PG,COMPRA,0.1,69.42,6.94,16:00 cierre,canasta,,backtest
 2017-03-09,PM,VENTA,1.4239,67.63,96.3,16:00 cierre,canasta,17.3378,backtest
 2017-03-09,PVLA,COMPRA,8.9618,228,2043.28,16:00 cierre,canasta,,backtest
-2017-03-09,QCOM,COMPRA,45.7015,44.77,2046.15,16:00 cierre,canasta,,backtest
+2017-03-09,QCOM,COMPRA,45.7016,44.77,2046.15,16:00 cierre,canasta,,backtest
 2017-03-09,QUIT,COMPRA,0.2358,1188,280.16,16:00 cierre,canasta,,backtest
 2017-03-09,SBUX,COMPRA,1.1964,44.63,53.4,16:00 cierre,canasta,,backtest
 2017-03-09,SIRI,VENTA,3.401,40.73,138.53,16:00 cierre,canasta,16.9293,backtest
@@ -10786,7 +10786,7 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia,pnl_realizado,modo
 2017-02-08,WFC,VENTA,1.734,42.63,73.92,16:00 cierre,canasta,1.05505,backtest
 2017-02-08,WMT,VENTA,0.5342,19.23,10.27,16:00 cierre,canasta,-0.54038,backtest
 2017-02-08,YUM,VENTA,1.4744,55.75,82.2,16:00 cierre,canasta,3.51462,backtest
-2017-02-08,MO,VENTA,4.2639,36.07,153.8,16:00 cierre,canasta,10.6594,backtest
+2017-02-08,MO,VENTA,4.264,36.07,153.8,16:00 cierre,canasta,10.6596,backtest
 2017-02-07,HQY,VENTA,569.87,43.54,24812.2,16:00 cierre,minervini,-404.607,backtest
 2017-02-07,SPY,COMPRA,122.181,196.03,23950.9,16:00 cierre,minervini,,backtest
 2017-02-01,ABBV,COMPRA,0.3614,40.92,14.79,16:00 cierre,fundamental,,backtest
