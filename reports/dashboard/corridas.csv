@@ -1,5 +1,6 @@
 workflow,inicio,estado,resultado,url
-Paper trading diario,2026-12-28T23:05:26Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52404972944
+Backtest y aprendizaje diario,2026-12-28T23:48:59Z,in_progress,en curso,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52411499135
+Paper trading diario,2026-12-28T23:05:26Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52404972944
 Dashboard intradía,2026-12-28T21:33:37Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52390213593
 Dashboard intradía,2026-12-28T20:35:06Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52380318026
 Dashboard intradía,2026-12-28T19:43:38Z,completed,success,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/52371391459
@@ -28,4 +29,3 @@ Dashboard intradía,2026-12-25T21:31:57Z,completed,failure,https://github.com/el
 Dashboard intradía,2026-12-25T20:32:27Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51844060811
 Dashboard intradía,2026-12-25T19:39:05Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51837781103
 Dashboard intradía,2026-12-25T18:39:55Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51830673756
-Dashboard intradía,2026-12-25T17:33:33Z,completed,failure,https://github.com/elviolamadres3000-design/simulador-trading/actions/runs/51822588180
