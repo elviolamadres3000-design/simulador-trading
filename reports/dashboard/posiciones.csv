@@ -1,7 +1,6 @@
 modo,estrategia,ticker,sector,acciones,precio_prom,precio,valor,peso,pnl,pnl_pct,dias
-paper,minervini,CON,Healthcare,175.72,45.61,45.84,8054.99,0.0813748,40.4165,0.00504288,6
-paper,minervini,MGNI,Technology,423.5,33.27,32.55,13784.9,0.139261,-304.922,-0.0216413,6
-paper,minervini,SPY,ETF,67.1711,740.23,729.61,49008.7,0.495106,-713.365,-0.014347,6
+paper,minervini,CON,Healthcare,175.72,45.61,45.84,8054.99,0.0813869,40.4165,0.00504288,6
+paper,minervini,MGNI,Technology,423.5,33.27,32.55,13784.9,0.139282,-304.922,-0.0216413,6
 paper,fundamental,AAPL,Technology,10.9969,345.672,339.98,3738.74,0.0378947,-62.5941,-0.0164663,6
 paper,fundamental,ADP,Industrials,11.9394,317.589,321.51,3838.62,0.038907,46.8164,0.0123467,6
 paper,fundamental,BAC,Financial Services,82.8484,47.45,46.7,3869.02,0.0392151,-62.1396,-0.015807,6

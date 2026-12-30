@@ -1,16 +1,11 @@
 # Alpaca paper — estrategia `minervini`
 
-Equity de la cuenta: US$ 99,995.08
+Equity de la cuenta: US$ 99,167.82
 
 Órdenes enviadas (se ejecutan en la próxima apertura):
 
 | Lado | Ticker | Monto US$ | Estado |
 |---|---|---:|---|
-| SELL | MGNI | 26.18 | ok |
-| BUY | SPY | 28.28 | ok |
-
-Stops vigentes para la próxima sesión:
-
-| Lado | Ticker | Acciones | Stop US$ | Estado |
-|---|---|---:|---:|---|
-| STOP | CON | 176 | 42.76 | ok |
+| SELL | SPY | 49,170.53 | ok |
+| BUY | MGNI | 75.64 | ok |
+| BUY | CON | 20.73 | ok |

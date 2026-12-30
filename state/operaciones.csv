@@ -96,3 +96,4 @@ fecha,ticker,lado,acciones,precio,monto,hora,estrategia
 2026-12-24,XOM,COMPRA,12.7052,160.16,2034.86,16:00 cierre,canasta
 2026-12-24,QQQ,COMPRA,146.7191,680.84,99892.27,16:00 cierre,qqq
 2026-12-24,SPY,COMPRA,134.9422,740.23,99888.24,16:00 cierre,benchmark
+2026-12-30,SPY,VENTA,67.1711,729.61,49008.71,16:00 cierre,minervini
