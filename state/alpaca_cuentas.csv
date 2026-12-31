@@ -1,8 +1,11 @@
 fecha,estrategia,equity_alpaca
 2026-12-28,claude,99741.55
+2026-12-31,claude,100033.51
 2026-12-27,fundamental,100000.0
 2026-12-28,fundamental,100325.2
 2026-12-29,fundamental,99772.93
 2026-12-30,fundamental,99318.43
+2026-12-31,fundamental,99348.08
 2026-12-27,minervini,100000.0
 2026-12-30,minervini,99165.13
+2026-12-31,minervini,99176.06
