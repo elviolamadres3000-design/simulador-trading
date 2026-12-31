@@ -1,11 +1,11 @@
 modo,estrategia,anio,mes,retorno
 paper,minervini,2026,12,-0.0117194
 paper,fundamental,2026,12,-0.0198569
-paper,claude,2026,12,-0.00683637
+paper,claude,2026,12,-0.00683641
 paper,hqdb,2026,12,-0.0185943
 paper,canasta,2026,12,-0.0201863
-paper,qqq,2026,12,-0.0268924
-paper,benchmark,2026,12,-0.0227087
+paper,qqq,2026,12,-0.0268923
+paper,benchmark,2026,12,-0.0227086
 t1,minervini,2026,12,0.0140169
 t1,fundamental,2026,11,0
 t1,fundamental,2026,12,0.0216208

@@ -1,17 +1,14 @@
 # Alpaca paper — estrategia `claude`
 
-Equity de la cuenta: US$ 100,044.80
+Equity de la cuenta: US$ 99,150.18
 
 Órdenes enviadas (se ejecutan en la próxima apertura):
 
 | Lado | Ticker | Monto US$ | Estado |
 |---|---|---:|---|
-| SELL | ADP | 97.85 | ok |
-| SELL | PLTR | 41.91 | ok |
-| BUY | MCK | 24.02 | ok |
-| BUY | COST | 26.49 | ok |
-| BUY | KO | 19.55 | ok |
-| BUY | PG | 10.61 | ok |
-| BUY | MSFT | 8.12 | ok |
-| BUY | LLY | 13.11 | ok |
-| BUY | ONC | 23.84 | ok |
+| SELL | MCK | 14.29 | ok |
+| SELL | ADP | 15.93 | ok |
+| SELL | COST | 5.18 | ok |
+| SELL | ONC | 14.26 | ok |
+| SELL | MSFT | 5.53 | ok |
+| BUY | PLTR | 59.45 | ok |
