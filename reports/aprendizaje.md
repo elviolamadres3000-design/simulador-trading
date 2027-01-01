@@ -541,3 +541,30 @@ Entrenamiento: 2016-11-29 → 2024-12-26 (año por año) · Holdout: 2024-12-26 
 - Cambios propuestos: {'top_n': (10, 8), 'peso_mom': (0.3, 0.6), 'peso_calidad': (0.25, 0.2), 'lookback_mom': (126, 252), 'filtro_regimen': (True, False), 'rebalanceo_dias': (21, 42), 'max_sector': (1.0, 0.25), 'pesos_vol': (0.0, 1.0)}
 - **Decisión: se mantiene el actual**
 - Peores trades del último año: STX -39.5% (2026-11-24), MU -39.1% (2026-11-24), ORCL -24.4% (2025-12-23), MPC -24.3% (2026-11-24), ANET -28.2% (2025-02-24)
+
+## 2026-12-31 — re-optimización diaria (walk-forward vs. SPY)
+Entrenamiento: 2016-11-29 → 2024-12-27 (año por año) · Holdout: 2024-12-27 → 2026-12-31 · búsqueda Optuna 14 min por estrategia, 4 procesos
+
+### minervini
+- Combinaciones probadas: 84 · margen exigido por número de pruebas: 0.56 (base 0.10 + 0.46)
+- Actual → Sharpe holdout 0.98, MaxDD -13.7%, IR vs SPY holdout 0.22, exceso vs SPY +4.8%/año, puntaje entrenamiento -0.28
+- Candidato (mejor en entrenamiento, puntaje 0.46) → Sharpe holdout 0.76, MaxDD -11.5%, IR vs SPY holdout -0.05, exceso vs SPY -0.5%/año, le gana al actual en 88% de los años
+- Cambios propuestos: {'stop_loss': (0.07, 0.1), 'max_posiciones': (4, 3), 'objetivo': (0.0, 0.25), 'rs_min': (90, 95), 'estrechez': (0.08, 0.09), 'vol_ruptura': (1.2, 1.4), 'dias_sin_avance': (15, 45), 'max_bases': (None, 2), 'piloto': (None, 0.0), 'max_distribucion': (None, 0), 'venta_parcial': (0.2, 0.15), 'progresivo': (True, False), 'salida_ma': (50, 20)}
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: SPY -5.8% (2026-11-19), SPY -3.8% (2025-03-10), RELY -15.2% (2026-11-05), PARR -7.0% (2026-09-21), LPG -7.0% (2026-09-23)
+
+### fundamental
+- Combinaciones probadas: 404 · margen exigido por número de pruebas: 0.50 (base 0.10 + 0.40)
+- Actual → Sharpe holdout 0.71, MaxDD -23.7%, IR vs SPY holdout 0.30, exceso vs SPY +2.2%/año, puntaje entrenamiento 0.58
+- Candidato (mejor en entrenamiento, puntaje 1.03) → Sharpe holdout 0.72, MaxDD -21.8%, IR vs SPY holdout 0.15, exceso vs SPY +1.6%/año, le gana al actual en 88% de los años
+- Cambios propuestos: {'top_n': (21, 8), 'peso_value': (0.1, 0.2), 'rebalanceo_dias': (42, 21), 'pesos_vol': (0.0, 1.0), 'banda': (0.0, 0.02), 'universo': (100, 200)}
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: MPC -21.7% (2026-12-10), WDC -19.7% (2026-12-10), ABT -18.7% (2026-04-13), UBER -17.1% (2026-06-11), ORCL -20.2% (2026-10-12)
+
+### claude
+- Combinaciones probadas: 344 · margen exigido por número de pruebas: 0.47 (base 0.10 + 0.37)
+- Actual → Sharpe holdout 0.39, MaxDD -22.3%, IR vs SPY holdout -0.25, exceso vs SPY -5.3%/año, puntaje entrenamiento 0.18
+- Candidato (mejor en entrenamiento, puntaje 1.68) → Sharpe holdout 0.12, MaxDD -30.9%, IR vs SPY holdout -0.48, exceso vs SPY -11.7%/año, le gana al actual en 88% de los años
+- Cambios propuestos: {'top_n': (10, 8), 'peso_mom': (0.3, 0.6), 'peso_calidad': (0.25, 0.2), 'lookback_mom': (126, 252), 'filtro_regimen': (True, False), 'rebalanceo_dias': (21, 42), 'max_sector': (1.0, 0.25), 'pesos_vol': (0.0, 1.0)}
+- **Decisión: se mantiene el actual**
+- Peores trades del último año: STX -39.5% (2026-11-24), MU -39.1% (2026-11-24), ORCL -24.4% (2025-12-23), MPC -24.3% (2026-11-24), ANET -28.2% (2025-02-24)
