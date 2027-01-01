@@ -1,3325 +1,1502 @@
 ticker,indice,sector
-A,sp500+usa_cap300m,Health Care
-AA,sp400+usa_cap300m,Materials
-AAC,usa_cap300m,Industrials
-AADX,usa_cap300m,Industrials
-AAL,sp400+usa_cap300m,Industrials
-AAMI,sp600+usa_cap300m,Financials
-AAOI,usa_cap300m,Technology
-AAON,sp400+usa_cap300m,Industrials
-AAP,sp600+usa_cap300m,Consumer Discretionary
-AAPG,usa_cap300m,Health Care
-AAPL,sp500+usa_cap300m,Information Technology
-AAT,sp600+usa_cap300m,Real Estate
-AAUC,usa_cap300m,
-AB,usa_cap300m,Finance
-ABBV,sp500+usa_cap300m,Health Care
-ABCB,sp600+usa_cap300m,Financials
-ABCL,usa_cap300m,Health Care
-ABG,sp600+usa_cap300m,Consumer Discretionary
-ABM,sp600+usa_cap300m,Industrials
-ABNB,sp500+usa_cap300m,Consumer Discretionary
-ABR,sp600,Financials
-ABSI,usa_cap300m,Health Care
-ABT,sp500+usa_cap300m,Health Care
-ABVX,usa_cap300m,Health Care
-ABX,usa_cap300m,Finance
-ABXL,usa_cap300m,Finance
-ACA,sp600,Industrials
-ACAD,sp600+usa_cap300m,Health Care
-ACCO,usa_cap300m,Consumer Discretionary
-ACCV,usa_cap300m,Energy
-ACEL,usa_cap300m,Consumer Discretionary
-ACGL,sp500+usa_cap300m,Financials
-ACGLN,usa_cap300m,Finance
-ACGLO,usa_cap300m,Finance
-ACHC,sp600+usa_cap300m,Health Care
-ACI,sp400+usa_cap300m,Consumer Staples
-ACIC,usa_cap300m,Finance
-ACIW,sp600+usa_cap300m,Information Technology
-ACLS,sp600+usa_cap300m,Information Technology
-ACM,sp400+usa_cap300m,Industrials
-ACMR,sp600+usa_cap300m,Information Technology
-ACN,sp500+usa_cap300m,Information Technology
-ACNB,usa_cap300m,Finance
-ACT,sp600+usa_cap300m,Financials
-AD,usa_cap300m,Telecommunications
-ADAM,sp600+usa_cap300m,Real Estate
-ADAMI,usa_cap300m,Real Estate
-ADAML,usa_cap300m,Real Estate
-ADAMM,usa_cap300m,Real Estate
-ADAMN,usa_cap300m,Real Estate
-ADAMZ,usa_cap300m,Real Estate
-ADBE,sp500+usa_cap300m,Information Technology
-ADC,sp400+usa_cap300m,Real Estate
-ADEA,sp600+usa_cap300m,Information Technology
-ADI,sp500+usa_cap300m,Information Technology
-ADIG,sp600+usa_cap300m,Information Technology
-ADM,sp500+usa_cap300m,Consumer Staples
-ADMA,sp600+usa_cap300m,Health Care
-ADNT,sp600+usa_cap300m,Consumer Discretionary
-ADP,sp500+usa_cap300m,Industrials
-ADPT,usa_cap300m,Health Care
-ADRX,usa_cap300m,Health Care
-ADSE,usa_cap300m,Consumer Discretionary
-ADSK,sp500+usa_cap300m,Information Technology
-ADT,sp600+usa_cap300m,Consumer Discretionary
-ADUR,usa_cap300m,Industrials
-ADUS,sp600+usa_cap300m,Health Care
-ADV,usa_cap300m,Consumer Discretionary
-AEBI,usa_cap300m,Industrials
-AEE,sp500+usa_cap300m,Utilities
-AEF,usa_cap300m,Finance
-AEG,usa_cap300m,Finance
-AEHR,usa_cap300m,Industrials
-AEIS,sp400+usa_cap300m,Information Technology
-AEM,usa_cap300m,Basic Materials
-AEO,sp600+usa_cap300m,Consumer Discretionary
-AEP,sp500+usa_cap300m,Utilities
-AER,usa_cap300m,Consumer Discretionary
-AERO,usa_cap300m,Consumer Discretionary
-AES,sp500+usa_cap300m,Utilities
-AESI,sp600+usa_cap300m,Energy
-AEVA,usa_cap300m,Consumer Discretionary
-AFG,sp400+usa_cap300m,Financials
-AFGB,usa_cap300m,Finance
-AFGC,usa_cap300m,Finance
-AFGD,usa_cap300m,Finance
-AFGE,usa_cap300m,Finance
-AFL,sp500+usa_cap300m,Financials
-AFRI,usa_cap300m,Consumer Staples
-AFRM,usa_cap300m,Finance
-AFYA,usa_cap300m,Real Estate
-AG,usa_cap300m,Basic Materials
-AGBK,usa_cap300m,Finance
-AGCC,usa_cap300m,Consumer Staples
-AGCO,sp400+usa_cap300m,Industrials
-AGI,usa_cap300m,Basic Materials
-AGIO,usa_cap300m,Health Care
-AGL,usa_cap300m,Health Care
-AGLT,usa_cap300m,Industrials
-AGM,usa_cap300m,Finance
-AGMB,usa_cap300m,Health Care
-AGNC,sp400+usa_cap300m,Financials
-AGNCL,usa_cap300m,Real Estate
-AGNCM,usa_cap300m,Real Estate
-AGNCN,usa_cap300m,Real Estate
-AGNCO,usa_cap300m,Real Estate
-AGNCP,usa_cap300m,Real Estate
-AGNCZ,usa_cap300m,Real Estate
+A,sp500,Health Care
+AA,sp400,Materials
+AAL,sp400,Industrials
+AAMI,sp600,Financials
+AAON,sp400,Industrials
+AAP,sp600,Consumer Discretionary
+AAPL,sp500,Information Technology
+AAT,sp600,Real Estate
+ABBV,sp500,Health Care
+ABCB,sp600,Financials
+ABG,sp600,Consumer Discretionary
+ABM,sp600,Industrials
+ABNB,sp500,Consumer Discretionary
+ABT,sp500,Health Care
+ACAD,sp600,Health Care
+ACGL,sp500,Financials
+ACHC,sp600,Health Care
+ACI,sp400,Consumer Staples
+ACIW,sp600,Information Technology
+ACLS,sp600,Information Technology
+ACM,sp400,Industrials
+ACMR,sp600,Information Technology
+ACN,sp500,Information Technology
+ACT,sp600,Financials
+ADAM,sp600,Real Estate
+ADBE,sp500,Information Technology
+ADC,sp400,Real Estate
+ADEA,sp600,Information Technology
+ADI,sp500,Information Technology
+ADIG,sp600,Information Technology
+ADM,sp500,Consumer Staples
+ADMA,sp600,Health Care
+ADNT,sp600,Consumer Discretionary
+ADP,sp500,Industrials
+ADSK,sp500,Information Technology
+ADT,sp600,Consumer Discretionary
+ADUS,sp600,Health Care
+AEE,sp500,Utilities
+AEIS,sp400,Information Technology
+AEO,sp600,Consumer Discretionary
+AEP,sp500,Utilities
+AESI,sp600,Energy
+AFG,sp400,Financials
+AFL,sp500,Financials
+AGCO,sp400,Industrials
+AGNC,sp400,Financials
 AGNT,sp600,Real Estate
-AGO,sp600+usa_cap300m,Financials
-AGRO,usa_cap300m,Consumer Staples
-AGX,sp600+usa_cap300m,Industrials
-AGYS,sp600+usa_cap300m,Information Technology
-AHCO,sp600+usa_cap300m,Health Care
-AHR,sp400+usa_cap300m,Real Estate
-AHRT,usa_cap300m,Finance
-AI,usa_cap300m,Technology
-AIFU,usa_cap300m,Finance
-AIG,sp500+usa_cap300m,Financials
-AII,usa_cap300m,Finance
-AIIR,usa_cap300m,Consumer Discretionary
-AIN,sp600+usa_cap300m,Industrials
-AIO,usa_cap300m,Finance
-AIP,usa_cap300m,Technology
-AIR,sp600+usa_cap300m,Industrials
-AIT,sp400+usa_cap300m,Industrials
-AIZ,sp500+usa_cap300m,Financials
-AIZN,usa_cap300m,Finance
-AJG,sp500+usa_cap300m,Financials
-AKAM,sp500+usa_cap300m,Information Technology
-AKR,sp600+usa_cap300m,Real Estate
-AKTS,usa_cap300m,Health Care
-ALAB,usa_cap300m,Technology
-ALB,sp500+usa_cap300m,Materials
-ALC,usa_cap300m,Health Care
-ALG,sp600+usa_cap300m,Industrials
-ALGM,sp400+usa_cap300m,Information Technology
-ALGN,sp500+usa_cap300m,Health Care
-ALGT,sp600+usa_cap300m,Industrials
-ALH,usa_cap300m,Industrials
-ALHC,sp600+usa_cap300m,Health Care
-ALK,sp400+usa_cap300m,Industrials
-ALKS,sp600+usa_cap300m,Health Care
-ALKT,usa_cap300m,Technology
-ALL,sp500+usa_cap300m,Financials
-ALLE,sp500+usa_cap300m,Industrials
-ALLT,usa_cap300m,Telecommunications
-ALLY,sp400+usa_cap300m,Financials
-ALM,usa_cap300m,Basic Materials
-ALMR,usa_cap300m,Industrials
-ALNT,usa_cap300m,Industrials
-ALNY,usa_cap300m,Health Care
-ALRM,sp600+usa_cap300m,Financials
-ALRS,usa_cap300m,Finance
-ALSN,sp400+usa_cap300m,Industrials
-ALV,sp400+usa_cap300m,Consumer Discretionary
-ALX,usa_cap300m,Real Estate
-AM,sp400+usa_cap300m,Energy
-AMAL,usa_cap300m,Finance
-AMAT,sp500+usa_cap300m,Information Technology
-AMBA,usa_cap300m,Technology
-AMBQ,usa_cap300m,Technology
-AMCR,sp500+usa_cap300m,Materials
-AMCX,usa_cap300m,Telecommunications
-AMD,sp500+usa_cap300m,Information Technology
-AME,sp500+usa_cap300m,Industrials
-AMG,sp400+usa_cap300m,Financials
-AMGN,sp500+usa_cap300m,Health Care
-AMH,sp400+usa_cap300m,Real Estate
-AMKR,sp400+usa_cap300m,Information Technology
-AMLX,usa_cap300m,Health Care
-AMN,sp600+usa_cap300m,Health Care
-AMP,sp500+usa_cap300m,Financials
-AMPH,sp600+usa_cap300m,Health Care
-AMPL,usa_cap300m,Technology
-AMPX,usa_cap300m,Miscellaneous
-AMR,sp600+usa_cap300m,Materials
-AMRC,usa_cap300m,Consumer Discretionary
-AMRX,sp600+usa_cap300m,Health Care
-AMRZ,usa_cap300m,Industrials
-AMSC,usa_cap300m,Consumer Discretionary
-AMSF,sp600+usa_cap300m,Financials
-AMT,sp500+usa_cap300m,Real Estate
-AMTB,usa_cap300m,Finance
-AMTM,sp600+usa_cap300m,Industrials
-AMX,usa_cap300m,Telecommunications
-AMZN,sp500+usa_cap300m,Consumer Discretionary
-AN,sp400+usa_cap300m,Consumer Discretionary
-ANAB,usa_cap300m,Health Care
-ANDE,sp600+usa_cap300m,Consumer Staples
-ANDG,usa_cap300m,Consumer Discretionary
-ANET,sp500+usa_cap300m,Information Technology
-ANF,sp400+usa_cap300m,Consumer Discretionary
-ANGO,usa_cap300m,Health Care
-ANIP,sp600+usa_cap300m,Health Care
-ANL,usa_cap300m,Health Care
-ANRO,usa_cap300m,Health Care
-ANT,usa_cap300m,Technology
-AON,sp500+usa_cap300m,Financials
-AORT,sp600+usa_cap300m,Health Care
-AOS,sp500+usa_cap300m,Industrials
-AOSL,sp600+usa_cap300m,Information Technology
-APA,sp500+usa_cap300m,Energy
-APAM,sp600+usa_cap300m,Financials
-APC,usa_cap300m,Energy
-APD,sp500+usa_cap300m,Materials
-APEI,usa_cap300m,Real Estate
-APG,sp400+usa_cap300m,Industrials
-APH,sp500+usa_cap300m,Information Technology
-APLD,usa_cap300m,Technology
-APLE,sp600+usa_cap300m,Real Estate
-APMD,usa_cap300m,Health Care
-APO,sp500+usa_cap300m,Financials
-APOG,sp600+usa_cap300m,Industrials
-APOS,usa_cap300m,Finance
-APP,sp500+usa_cap300m,Communication Services
-APPF,sp400+usa_cap300m,Information Technology
-APPN,usa_cap300m,Technology
-APPS,usa_cap300m,Miscellaneous
-APTV,sp500+usa_cap300m,Consumer Discretionary
-AQN,usa_cap300m,Utilities
-AQNB,usa_cap300m,Utilities
-AR,sp400+usa_cap300m,Energy
-ARCB,sp600+usa_cap300m,Industrials
-ARCC,usa_cap300m,Finance
-ARCO,usa_cap300m,Consumer Discretionary
-ARDT,usa_cap300m,Health Care
-ARE,sp500+usa_cap300m,Real Estate
-ARES,sp500+usa_cap300m,Financials
-ARGX,usa_cap300m,Health Care
-ARHS,usa_cap300m,Consumer Discretionary
-ARIS,usa_cap300m,
-ARLO,sp600+usa_cap300m,Information Technology
-ARLP,usa_cap300m,Energy
-ARM,usa_cap300m,Technology
-ARMK,sp400+usa_cap300m,Consumer Discretionary
-AROC,sp600+usa_cap300m,Energy
-AROW,usa_cap300m,Finance
-ARQT,usa_cap300m,Health Care
-ARR,sp600+usa_cap300m,Real Estate
-ARTNA,usa_cap300m,Utilities
-ARVN,usa_cap300m,Health Care
-ARW,sp400+usa_cap300m,Information Technology
-ARWR,sp400+usa_cap300m,Health Care
-ARX,usa_cap300m,Finance
-ARXS,usa_cap300m,Industrials
-AS,usa_cap300m,Consumer Discretionary
-ASA,usa_cap300m,Industrials
-ASAN,usa_cap300m,Technology
-ASB,sp400+usa_cap300m,Financials
-ASBA,usa_cap300m,Finance
-ASC,usa_cap300m,Consumer Discretionary
-ASH,sp400+usa_cap300m,Materials
-ASIC,usa_cap300m,Finance
-ASIX,usa_cap300m,Industrials
-ASMB,usa_cap300m,Health Care
-ASML,usa_cap300m,Technology
-ASND,usa_cap300m,Health Care
-ASO,sp600+usa_cap300m,Consumer Discretionary
-ASPE,usa_cap300m,Health Care
-ASR,usa_cap300m,Consumer Discretionary
-ASST,usa_cap300m,Finance
-ASTE,sp600+usa_cap300m,Industrials
-ASTH,sp600+usa_cap300m,Health Care
-ASTL,usa_cap300m,Industrials
-ASTS,usa_cap300m,Consumer Discretionary
-ASUR,usa_cap300m,Technology
-ASX,usa_cap300m,Technology
-ATAT,usa_cap300m,Consumer Discretionary
-ATEC,usa_cap300m,Health Care
-ATEN,sp600+usa_cap300m,Information Technology
-ATEX,usa_cap300m,Telecommunications
-ATHM,usa_cap300m,Technology
-ATHS,usa_cap300m,Finance
-ATI,sp400+usa_cap300m,Industrials
-ATLC,usa_cap300m,Finance
-ATLCP,usa_cap300m,Finance
-ATLCZ,usa_cap300m,Finance
-ATMU,sp600+usa_cap300m,Industrials
-ATNI,usa_cap300m,Telecommunications
-ATO,sp500+usa_cap300m,Utilities
-ATR,sp400+usa_cap300m,Materials
-ATRC,usa_cap300m,Health Care
-ATRO,usa_cap300m,Industrials
-ATS,usa_cap300m,Industrials
-ATTO,usa_cap300m,Health Care
-AU,usa_cap300m,Basic Materials
-AUB,sp600+usa_cap300m,Financials
-AUGO,usa_cap300m,Basic Materials
-AUPH,usa_cap300m,Health Care
-AURA,usa_cap300m,Health Care
-AVA,sp600+usa_cap300m,Utilities
-AVAH,usa_cap300m,Health Care
-AVAV,sp400+usa_cap300m,Industrials
-AVBC,usa_cap300m,Finance
-AVBH,usa_cap300m,Finance
-AVBP,usa_cap300m,Health Care
-AVEX,usa_cap300m,Industrials
-AVGO,sp500+usa_cap300m,Information Technology
-AVLN,usa_cap300m,Health Care
-AVNT,sp400+usa_cap300m,Materials
-AVO,usa_cap300m,Consumer Staples
-AVPT,usa_cap300m,Technology
-AVR,usa_cap300m,Health Care
-AVT,sp400+usa_cap300m,Information Technology
-AVTR,sp400+usa_cap300m,Health Care
-AVTX,usa_cap300m,Health Care
-AVY,sp500+usa_cap300m,Materials
-AVZO,usa_cap300m,Health Care
-AWI,sp600+usa_cap300m,Industrials
-AWK,sp500+usa_cap300m,Utilities
-AWR,sp600+usa_cap300m,Utilities
-AX,sp600+usa_cap300m,Financials
-AXGN,usa_cap300m,Health Care
-AXON,sp500+usa_cap300m,Industrials
-AXP,sp500+usa_cap300m,Financials
-AXS,usa_cap300m,Finance
-AXSM,usa_cap300m,Health Care
-AXTA,sp400+usa_cap300m,Materials
-AXTI,usa_cap300m,Technology
-AYA,usa_cap300m,Basic Materials
-AYI,sp400+usa_cap300m,Industrials
-AZN,usa_cap300m,Health Care
-AZO,sp500+usa_cap300m,Consumer Discretionary
-AZTA,sp600+usa_cap300m,Health Care
-AZZ,sp600+usa_cap300m,Industrials
-B,usa_cap300m,Basic Materials
-BA,sp500+usa_cap300m,Industrials
-BABA,usa_cap300m,Consumer Discretionary
-BAC,sp500+usa_cap300m,Financials
-BAH,sp400+usa_cap300m,Industrials
-BALL,sp500+usa_cap300m,Materials
-BALY,usa_cap300m,Consumer Discretionary
-BAM,usa_cap300m,Real Estate
-BANC,sp600+usa_cap300m,Financials
-BAND,usa_cap300m,Technology
-BANF,sp600+usa_cap300m,Financials
-BANFP,usa_cap300m,Finance
-BANR,sp600+usa_cap300m,Financials
-BAP,usa_cap300m,Finance
-BATRA,usa_cap300m,Consumer Discretionary
-BATRK,usa_cap300m,Consumer Discretionary
-BAX,sp500+usa_cap300m,Health Care
-BB,usa_cap300m,Technology
-BBAR,usa_cap300m,Finance
-BBCP,usa_cap300m,Consumer Discretionary
-BBDC,usa_cap300m,Finance
-BBIO,usa_cap300m,Health Care
-BBNX,usa_cap300m,Health Care
-BBSI,usa_cap300m,Consumer Discretionary
-BBT,sp600+usa_cap300m,Financials
-BBTX,usa_cap300m,Health Care
-BBUC,usa_cap300m,Consumer Discretionary
-BBVA,usa_cap300m,Finance
-BBW,usa_cap300m,Consumer Discretionary
-BBWI,sp400+usa_cap300m,Consumer Discretionary
-BBY,sp500+usa_cap300m,Consumer Discretionary
-BC,sp400+usa_cap300m,Consumer Discretionary
-BCAL,usa_cap300m,Finance
-BCAT,usa_cap300m,Finance
-BCAX,usa_cap300m,Health Care
-BCC,sp600+usa_cap300m,Industrials
-BCE,usa_cap300m,Telecommunications
-BCH,usa_cap300m,Finance
-BCML,usa_cap300m,Finance
-BCO,sp400+usa_cap300m,Industrials
-BCPC,sp600+usa_cap300m,Materials
-BCRX,usa_cap300m,Health Care
-BCS,usa_cap300m,Finance
-BCSF,usa_cap300m,Finance
-BCX,usa_cap300m,Finance
-BDC,sp400+usa_cap300m,Information Technology
-BDJ,usa_cap300m,Finance
-BDX,sp500+usa_cap300m,Health Care
-BE,sp500+usa_cap300m,Industrials
-BEAM,usa_cap300m,Health Care
-BEKE,usa_cap300m,Finance
-BELFA,usa_cap300m,
-BELFB,usa_cap300m,
-BEN,sp500+usa_cap300m,Financials
-BEP,usa_cap300m,Utilities
-BEPC,usa_cap300m,Utilities
-BEPH,usa_cap300m,Utilities
-BEPI,usa_cap300m,Utilities
-BEPJ,usa_cap300m,Utilities
-BETA,usa_cap300m,Industrials
+AGO,sp600,Financials
+AGX,sp600,Industrials
+AGYS,sp600,Information Technology
+AHCO,sp600,Health Care
+AHR,sp400,Real Estate
+AIG,sp500,Financials
+AIN,sp600,Industrials
+AIR,sp600,Industrials
+AIT,sp400,Industrials
+AIZ,sp500,Financials
+AJG,sp500,Financials
+AKAM,sp500,Information Technology
+AKR,sp600,Real Estate
+ALB,sp500,Materials
+ALG,sp600,Industrials
+ALGM,sp400,Information Technology
+ALGN,sp500,Health Care
+ALGT,sp600,Industrials
+ALHC,sp600,Health Care
+ALK,sp400,Industrials
+ALKS,sp600,Health Care
+ALL,sp500,Financials
+ALLE,sp500,Industrials
+ALLY,sp400,Financials
+ALRM,sp600,Financials
+ALSN,sp400,Industrials
+ALV,sp400,Consumer Discretionary
+AM,sp400,Energy
+AMAT,sp500,Information Technology
+AMCR,sp500,Materials
+AMD,sp500,Information Technology
+AME,sp500,Industrials
+AMG,sp400,Financials
+AMGN,sp500,Health Care
+AMH,sp400,Real Estate
+AMKR,sp400,Information Technology
+AMN,sp600,Health Care
+AMP,sp500,Financials
+AMPH,sp600,Health Care
+AMR,sp600,Materials
+AMRX,sp600,Health Care
+AMSF,sp600,Financials
+AMT,sp500,Real Estate
+AMTM,sp600,Industrials
+AMZN,sp500,Consumer Discretionary
+AN,sp400,Consumer Discretionary
+ANDE,sp600,Consumer Staples
+ANET,sp500,Information Technology
+ANF,sp400,Consumer Discretionary
+ANIP,sp600,Health Care
+AON,sp500,Financials
+AORT,sp600,Health Care
+AOS,sp500,Industrials
+AOSL,sp600,Information Technology
+APA,sp500,Energy
+APAM,sp600,Financials
+APD,sp500,Materials
+APG,sp400,Industrials
+APH,sp500,Information Technology
+APLE,sp600,Real Estate
+APO,sp500,Financials
+APOG,sp600,Industrials
+APP,sp500,Communication Services
+APPF,sp400,Information Technology
+APTV,sp500,Consumer Discretionary
+AR,sp400,Energy
+ARCB,sp600,Industrials
+ARES,sp500,Financials
+ARLO,sp600,Information Technology
+ARMK,sp400,Consumer Discretionary
+AROC,sp600,Energy
+ARR,sp600,Real Estate
+ARW,sp400,Information Technology
+ARWR,sp400,Health Care
+ASB,sp400,Financials
+ASH,sp400,Materials
+ASO,sp600,Consumer Discretionary
+ASTE,sp600,Industrials
+ASTH,sp600,Health Care
+ATEN,sp600,Information Technology
+ATI,sp400,Industrials
+ATMU,sp600,Industrials
+ATO,sp500,Utilities
+ATR,sp400,Materials
+AUB,sp600,Financials
+AVA,sp600,Utilities
+AVAV,sp400,Industrials
+AVGO,sp500,Information Technology
+AVNT,sp400,Materials
+AVPT,sp600,Information Technology
+AVT,sp400,Information Technology
+AVTR,sp400,Health Care
+AVY,sp500,Materials
+AWI,sp600,Industrials
+AWK,sp500,Utilities
+AWR,sp600,Utilities
+AX,sp600,Financials
+AXON,sp500,Industrials
+AXP,sp500,Financials
+AXTA,sp400,Materials
+AYI,sp400,Industrials
+AZO,sp500,Consumer Discretionary
+AZTA,sp600,Health Care
+AZZ,sp600,Industrials
+BA,sp500,Industrials
+BAC,sp500,Financials
+BAH,sp400,Industrials
+BALL,sp500,Materials
+BANC,sp600,Financials
+BANF,sp600,Financials
+BANR,sp600,Financials
+BAX,sp500,Health Care
+BBT,sp600,Financials
+BBWI,sp400,Consumer Discretionary
+BBY,sp500,Consumer Discretionary
+BC,sp400,Consumer Discretionary
+BCC,sp600,Industrials
+BCO,sp400,Industrials
+BCPC,sp600,Materials
+BDC,sp400,Information Technology
+BDX,sp500,Health Care
+BE,sp500,Industrials
+BEN,sp500,Financials
 BF-B,sp500,Consumer Staples
-BFAM,sp600+usa_cap300m,Consumer Discretionary
-BFC,usa_cap300m,Finance
-BFH,sp600+usa_cap300m,Financials
-BFLY,usa_cap300m,Health Care
-BFS,sp600+usa_cap300m,Real Estate
-BFST,usa_cap300m,Finance
-BG,sp500+usa_cap300m,Consumer Staples
-BGC,sp600+usa_cap300m,Financials
-BGIN,usa_cap300m,Finance
-BGR,usa_cap300m,Finance
-BGSI,usa_cap300m,
-BH,usa_cap300m,Consumer Discretionary
-BHB,usa_cap300m,Finance
-BHC,usa_cap300m,Health Care
-BHE,sp600+usa_cap300m,Information Technology
-BHF,sp400+usa_cap300m,Financials
-BHFAL,usa_cap300m,Finance
-BHFAM,usa_cap300m,Finance
-BHFAN,usa_cap300m,Finance
-BHFAO,usa_cap300m,Finance
-BHFAP,usa_cap300m,Finance
-BHP,usa_cap300m,Energy
-BHRB,usa_cap300m,Finance
-BHVN,usa_cap300m,Health Care
-BIDU,usa_cap300m,Technology
-BIIB,sp500+usa_cap300m,Health Care
-BILI,usa_cap300m,Technology
-BILL,sp400+usa_cap300m,Information Technology
-BIO,sp400+usa_cap300m,Health Care
-BIP,usa_cap300m,Utilities
-BIPH,usa_cap300m,Consumer Discretionary
-BIPJ,usa_cap300m,Consumer Discretionary
-BIRK,usa_cap300m,Consumer Discretionary
-BJ,sp400+usa_cap300m,Consumer Staples
-BJRI,sp600+usa_cap300m,Consumer Discretionary
-BKD,usa_cap300m,Health Care
-BKE,sp600+usa_cap300m,Consumer Discretionary
-BKNG,sp500+usa_cap300m,Consumer Discretionary
-BKR,sp500+usa_cap300m,Energy
-BKSY,usa_cap300m,Technology
-BKT,usa_cap300m,Finance
-BKU,sp600+usa_cap300m,Financials
-BKV,usa_cap300m,Energy
-BL,sp600+usa_cap300m,Information Technology
-BLBD,usa_cap300m,Consumer Discretionary
-BLCO,usa_cap300m,Health Care
-BLDR,usa_cap300m,Consumer Discretionary
-BLFS,sp600,Health Care
-BLK,sp500+usa_cap300m,Financials
-BLKB,sp600+usa_cap300m,Information Technology
-BLLN,usa_cap300m,Health Care
-BLMN,usa_cap300m,Consumer Discretionary
-BLSH,usa_cap300m,Finance
-BLSM,usa_cap300m,Health Care
-BLTE,usa_cap300m,Health Care
-BLW,usa_cap300m,Consumer Discretionary
-BLX,usa_cap300m,Finance
-BLZE,usa_cap300m,Technology
-BMA,usa_cap300m,Finance
-BMBL,usa_cap300m,Technology
-BME,usa_cap300m,Finance
-BMI,sp600+usa_cap300m,Information Technology
-BMNP,usa_cap300m,Finance
-BMNR,usa_cap300m,Finance
-BMO,usa_cap300m,Finance
-BMRC,usa_cap300m,Finance
-BMRN,sp400+usa_cap300m,Health Care
-BMY,sp500+usa_cap300m,Health Care
-BN,usa_cap300m,Real Estate
-BNED,usa_cap300m,Consumer Discretionary
-BNH,usa_cap300m,Real Estate
-BNJ,usa_cap300m,Real Estate
-BNL,sp600+usa_cap300m,Real Estate
-BNS,usa_cap300m,Finance
-BNT,usa_cap300m,Finance
-BNTC,usa_cap300m,Health Care
-BNTX,usa_cap300m,Health Care
-BNY,sp500+usa_cap300m,Financials
-BOBS,usa_cap300m,Consumer Discretionary
-BOC,usa_cap300m,Finance
-BOH,sp600+usa_cap300m,Financials
-BOKF,usa_cap300m,Finance
-BOOT,sp600+usa_cap300m,Consumer Discretionary
-BOX,sp600+usa_cap300m,Information Technology
-BP,usa_cap300m,Energy
-BPOP,usa_cap300m,Finance
-BPOPM,usa_cap300m,Finance
-BPYPM,usa_cap300m,Finance
-BPYPN,usa_cap300m,Finance
-BPYPO,usa_cap300m,Finance
-BPYPP,usa_cap300m,Finance
-BR,sp500+usa_cap300m,Industrials
-BRBI,usa_cap300m,Finance
-BRBR,usa_cap300m,Consumer Staples
-BRC,sp600+usa_cap300m,Industrials
-BRCB,usa_cap300m,Consumer Discretionary
+BFAM,sp600,Consumer Discretionary
+BFH,sp600,Financials
+BFS,sp600,Real Estate
+BG,sp500,Consumer Staples
+BGC,sp600,Financials
+BHE,sp600,Information Technology
+BHF,sp400,Financials
+BIIB,sp500,Health Care
+BILL,sp400,Information Technology
+BIO,sp400,Health Care
+BJ,sp400,Consumer Staples
+BJRI,sp600,Consumer Discretionary
+BKE,sp600,Consumer Discretionary
+BKNG,sp500,Consumer Discretionary
+BKR,sp500,Energy
+BKU,sp600,Financials
+BL,sp600,Information Technology
+BLK,sp500,Financials
+BLKB,sp600,Information Technology
+BMI,sp600,Information Technology
+BMRN,sp400,Health Care
+BMY,sp500,Health Care
+BNL,sp600,Real Estate
+BNY,sp500,Financials
+BOH,sp600,Financials
+BOOT,sp600,Consumer Discretionary
+BOX,sp600,Information Technology
+BR,sp500,Industrials
+BRC,sp600,Industrials
 BRK-B,sp500,Financials
-BRKR,sp400+usa_cap300m,Health Care
-BRKRP,usa_cap300m,Industrials
-BRO,sp500+usa_cap300m,Financials
-BROS,sp400+usa_cap300m,Consumer Discretionary
-BRSL,usa_cap300m,Consumer Discretionary
-BRVE,usa_cap300m,Health Care
-BRX,sp400+usa_cap300m,Real Estate
-BRZE,usa_cap300m,Technology
-BSAC,usa_cap300m,Finance
-BSM,usa_cap300m,Energy
-BSP,usa_cap300m,Technology
-BSRR,usa_cap300m,Finance
-BSRT,usa_cap300m,
-BST,usa_cap300m,Finance
-BSTZ,usa_cap300m,Finance
-BSVN,usa_cap300m,Finance
-BSX,sp500+usa_cap300m,Health Care
-BSY,sp400+usa_cap300m,Information Technology
-BTI,usa_cap300m,Health Care
-BTSG,sp400+usa_cap300m,Health Care
-BTSGU,usa_cap300m,Health Care
-BTU,sp600+usa_cap300m,Energy
-BTX,usa_cap300m,
-BTZ,usa_cap300m,Finance
-BUD,usa_cap300m,Consumer Staples
-BURL,sp400+usa_cap300m,Consumer Discretionary
-BUSE,usa_cap300m,Finance
-BUSEP,usa_cap300m,Finance
-BV,usa_cap300m,Consumer Staples
-BVN,usa_cap300m,Basic Materials
-BVS,usa_cap300m,Health Care
-BWA,sp400+usa_cap300m,Consumer Discretionary
-BWAY,usa_cap300m,Health Care
-BWB,usa_cap300m,Finance
-BWBBP,usa_cap300m,Finance
-BWFG,usa_cap300m,Finance
-BWIN,usa_cap300m,Finance
-BWLP,usa_cap300m,Consumer Discretionary
-BWMX,usa_cap300m,Consumer Discretionary
-BWXT,sp400+usa_cap300m,Industrials
-BX,sp500+usa_cap300m,Financials
-BXC,usa_cap300m,Consumer Discretionary
-BXDC,usa_cap300m,Finance
-BXMT,sp600+usa_cap300m,Financials
-BXP,sp500+usa_cap300m,Real Estate
-BY,usa_cap300m,Finance
-BYD,sp400+usa_cap300m,Consumer Discretionary
-BZ,usa_cap300m,Technology
-C,sp500+usa_cap300m,Financials
-CAAP,usa_cap300m,Consumer Discretionary
-CAC,usa_cap300m,Finance
-CACC,sp600+usa_cap300m,Financials
-CACI,sp400+usa_cap300m,Industrials
-CAE,usa_cap300m,Miscellaneous
-CAG,sp600+usa_cap300m,Consumer Staples
-CAH,sp500+usa_cap300m,Health Care
-CAI,usa_cap300m,Health Care
-CAKE,sp600+usa_cap300m,Consumer Discretionary
-CAL,usa_cap300m,Consumer Discretionary
-CALM,sp600+usa_cap300m,Consumer Staples
-CALX,sp600+usa_cap300m,Information Technology
-CALY,sp600+usa_cap300m,Consumer Discretionary
-CAMT,usa_cap300m,Technology
-CAPL,usa_cap300m,Energy
-CAR,sp400+usa_cap300m,Industrials
-CARE,usa_cap300m,Finance
-CARG,sp600+usa_cap300m,Communication Services
-CARL,usa_cap300m,Health Care
-CARR,sp500+usa_cap300m,Industrials
-CARS,usa_cap300m,Technology
-CART,sp400+usa_cap300m,Consumer Staples
-CASH,sp600+usa_cap300m,Financials
-CASK,usa_cap300m,Consumer Staples
-CASS,usa_cap300m,Consumer Discretionary
-CASY,sp500+usa_cap300m,Consumer Staples
-CAT,sp500+usa_cap300m,Industrials
-CATY,sp600+usa_cap300m,Financials
-CAVA,sp400+usa_cap300m,Consumer Discretionary
-CB,sp500+usa_cap300m,Financials
-CBAN,usa_cap300m,Finance
-CBC,usa_cap300m,Finance
-CBIO,usa_cap300m,Health Care
-CBK,usa_cap300m,Finance
-CBL,usa_cap300m,Real Estate
-CBLL,usa_cap300m,Health Care
-CBNA,usa_cap300m,Finance
-CBNK,usa_cap300m,Finance
-CBOE,sp500+usa_cap300m,Financials
-CBRE,sp500+usa_cap300m,Real Estate
-CBRL,sp600+usa_cap300m,Consumer Discretionary
-CBRS,usa_cap300m,Technology
-CBSH,sp400+usa_cap300m,Financials
-CBT,sp400+usa_cap300m,Materials
-CBU,sp600+usa_cap300m,Financials
-CC,sp600+usa_cap300m,Materials
-CCAP,usa_cap300m,Finance
-CCB,usa_cap300m,Finance
-CCBG,usa_cap300m,Finance
-CCC,usa_cap300m,Technology
-CCEC,usa_cap300m,Consumer Discretionary
-CCEP,usa_cap300m,Consumer Staples
-CCI,sp500+usa_cap300m,Real Estate
-CCJ,usa_cap300m,Basic Materials
-CCK,sp400+usa_cap300m,Materials
-CCL,sp500+usa_cap300m,Consumer Discretionary
-CCNE,usa_cap300m,Finance
-CCNEP,usa_cap300m,Finance
+BRKR,sp400,Health Care
+BRO,sp500,Financials
+BROS,sp400,Consumer Discretionary
+BRX,sp400,Real Estate
+BSX,sp500,Health Care
+BSY,sp400,Information Technology
+BTSG,sp400,Health Care
+BTU,sp600,Energy
+BURL,sp400,Consumer Discretionary
+BWA,sp400,Consumer Discretionary
+BWXT,sp400,Industrials
+BX,sp500,Financials
+BXMT,sp600,Financials
+BXP,sp500,Real Estate
+BYD,sp400,Consumer Discretionary
+C,sp500,Financials
+CACC,sp600,Financials
+CACI,sp400,Industrials
+CAG,sp600,Consumer Staples
+CAH,sp500,Health Care
+CAKE,sp600,Consumer Discretionary
+CALM,sp600,Consumer Staples
+CALX,sp600,Information Technology
+CALY,sp600,Consumer Discretionary
+CAR,sp400,Industrials
+CARG,sp600,Communication Services
+CARR,sp500,Industrials
+CART,sp400,Consumer Staples
+CASH,sp600,Financials
+CASY,sp500,Consumer Staples
+CAT,sp500,Industrials
+CATY,sp600,Financials
+CAVA,sp400,Consumer Discretionary
+CB,sp500,Financials
+CBOE,sp500,Financials
+CBRE,sp500,Real Estate
+CBRL,sp600,Consumer Discretionary
+CBSH,sp400,Financials
+CBT,sp400,Materials
+CBU,sp600,Financials
+CC,sp600,Materials
+CCI,sp500,Real Estate
+CCK,sp400,Materials
+CCL,sp500,Consumer Discretionary
 CCOI,sp600,Communication Services
-CCS,sp600+usa_cap300m,Consumer Discretionary
-CCSI,usa_cap300m,Technology
-CCU,usa_cap300m,Consumer Staples
-CCZ,usa_cap300m,Telecommunications
-CD,usa_cap300m,Finance
-CDE,sp400+usa_cap300m,Materials
-CDLR,usa_cap300m,Consumer Discretionary
-CDNA,usa_cap300m,Health Care
-CDNS,sp500+usa_cap300m,Information Technology
-CDP,sp400+usa_cap300m,Real Estate
-CDRE,usa_cap300m,Health Care
-CDRO,usa_cap300m,Consumer Discretionary
-CDW,sp500+usa_cap300m,Information Technology
-CDZIP,usa_cap300m,Utilities
-CE,sp600+usa_cap300m,Materials
-CEG,sp500+usa_cap300m,Utilities
-CELC,usa_cap300m,Health Care
-CELH,sp400+usa_cap300m,Consumer Staples
-CENT,sp600+usa_cap300m,Consumer Staples
-CENTA,sp600+usa_cap300m,Consumer Staples
-CENX,sp600+usa_cap300m,Materials
-CEPU,usa_cap300m,Utilities
-CERT,sp600+usa_cap300m,Health Care
-CET,usa_cap300m,Finance
-CEVA,usa_cap300m,Technology
-CF,sp500+usa_cap300m,Materials
-CFFI,usa_cap300m,Finance
-CFFN,sp600+usa_cap300m,Financials
-CFG,sp500+usa_cap300m,Financials
+CCS,sp600,Consumer Discretionary
+CDE,sp400,Materials
+CDNS,sp500,Information Technology
+CDP,sp400,Real Estate
+CDW,sp500,Information Technology
+CE,sp600,Materials
+CEG,sp500,Utilities
+CELH,sp400,Consumer Staples
+CENT,sp600,Consumer Staples
+CENTA,sp600,Consumer Staples
+CENX,sp600,Materials
+CERT,sp600,Health Care
+CF,sp500,Materials
+CFFN,sp600,Financials
+CFG,sp500,Financials
 CFR,sp400,Financials
-CG,sp400+usa_cap300m,Financials
-CGABL,usa_cap300m,Finance
-CGAU,usa_cap300m,Basic Materials
-CGBD,usa_cap300m,Finance
-CGEM,usa_cap300m,Health Care
-CGNT,usa_cap300m,Technology
-CGNX,sp400+usa_cap300m,Information Technology
-CGON,usa_cap300m,Health Care
-CHA,usa_cap300m,Consumer Discretionary
-CHAD,usa_cap300m,Finance
-CHCO,sp600+usa_cap300m,Financials
-CHCT,usa_cap300m,Real Estate
-CHD,sp500+usa_cap300m,Consumer Staples
-CHDN,sp400+usa_cap300m,Consumer Discretionary
-CHE,sp400+usa_cap300m,Health Care
-CHEF,sp600+usa_cap300m,Consumer Staples
-CHH,sp400+usa_cap300m,Consumer Discretionary
-CHKP,usa_cap300m,Technology
-CHMG,usa_cap300m,Finance
-CHRD,sp400+usa_cap300m,Energy
-CHRN,usa_cap300m,Industrials
-CHRW,sp500+usa_cap300m,Industrials
-CHSCP,usa_cap300m,Industrials
-CHT,usa_cap300m,Telecommunications
-CHTR,sp500+usa_cap300m,Communication Services
-CHTRP,usa_cap300m,Telecommunications
-CHWY,sp400+usa_cap300m,Consumer Discretionary
-CHYM,sp400+usa_cap300m,Financials
-CI,sp500+usa_cap300m,Health Care
-CIB,usa_cap300m,Finance
-CIEN,sp500+usa_cap300m,Information Technology
-CIFR,usa_cap300m,Finance
-CIGI,usa_cap300m,Finance
-CII,usa_cap300m,Finance
-CIM,usa_cap300m,Real Estate
-CIMN,usa_cap300m,Real Estate
-CINF,sp500+usa_cap300m,Financials
-CIVB,usa_cap300m,Finance
-CIX,usa_cap300m,Consumer Discretionary
-CL,sp500+usa_cap300m,Consumer Staples
-CLB,usa_cap300m,Energy
-CLBK,usa_cap300m,Finance
-CLBT,usa_cap300m,Technology
-CLDT,usa_cap300m,Real Estate
-CLDX,usa_cap300m,Health Care
-CLF,sp400+usa_cap300m,Materials
-CLFD,usa_cap300m,Utilities
-CLH,sp400+usa_cap300m,Industrials
-CLMB,usa_cap300m,Technology
-CLMT,usa_cap300m,Energy
-CLS,usa_cap300m,Technology
-CLSK,sp600+usa_cap300m,Information Technology
-CLX,sp500+usa_cap300m,Consumer Staples
-CLYM,usa_cap300m,Health Care
-CM,usa_cap300m,Finance
-CMBT,usa_cap300m,Consumer Discretionary
-CMC,sp400+usa_cap300m,Materials
-CMCL,usa_cap300m,Basic Materials
-CMCO,usa_cap300m,Industrials
-CMCSA,sp500+usa_cap300m,Communication Services
-CMDB,usa_cap300m,Consumer Discretionary
-CME,sp500+usa_cap300m,Financials
-CMG,sp500+usa_cap300m,Consumer Discretionary
-CMI,sp500+usa_cap300m,Industrials
-CMP,usa_cap300m,Industrials
-CMPR,usa_cap300m,Consumer Discretionary
-CMPS,usa_cap300m,Health Care
-CMRE,usa_cap300m,Consumer Discretionary
-CMS,sp500+usa_cap300m,Utilities
-CMSA,usa_cap300m,Utilities
-CMSC,usa_cap300m,Utilities
-CMSD,usa_cap300m,Utilities
-CNA,usa_cap300m,Finance
-CNC,sp500+usa_cap300m,Health Care
-CNH,sp400+usa_cap300m,Industrials
-CNI,usa_cap300m,Industrials
-CNK,sp600+usa_cap300m,Communication Services
-CNL,usa_cap300m,
-CNM,sp400+usa_cap300m,Industrials
-CNMD,sp600+usa_cap300m,Health Care
-CNNE,usa_cap300m,Consumer Discretionary
-CNO,sp400+usa_cap300m,Financials
-CNOB,usa_cap300m,Finance
-CNOBP,usa_cap300m,Finance
-CNP,sp500+usa_cap300m,Utilities
-CNQ,usa_cap300m,Energy
-CNR,sp600+usa_cap300m,Energy
-CNS,sp600+usa_cap300m,Financials
-CNX,sp400+usa_cap300m,Energy
-CNXC,sp600+usa_cap300m,Industrials
-CNXN,sp600+usa_cap300m,Information Technology
-COAG,usa_cap300m,Health Care
-COCO,sp600+usa_cap300m,Consumer Staples
-CODI,usa_cap300m,Consumer Discretionary
-COF,sp500+usa_cap300m,Financials
-COFS,usa_cap300m,Finance
-COGT,usa_cap300m,Health Care
-COHR,sp500+usa_cap300m,Information Technology
-COHU,sp600+usa_cap300m,Information Technology
-COIN,sp500+usa_cap300m,Financials
-COKE,sp400+usa_cap300m,Consumer Staples
-COLB,sp400+usa_cap300m,Financials
-COLD,usa_cap300m,Real Estate
-COLL,sp600+usa_cap300m,Health Care
-COLM,sp400+usa_cap300m,Consumer Discretionary
-COMP,usa_cap300m,Finance
-CON,sp600+usa_cap300m,Health Care
-COO,sp500+usa_cap300m,Health Care
-COP,sp500+usa_cap300m,Energy
-COR,sp500+usa_cap300m,Health Care
-CORT,sp400+sp600+usa_cap300m,Health Care
-CORZ,usa_cap300m,Finance
-CORZW,usa_cap300m,Finance
-CORZZ,usa_cap300m,Finance
-COSO,usa_cap300m,Finance
-COST,sp500+usa_cap300m,Consumer Staples
+CG,sp400,Financials
+CGNX,sp400,Information Technology
+CHCO,sp600,Financials
+CHD,sp500,Consumer Staples
+CHDN,sp400,Consumer Discretionary
+CHE,sp400,Health Care
+CHEF,sp600,Consumer Staples
+CHH,sp400,Consumer Discretionary
+CHRD,sp400,Energy
+CHRW,sp500,Industrials
+CHTR,sp500,Communication Services
+CHWY,sp400,Consumer Discretionary
+CHYM,sp400,Financials
+CI,sp500,Health Care
+CIEN,sp500,Information Technology
+CINF,sp500,Financials
+CL,sp500,Consumer Staples
+CLF,sp400,Materials
+CLH,sp400,Industrials
+CLSK,sp600,Information Technology
+CLX,sp500,Consumer Staples
+CMC,sp400,Materials
+CMCSA,sp500,Communication Services
+CME,sp500,Financials
+CMG,sp500,Consumer Discretionary
+CMI,sp500,Industrials
+CMS,sp500,Utilities
+CNC,sp500,Health Care
+CNH,sp400,Industrials
+CNK,sp600,Communication Services
+CNM,sp400,Industrials
+CNMD,sp600,Health Care
+CNO,sp400,Financials
+CNP,sp500,Utilities
+CNR,sp600,Energy
+CNS,sp600,Financials
+CNX,sp400,Energy
+CNXC,sp600,Industrials
+CNXN,sp600,Information Technology
+COCO,sp600,Consumer Staples
+COF,sp500,Financials
+COHR,sp500,Information Technology
+COHU,sp600,Information Technology
+COIN,sp500,Financials
+COKE,sp400,Consumer Staples
+COLB,sp400,Financials
+COLL,sp600,Health Care
+COLM,sp400,Consumer Discretionary
+CON,sp600,Health Care
+COO,sp500,Health Care
+COP,sp500,Energy
+COR,sp500,Health Care
+CORT,sp400+sp600,Health Care
+COST,sp500,Consumer Staples
 COTY,sp600,Consumer Staples
-CP,usa_cap300m,Industrials
-CPA,usa_cap300m,Consumer Discretionary
-CPAC,usa_cap300m,Industrials
-CPAY,sp500+usa_cap300m,Financials
-CPB,sp600+usa_cap300m,Consumer Staples
-CPF,sp600+usa_cap300m,Financials
-CPK,sp600+usa_cap300m,Utilities
-CPNG,usa_cap300m,Consumer Discretionary
-CPRI,usa_cap300m,Consumer Discretionary
-CPRT,sp500+usa_cap300m,Industrials
-CPS,usa_cap300m,Consumer Discretionary
-CPT,sp500+usa_cap300m,Real Estate
-CQP,usa_cap300m,Utilities
-CR,sp400+usa_cap300m,Industrials
-CRAI,usa_cap300m,Consumer Discretionary
-CRBG,sp400+usa_cap300m,Financials
-CRC,sp600+usa_cap300m,Energy
-CRCL,usa_cap300m,Finance
-CRCT,usa_cap300m,Technology
-CRDO,usa_cap300m,Technology
-CRESY,usa_cap300m,Finance
-CRGY,sp600+usa_cap300m,Energy
-CRH,sp500+usa_cap300m,Materials
-CRI,sp600+usa_cap300m,Consumer Discretionary
-CRK,sp600+usa_cap300m,Energy
-CRL,sp500+usa_cap300m,Health Care
-CRM,sp500+usa_cap300m,Information Technology
-CRMD,usa_cap300m,Health Care
-CRNC,usa_cap300m,Technology
-CROX,sp400+usa_cap300m,Consumer Discretionary
-CRS,sp400+usa_cap300m,Industrials
-CRSP,usa_cap300m,Health Care
-CRSR,sp600+usa_cap300m,Information Technology
-CRTO,usa_cap300m,Consumer Discretionary
-CRUS,sp400+usa_cap300m,Information Technology
-CRVL,sp600+usa_cap300m,Health Care
-CRVS,usa_cap300m,Health Care
-CRWD,sp500+usa_cap300m,Information Technology
-CRWV,usa_cap300m,Technology
-CSCO,sp500+usa_cap300m,Information Technology
-CSGP,sp500+usa_cap300m,Real Estate
-CSIQ,usa_cap300m,Technology
-CSL,sp400+usa_cap300m,Industrials
-CSQ,usa_cap300m,Finance
-CSQR,usa_cap300m,Technology
-CSR,sp600+usa_cap300m,Real Estate
-CSTL,usa_cap300m,Health Care
-CSTM,usa_cap300m,Industrials
-CSV,usa_cap300m,Consumer Discretionary
-CSW,sp600+usa_cap300m,Industrials
-CSWC,usa_cap300m,Consumer Discretionary
-CSX,sp500+usa_cap300m,Industrials
-CTAS,sp500+usa_cap300m,Industrials
-CTBI,usa_cap300m,Finance
-CTEV,usa_cap300m,Consumer Discretionary
-CTGO,usa_cap300m,Basic Materials
-CTKB,usa_cap300m,Industrials
-CTNM,usa_cap300m,Health Care
-CTO,usa_cap300m,Real Estate
-CTOS,usa_cap300m,Consumer Discretionary
-CTRE,sp400+usa_cap300m,Real Estate
-CTRI,usa_cap300m,Utilities
-CTRN,usa_cap300m,Consumer Discretionary
-CTS,sp600+usa_cap300m,Information Technology
-CTSH,sp500+usa_cap300m,Information Technology
-CTVA,sp400+usa_cap300m,Materials
-CTY,usa_cap300m,Health Care
-CUB,usa_cap300m,Industrials
-CUBB,usa_cap300m,Finance
-CUBE,sp400+usa_cap300m,Real Estate
-CUBI,sp600+usa_cap300m,Financials
-CURB,sp600+usa_cap300m,Real Estate
-CUZ,sp400+usa_cap300m,Real Estate
-CV,usa_cap300m,Health Care
-CVBF,sp600+usa_cap300m,Financials
-CVCO,sp600+usa_cap300m,Consumer Discretionary
-CVE,usa_cap300m,Energy
-CVEO,usa_cap300m,Consumer Discretionary
-CVI,sp600+usa_cap300m,Energy
-CVLG,usa_cap300m,Industrials
-CVLT,sp400+usa_cap300m,Information Technology
-CVNA,sp500+usa_cap300m,Consumer Discretionary
-CVS,sp500+usa_cap300m,Health Care
-CVSA,sp600+usa_cap300m,Consumer Discretionary
-CVX,sp500+usa_cap300m,Energy
-CW,sp400+usa_cap300m,Industrials
-CWBC,usa_cap300m,Finance
-CWCO,usa_cap300m,Utilities
-CWEN,sp600+usa_cap300m,Utilities
-CWEN-A,sp600,Utilities
-CWK,sp600+usa_cap300m,Real Estate
-CWST,sp600+usa_cap300m,Industrials
-CWT,sp600+usa_cap300m,Utilities
-CX,usa_cap300m,Industrials
-CXM,sp600+usa_cap300m,Information Technology
-CXT,sp400+usa_cap300m,Information Technology
-CXW,sp600+usa_cap300m,Industrials
-CYD,usa_cap300m,Industrials
-CYRX,usa_cap300m,Health Care
-CYTK,sp400+usa_cap300m,Health Care
-CZFS,usa_cap300m,Finance
-CZNC,usa_cap300m,Finance
-CZR,sp600+usa_cap300m,Consumer Discretionary
-D,sp500+usa_cap300m,Utilities
-DAC,usa_cap300m,Consumer Discretionary
-DAKT,usa_cap300m,Consumer Discretionary
-DAL,sp500+usa_cap300m,Industrials
-DAN,sp600+usa_cap300m,Consumer Discretionary
-DAO,usa_cap300m,Real Estate
-DAR,sp400+usa_cap300m,Consumer Staples
-DASH,sp500+usa_cap300m,Consumer Discretionary
-DAVE,sp600+usa_cap300m,Financials
-DB,usa_cap300m,Finance
-DBD,sp600+usa_cap300m,Information Technology
-DBI,usa_cap300m,Consumer Discretionary
-DBVT,usa_cap300m,Health Care
-DBX,sp400+usa_cap300m,Information Technology
-DCBG,usa_cap300m,Finance
-DCBO,usa_cap300m,Technology
+CPAY,sp500,Financials
+CPB,sp600,Consumer Staples
+CPF,sp600,Financials
+CPK,sp600,Utilities
+CPRT,sp500,Industrials
+CPT,sp500,Real Estate
+CR,sp400,Industrials
+CRBG,sp400,Financials
+CRC,sp600,Energy
+CRGY,sp600,Energy
+CRH,sp500,Materials
+CRI,sp600,Consumer Discretionary
+CRK,sp600,Energy
+CRL,sp500,Health Care
+CRM,sp500,Information Technology
+CROX,sp400,Consumer Discretionary
+CRS,sp400,Industrials
+CRSR,sp600,Information Technology
+CRUS,sp400,Information Technology
+CRVL,sp600,Health Care
+CRWD,sp500,Information Technology
+CSCO,sp500,Information Technology
+CSGP,sp500,Real Estate
+CSL,sp400,Industrials
+CSR,sp600,Real Estate
+CSW,sp600,Industrials
+CSX,sp500,Industrials
+CTAS,sp500,Industrials
+CTRE,sp400,Real Estate
+CTS,sp600,Information Technology
+CTSH,sp500,Information Technology
+CTVA,sp400,Materials
+CUBE,sp400,Real Estate
+CUBI,sp600,Financials
+CURB,sp600,Real Estate
+CUZ,sp400,Real Estate
+CVBF,sp600,Financials
+CVCO,sp600,Consumer Discretionary
+CVI,sp600,Energy
+CVLT,sp400,Information Technology
+CVNA,sp500,Consumer Discretionary
+CVS,sp500,Health Care
+CVSA,sp600,Consumer Discretionary
+CVX,sp500,Energy
+CW,sp400,Industrials
+CWEN,sp600,Utilities
+CWK,sp600,Real Estate
+CWST,sp600,Industrials
+CWT,sp600,Utilities
+CXM,sp600,Information Technology
+CXT,sp400,Information Technology
+CXW,sp600,Industrials
+CYTK,sp400,Health Care
+CZR,sp600,Consumer Discretionary
+D,sp500,Utilities
+DAL,sp500,Industrials
+DAN,sp600,Consumer Discretionary
+DAR,sp400,Consumer Staples
+DASH,sp500,Consumer Discretionary
+DAVE,sp600,Financials
+DBD,sp600,Information Technology
+DBX,sp400,Information Technology
 DCH,sp600,Consumer Discretionary
-DCI,sp400+usa_cap300m,Industrials
-DCO,usa_cap300m,Industrials
-DCOM,sp600+usa_cap300m,Financials
-DCTH,usa_cap300m,Health Care
-DD,sp500+usa_cap300m,Industrials
-DDI,usa_cap300m,Technology
-DDOG,sp500+usa_cap300m,Information Technology
-DE,sp500+usa_cap300m,Industrials
-DEA,sp600+usa_cap300m,Real Estate
-DEC,usa_cap300m,
-DECK,sp500+usa_cap300m,Consumer Discretionary
-DEI,sp600+usa_cap300m,Real Estate
-DELL,sp500+usa_cap300m,Information Technology
-DEO,usa_cap300m,Consumer Staples
-DFH,sp600+usa_cap300m,Consumer Discretionary
-DFIN,sp600+usa_cap300m,Financials
-DFTX,usa_cap300m,Health Care
-DG,sp500+usa_cap300m,Consumer Staples
-DGICA,usa_cap300m,Finance
-DGICB,usa_cap300m,Finance
-DGII,sp600+usa_cap300m,Information Technology
-DGX,sp500+usa_cap300m,Health Care
-DHC,usa_cap300m,Real Estate
-DHCNI,usa_cap300m,Real Estate
-DHCNL,usa_cap300m,Real Estate
-DHI,sp500+usa_cap300m,Consumer Discretionary
-DHR,sp500+usa_cap300m,Health Care
-DHT,usa_cap300m,Consumer Discretionary
-DIN,usa_cap300m,Consumer Discretionary
-DINO,sp400+usa_cap300m,Energy
-DIOD,sp600+usa_cap300m,Information Technology
-DIS,sp500+usa_cap300m,Communication Services
-DJCO,usa_cap300m,Consumer Discretionary
-DK,usa_cap300m,Energy
-DKL,usa_cap300m,Energy
-DKNG,usa_cap300m,Consumer Discretionary
-DKS,sp400+usa_cap300m,Consumer Discretionary
-DLB,sp400+usa_cap300m,Information Technology
-DLO,usa_cap300m,Consumer Discretionary
-DLR,sp500+usa_cap300m,Real Estate
-DLTR,sp500+usa_cap300m,Consumer Staples
-DLX,sp600+usa_cap300m,Industrials
-DLY,usa_cap300m,Finance
-DMAC,usa_cap300m,Health Care
-DMC,sp600+usa_cap300m,Consumer Staples
-DMLP,usa_cap300m,Energy
-DMRA,usa_cap300m,Health Care
-DNA,usa_cap300m,Health Care
-DNLI,usa_cap300m,Health Care
-DNOW,sp600+usa_cap300m,Industrials
-DNTH,usa_cap300m,Health Care
-DOC,sp500+usa_cap300m,Real Estate
-DOCN,sp400+usa_cap300m,Information Technology
-DOCS,sp400+usa_cap300m,Health Care
-DOCU,sp400+usa_cap300m,Information Technology
-DOLE,usa_cap300m,Consumer Staples
-DOO,usa_cap300m,Consumer Discretionary
-DORM,sp600+usa_cap300m,Consumer Discretionary
-DOV,sp500+usa_cap300m,Industrials
-DOW,sp500+usa_cap300m,Materials
-DOX,usa_cap300m,Technology
-DPC,usa_cap300m,Telecommunications
-DPZ,sp500+usa_cap300m,Consumer Discretionary
-DQ,usa_cap300m,Technology
-DRD,usa_cap300m,Basic Materials
-DRH,sp600+usa_cap300m,Real Estate
-DRI,sp500+usa_cap300m,Consumer Discretionary
-DRS,usa_cap300m,Industrials
-DRTS,usa_cap300m,Health Care
-DRVN,usa_cap300m,Consumer Discretionary
-DSGN,usa_cap300m,Health Care
-DSGR,usa_cap300m,Consumer Discretionary
-DSGX,usa_cap300m,Technology
-DSL,usa_cap300m,Finance
-DSP,usa_cap300m,Technology
-DT,sp400+usa_cap300m,Information Technology
-DTB,usa_cap300m,Utilities
-DTE,sp500+usa_cap300m,Utilities
-DTG,usa_cap300m,Utilities
-DTIL,usa_cap300m,Health Care
-DTM,sp400+usa_cap300m,Energy
-DTW,usa_cap300m,Utilities
-DUK,sp500+usa_cap300m,Utilities
-DUKB,usa_cap300m,Utilities
-DUOL,sp400+usa_cap300m,Consumer Discretionary
+DCI,sp400,Industrials
+DCOM,sp600,Financials
+DD,sp500,Industrials
+DDOG,sp500,Information Technology
+DE,sp500,Industrials
+DEA,sp600,Real Estate
+DECK,sp500,Consumer Discretionary
+DEI,sp600,Real Estate
+DELL,sp500,Information Technology
+DFH,sp600,Consumer Discretionary
+DFIN,sp600,Financials
+DG,sp500,Consumer Staples
+DGII,sp600,Information Technology
+DGX,sp500,Health Care
+DHI,sp500,Consumer Discretionary
+DHR,sp500,Health Care
+DINO,sp400,Energy
+DIOD,sp600,Information Technology
+DIS,sp500,Communication Services
+DKS,sp400,Consumer Discretionary
+DLB,sp400,Information Technology
+DLR,sp500,Real Estate
+DLTR,sp500,Consumer Staples
+DLX,sp600,Industrials
+DMC,sp600,Consumer Staples
+DNOW,sp600,Industrials
+DOC,sp500,Real Estate
+DOCN,sp400,Information Technology
+DOCS,sp400,Health Care
+DOCU,sp400,Information Technology
+DORM,sp600,Consumer Discretionary
+DOV,sp500,Industrials
+DOW,sp500,Materials
+DPZ,sp500,Consumer Discretionary
+DRH,sp600,Real Estate
+DRI,sp500,Consumer Discretionary
+DT,sp400,Information Technology
+DTE,sp500,Utilities
+DTM,sp400,Energy
+DUK,sp500,Utilities
+DUOL,sp400,Consumer Discretionary
 DV,sp600,Communication Services
-DVA,sp500+usa_cap300m,Health Care
-DVN,sp500+usa_cap300m,Energy
-DX,usa_cap300m,Real Estate
-DXC,sp600+usa_cap300m,Information Technology
-DXCM,sp500+usa_cap300m,Health Care
-DXPE,sp600+usa_cap300m,Industrials
-DY,sp400+usa_cap300m,Industrials
-DYN,usa_cap300m,Health Care
-E,usa_cap300m,Energy
-EAI,usa_cap300m,Utilities
-EAT,sp400+sp600+usa_cap300m,Consumer Discretionary
-EBAY,sp500+usa_cap300m,Consumer Discretionary
-EBC,sp600+usa_cap300m,Financials
-EBF,usa_cap300m,Consumer Discretionary
-EC,usa_cap300m,Energy
-ECAT,usa_cap300m,Finance
-ECCC,usa_cap300m,Finance
-ECCV,usa_cap300m,Finance
-ECG,sp600+usa_cap300m,Industrials
-ECHO,sp500+usa_cap300m,Communication Services
-ECL,sp500+usa_cap300m,Materials
-ECO,usa_cap300m,Consumer Discretionary
-ECPG,sp600+usa_cap300m,Financials
-ECVT,usa_cap300m,Industrials
-ED,sp500+usa_cap300m,Utilities
-EDN,usa_cap300m,Utilities
-EDU,usa_cap300m,Real Estate
-EE,usa_cap300m,Utilities
-EEFT,sp400+usa_cap300m,Financials
-EFC,sp600+usa_cap300m,Financials
-EFOR,sp600+usa_cap300m,Information Technology
-EFSC,usa_cap300m,Finance
-EFSCP,usa_cap300m,Finance
-EFT,usa_cap300m,Finance
-EFX,sp500+usa_cap300m,Industrials
-EFXT,usa_cap300m,Industrials
-EG,sp500+usa_cap300m,Financials
-EGBN,sp600+usa_cap300m,Financials
-EGG,usa_cap300m,Consumer Discretionary
-EGO,usa_cap300m,Basic Materials
-EGP,sp400+usa_cap300m,Real Estate
-EHC,sp400+usa_cap300m,Health Care
-EIG,sp600+usa_cap300m,Financials
-EIX,sp500+usa_cap300m,Utilities
-EL,sp500+usa_cap300m,Consumer Staples
-ELA,usa_cap300m,Consumer Discretionary
-ELAN,sp400+usa_cap300m,Health Care
-ELC,usa_cap300m,Utilities
-ELE,usa_cap300m,Basic Materials
-ELF,sp400+usa_cap300m,Consumer Staples
-ELMT,usa_cap300m,Industrials
-ELPC,usa_cap300m,Utilities
-ELS,sp400+usa_cap300m,Real Estate
-ELV,sp500+usa_cap300m,Health Care
-ELVN,usa_cap300m,Health Care
-ELVR,usa_cap300m,Industrials
-EMA,usa_cap300m,Utilities
-EMBC,usa_cap300m,Health Care
-EMBJ,usa_cap300m,Industrials
-EME,sp500+usa_cap300m,Industrials
-EMN,sp600+usa_cap300m,Materials
-EMP,usa_cap300m,Utilities
-EMR,sp500+usa_cap300m,Industrials
-ENB,usa_cap300m,Energy
-ENJ,usa_cap300m,Utilities
-ENLT,usa_cap300m,Utilities
-ENO,usa_cap300m,Utilities
-ENOV,sp600+usa_cap300m,Health Care
-ENPH,sp600+usa_cap300m,Information Technology
-ENR,sp600+usa_cap300m,Consumer Staples
-ENS,sp400+usa_cap300m,Industrials
-ENSG,sp400+usa_cap300m,Health Care
-ENTG,sp400+usa_cap300m,Information Technology
-ENVA,sp600+usa_cap300m,Financials
-EOG,sp500+usa_cap300m,Energy
-EOLS,usa_cap300m,Health Care
-EPAC,sp600+usa_cap300m,Industrials
-EPAM,sp600+usa_cap300m,Information Technology
-EPC,sp600+usa_cap300m,Consumer Staples
-EPD,usa_cap300m,Utilities
-EPR,sp400+usa_cap300m,Real Estate
-EPRT,sp600+usa_cap300m,Real Estate
-EPRX,usa_cap300m,Health Care
-EQBK,usa_cap300m,Finance
-EQH,sp400+usa_cap300m,Financials
-EQIX,sp500+usa_cap300m,Real Estate
-EQNR,usa_cap300m,Energy
-EQPT,usa_cap300m,Consumer Discretionary
-EQT,sp500+usa_cap300m,Energy
-EQX,usa_cap300m,Basic Materials
-ERAS,usa_cap300m,Health Care
-ERIC,usa_cap300m,Technology
-ERIE,sp500+usa_cap300m,Financials
-ERII,usa_cap300m,Technology
-ERO,usa_cap300m,Basic Materials
-EROC,usa_cap300m,Energy
-EROK,usa_cap300m,Energy
-ES,sp500+usa_cap300m,Utilities
-ESAB,sp400+usa_cap300m,Industrials
-ESE,sp600+usa_cap300m,Industrials
-ESEA,usa_cap300m,Consumer Discretionary
-ESI,sp600+usa_cap300m,Materials
-ESLT,usa_cap300m,Industrials
-ESNT,sp400+usa_cap300m,Financials
-ESQ,usa_cap300m,Finance
-ESRT,usa_cap300m,Real Estate
-ESS,sp500+usa_cap300m,Real Estate
-ESTA,usa_cap300m,Health Care
-ESTC,usa_cap300m,Technology
-ETB,usa_cap300m,Finance
-ETD,usa_cap300m,Consumer Discretionary
-ETHA,usa_cap300m,Finance
-ETHB,usa_cap300m,Finance
-ETN,sp500+usa_cap300m,Industrials
-ETO,usa_cap300m,Finance
-ETON,usa_cap300m,Health Care
-ETOR,usa_cap300m,Finance
-ETR,sp500+usa_cap300m,Utilities
-ETRA,usa_cap300m,Health Care
-ETSY,sp600+usa_cap300m,Consumer Discretionary
-ETV,usa_cap300m,Finance
-ETW,usa_cap300m,Finance
-EVC,usa_cap300m,Industrials
-EVCM,usa_cap300m,Technology
-EVER,usa_cap300m,Technology
-EVMN,usa_cap300m,Health Care
-EVN,usa_cap300m,Finance
-EVR,sp400+usa_cap300m,Financials
-EVRG,sp500+usa_cap300m,Utilities
-EVTC,sp600+usa_cap300m,Financials
-EW,sp500+usa_cap300m,Health Care
-EWBC,sp400+usa_cap300m,Financials
-EWTX,usa_cap300m,Health Care
-EXC,sp500+usa_cap300m,Utilities
-EXE,sp500+usa_cap300m,Energy
-EXEL,sp400+usa_cap300m,Health Care
-EXK,usa_cap300m,Basic Materials
-EXLS,sp400+usa_cap300m,Industrials
-EXP,sp400+usa_cap300m,Materials
-EXPD,sp500+usa_cap300m,Industrials
-EXPE,sp500+usa_cap300m,Consumer Discretionary
-EXPO,sp400+usa_cap300m,Industrials
-EXR,sp500+usa_cap300m,Real Estate
-EXTR,sp600+usa_cap300m,Information Technology
-EYE,sp600+usa_cap300m,Consumer Discretionary
-EZPW,sp600+usa_cap300m,Financials
-F,sp500+usa_cap300m,Consumer Discretionary
-FA,sp600+usa_cap300m,Industrials
-FAF,sp400+usa_cap300m,Financials
-FANG,sp500+usa_cap300m,Energy
-FAST,sp500+usa_cap300m,Industrials
-FBIN,sp400+usa_cap300m,Industrials
-FBIOP,usa_cap300m,Health Care
-FBIZ,usa_cap300m,Finance
-FBK,sp600+usa_cap300m,Financials
-FBNC,sp600+usa_cap300m,Financials
-FBP,sp600+usa_cap300m,Financials
-FBRT,sp600+usa_cap300m,Real Estate
-FCBC,usa_cap300m,Finance
-FCBM,usa_cap300m,Finance
-FCEL,usa_cap300m,Energy
-FCF,sp600+usa_cap300m,Financials
-FCFS,sp400+usa_cap300m,Financials
-FCN,sp400+usa_cap300m,Industrials
-FCNCA,usa_cap300m,Finance
-FCPT,sp600+usa_cap300m,Real Estate
-FCX,sp500+usa_cap300m,Materials
-FDBC,usa_cap300m,Finance
-FDMT,usa_cap300m,Health Care
-FDS,sp500+usa_cap300m,Financials
-FDUS,usa_cap300m,Finance
-FDX,sp500+usa_cap300m,Industrials
-FDXF,sp500+usa_cap300m,Industrials
-FE,sp500+usa_cap300m,Utilities
-FEIM,usa_cap300m,Industrials
-FELE,sp600+usa_cap300m,Industrials
-FENC,usa_cap300m,Health Care
-FER,usa_cap300m,Industrials
-FERG,sp500+usa_cap300m,Industrials
-FET,usa_cap300m,Consumer Discretionary
-FFBC,sp600+usa_cap300m,Financials
-FFIN,sp400+usa_cap300m,Financials
-FFIV,sp500+usa_cap300m,Information Technology
-FG,sp600+usa_cap300m,Financials
-FGN,usa_cap300m,Finance
-FHB,sp600+usa_cap300m,Financials
-FHI,sp400+usa_cap300m,Financials
-FHN,sp400+usa_cap300m,Financials
-FIBK,sp600+usa_cap300m,Financials
-FICO,sp500+usa_cap300m,Information Technology
-FIG,usa_cap300m,Technology
-FIGR,usa_cap300m,Finance
-FIGS,usa_cap300m,Consumer Discretionary
-FIS,sp500+usa_cap300m,Financials
-FISI,usa_cap300m,Finance
-FISV,sp500+usa_cap300m,Financials
-FITB,sp500+usa_cap300m,Financials
-FIVE,sp400+usa_cap300m,Consumer Discretionary
-FIVN,sp600+usa_cap300m,Information Technology
-FIX,sp500+usa_cap300m,Industrials
-FIZZ,sp600+usa_cap300m,Consumer Staples
-FLEX,sp500+usa_cap300m,Information Technology
-FLG,sp400+usa_cap300m,Financials
-FLGT,usa_cap300m,Health Care
-FLNC,usa_cap300m,Miscellaneous
-FLNG,usa_cap300m,Consumer Discretionary
+DVA,sp500,Health Care
+DVN,sp500,Energy
+DXC,sp600,Information Technology
+DXCM,sp500,Health Care
+DXPE,sp600,Industrials
+DY,sp400,Industrials
+EAT,sp400+sp600,Consumer Discretionary
+EBAY,sp500,Consumer Discretionary
+EBC,sp600,Financials
+ECG,sp600,Industrials
+ECHO,sp500,Communication Services
+ECL,sp500,Materials
+ECPG,sp600,Financials
+ED,sp500,Utilities
+EEFT,sp400,Financials
+EFC,sp600,Financials
+EFOR,sp600,Information Technology
+EFX,sp500,Industrials
+EG,sp500,Financials
+EGBN,sp600,Financials
+EGP,sp400,Real Estate
+EHC,sp400,Health Care
+EIG,sp600,Financials
+EIX,sp500,Utilities
+EL,sp500,Consumer Staples
+ELAN,sp400,Health Care
+ELF,sp400,Consumer Staples
+ELS,sp400,Real Estate
+ELV,sp500,Health Care
+EME,sp500,Industrials
+EMN,sp600,Materials
+EMR,sp500,Industrials
+ENOV,sp600,Health Care
+ENPH,sp600,Information Technology
+ENR,sp600,Consumer Staples
+ENS,sp400,Industrials
+ENSG,sp400,Health Care
+ENTG,sp400,Information Technology
+ENVA,sp600,Financials
+EOG,sp500,Energy
+EPAC,sp600,Industrials
+EPAM,sp600,Information Technology
+EPC,sp600,Consumer Staples
+EPR,sp400,Real Estate
+EPRT,sp600,Real Estate
+EQH,sp400,Financials
+EQIX,sp500,Real Estate
+EQT,sp500,Energy
+ERIE,sp500,Financials
+ES,sp500,Utilities
+ESAB,sp400,Industrials
+ESE,sp600,Industrials
+ESI,sp600,Materials
+ESNT,sp400,Financials
+ESS,sp500,Real Estate
+ETN,sp500,Industrials
+ETR,sp500,Utilities
+ETSY,sp600,Consumer Discretionary
+EVR,sp400,Financials
+EVRG,sp500,Utilities
+EVTC,sp600,Financials
+EW,sp500,Health Care
+EWBC,sp400,Financials
+EXC,sp500,Utilities
+EXE,sp500,Energy
+EXEL,sp400,Health Care
+EXLS,sp400,Industrials
+EXP,sp400,Materials
+EXPD,sp500,Industrials
+EXPE,sp500,Consumer Discretionary
+EXPO,sp400,Industrials
+EXR,sp500,Real Estate
+EXTR,sp600,Information Technology
+EYE,sp600,Consumer Discretionary
+EZPW,sp600,Financials
+F,sp500,Consumer Discretionary
+FA,sp600,Industrials
+FAF,sp400,Financials
+FANG,sp500,Energy
+FAST,sp500,Industrials
+FBIN,sp400,Industrials
+FBK,sp600,Financials
+FBNC,sp600,Financials
+FBP,sp600,Financials
+FBRT,sp600,Real Estate
+FCF,sp600,Financials
+FCFS,sp400,Financials
+FCN,sp400,Industrials
+FCPT,sp600,Real Estate
+FCX,sp500,Materials
+FDS,sp500,Financials
+FDX,sp500,Industrials
+FDXF,sp500,Industrials
+FE,sp500,Utilities
+FELE,sp600,Industrials
+FERG,sp500,Industrials
+FFBC,sp600,Financials
+FFIN,sp400,Financials
+FFIV,sp500,Information Technology
+FG,sp600,Financials
+FHB,sp600,Financials
+FHI,sp400,Financials
+FHN,sp400,Financials
+FIBK,sp600,Financials
+FICO,sp500,Information Technology
+FIS,sp500,Financials
+FISV,sp500,Financials
+FITB,sp500,Financials
+FIVE,sp400,Consumer Discretionary
+FIVN,sp600,Information Technology
+FIX,sp500,Industrials
+FIZZ,sp600,Consumer Staples
+FLEX,sp500,Information Technology
+FLG,sp400,Financials
 FLO,sp600,Consumer Staples
-FLOC,usa_cap300m,Consumer Discretionary
-FLR,sp400+usa_cap300m,Industrials
-FLS,sp400+usa_cap300m,Industrials
-FLUT,usa_cap300m,Technology
-FLY,usa_cap300m,Industrials
-FLYW,usa_cap300m,Consumer Discretionary
-FMAO,usa_cap300m,Finance
-FMBH,usa_cap300m,Finance
+FLR,sp400,Industrials
+FLS,sp400,Industrials
 FMC,sp600,Materials
-FMN,usa_cap300m,Finance
-FMNB,usa_cap300m,Finance
-FMS,usa_cap300m,Health Care
-FMX,usa_cap300m,Consumer Staples
-FN,sp400+usa_cap300m,Information Technology
-FNB,sp400+usa_cap300m,Financials
-FND,sp400+usa_cap300m,Consumer Discretionary
-FNF,sp400+usa_cap300m,Financials
-FNKO,usa_cap300m,Consumer Discretionary
-FNLC,usa_cap300m,Finance
-FNV,usa_cap300m,Basic Materials
-FOF,usa_cap300m,Finance
-FOIL,usa_cap300m,Industrials
-FOR,usa_cap300m,Finance
-FORM,sp400+sp600+usa_cap300m,Information Technology
-FORTY,usa_cap300m,Technology
-FOSL,usa_cap300m,Consumer Discretionary
-FOUR,sp400+usa_cap300m,Financials
-FOX,sp500+usa_cap300m,Communication Services
-FOXA,sp500+usa_cap300m,Communication Services
-FOXF,sp600+usa_cap300m,Consumer Discretionary
-FPI,usa_cap300m,Real Estate
-FPS,usa_cap300m,Energy
-FR,sp400+usa_cap300m,Real Estate
-FRA,usa_cap300m,Finance
-FRAF,usa_cap300m,Finance
-FRBA,usa_cap300m,Finance
-FRBT,usa_cap300m,Finance
-FRHC,usa_cap300m,Finance
-FRME,usa_cap300m,Finance
-FRMEP,usa_cap300m,Finance
-FRNM,usa_cap300m,Health Care
-FRO,usa_cap300m,Consumer Discretionary
-FROG,usa_cap300m,Technology
-FRPH,usa_cap300m,Finance
-FRPT,sp600+usa_cap300m,Consumer Staples
-FRSH,usa_cap300m,Technology
-FRST,usa_cap300m,Finance
-FRT,sp500+usa_cap300m,Real Estate
-FRVO,usa_cap300m,Utilities
-FSBC,usa_cap300m,Finance
-FSBW,usa_cap300m,Finance
-FSCO,usa_cap300m,Finance
-FSK,usa_cap300m,Finance
-FSLR,sp500+usa_cap300m,Information Technology
-FSLY,usa_cap300m,Technology
-FSM,usa_cap300m,Basic Materials
-FSS,sp600+usa_cap300m,Industrials
-FSTR,usa_cap300m,Industrials
-FSUN,usa_cap300m,Finance
-FSV,usa_cap300m,Finance
-FTAI,usa_cap300m,Industrials
-FTAIM,usa_cap300m,Industrials
-FTDR,sp600+usa_cap300m,Consumer Discretionary
-FTHY,usa_cap300m,Finance
-FTI,sp400+usa_cap300m,Energy
-FTK,usa_cap300m,Industrials
-FTNT,sp500+usa_cap300m,Information Technology
-FTRE,sp600+usa_cap300m,Health Care
-FTS,usa_cap300m,Utilities
-FTV,sp500+usa_cap300m,Industrials
-FTW,usa_cap300m,Energy
-FUBO,usa_cap300m,Consumer Discretionary
-FUL,sp600+usa_cap300m,Materials
-FULT,sp600+usa_cap300m,Financials
-FULTP,usa_cap300m,Finance
-FUN,sp600+usa_cap300m,Consumer Discretionary
-FUTU,usa_cap300m,Finance
-FVR,usa_cap300m,Real Estate
-FWONA,usa_cap300m,Industrials
-FWONK,usa_cap300m,Industrials
-FWRD,usa_cap300m,Industrials
-FWRG,usa_cap300m,Consumer Discretionary
-G,sp400+usa_cap300m,Industrials
-GAB,usa_cap300m,Finance
-GABC,usa_cap300m,Finance
-GAIN,usa_cap300m,Finance
-GAINZ,usa_cap300m,Finance
-GAM,usa_cap300m,Finance
-GAP,sp400+usa_cap300m,Consumer Discretionary
-GATX,sp400+usa_cap300m,Industrials
-GBC,usa_cap300m,Finance
-GBCI,sp400+usa_cap300m,Financials
-GBDC,usa_cap300m,Finance
-GBLI,usa_cap300m,Finance
-GBX,sp600+usa_cap300m,Industrials
-GCBC,usa_cap300m,Finance
-GCMG,usa_cap300m,Finance
-GCO,usa_cap300m,Consumer Discretionary
-GCT,usa_cap300m,Consumer Discretionary
-GD,sp500+usa_cap300m,Industrials
-GDDY,sp500+usa_cap300m,Information Technology
-GDOT,usa_cap300m,Finance
-GDS,usa_cap300m,Technology
-GDV,usa_cap300m,Finance
-GDYN,usa_cap300m,Technology
-GE,sp500+usa_cap300m,Industrials
-GEF,sp400+usa_cap300m,Materials
-GEGGL,usa_cap300m,Technology
-GEHC,sp500+usa_cap300m,Health Care
-GEL,usa_cap300m,Energy
-GEN,sp500+usa_cap300m,Information Technology
-GENB,usa_cap300m,Health Care
-GENI,usa_cap300m,Consumer Discretionary
-GEO,sp600+usa_cap300m,Industrials
-GEV,sp500+usa_cap300m,Industrials
-GFF,sp600+usa_cap300m,Industrials
-GFI,usa_cap300m,Basic Materials
-GFL,usa_cap300m,Utilities
-GFR,usa_cap300m,Energy
-GFS,usa_cap300m,Technology
-GGAL,usa_cap300m,Finance
-GGG,sp400+usa_cap300m,Industrials
-GH,usa_cap300m,Health Care
-GHC,sp400+usa_cap300m,Consumer Discretionary
-GHM,usa_cap300m,Industrials
-GHRS,usa_cap300m,Health Care
-GIB,usa_cap300m,Consumer Discretionary
-GIC,usa_cap300m,Industrials
-GIII,sp600+usa_cap300m,Consumer Discretionary
-GIL,usa_cap300m,Consumer Discretionary
-GILD,sp500+usa_cap300m,Health Care
-GILT,usa_cap300m,Technology
-GIS,sp500+usa_cap300m,Consumer Staples
-GJS,usa_cap300m,Finance
-GKOS,sp400+sp600+usa_cap300m,Health Care
-GL,sp500+usa_cap300m,Financials
-GLAD,usa_cap300m,Consumer Discretionary
-GLBE,usa_cap300m,Technology
-GLIBA,usa_cap300m,Telecommunications
-GLIBK,usa_cap300m,Telecommunications
-GLNG,usa_cap300m,Consumer Discretionary
-GLOB,usa_cap300m,Technology
-GLP,usa_cap300m,Energy
-GLPI,sp400+usa_cap300m,Real Estate
-GLRE,usa_cap300m,Finance
-GLSI,usa_cap300m,Health Care
-GLUE,usa_cap300m,Health Care
-GLW,sp500+usa_cap300m,Information Technology
-GLXY,usa_cap300m,Finance
-GM,sp500+usa_cap300m,Consumer Discretionary
-GMAB,usa_cap300m,Health Care
-GME,sp400+usa_cap300m,Consumer Discretionary
-GMED,sp400+usa_cap300m,Health Care
-GMRS,usa_cap300m,Consumer Discretionary
-GNE,usa_cap300m,Utilities
-GNK,usa_cap300m,Consumer Discretionary
-GNL,sp600+usa_cap300m,Real Estate
-GNRC,sp500+usa_cap300m,Industrials
-GNTX,sp400+usa_cap300m,Consumer Discretionary
-GNW,sp600+usa_cap300m,Financials
-GO,sp600+usa_cap300m,Consumer Staples
-GOLD,usa_cap300m,Industrials
-GOLF,sp600+usa_cap300m,Consumer Discretionary
-GOOD,usa_cap300m,Real Estate
-GOODN,usa_cap300m,Real Estate
-GOODO,usa_cap300m,Real Estate
-GOOG,sp500+usa_cap300m,Communication Services
-GOOGL,sp500+usa_cap300m,Communication Services
-GOOGM,usa_cap300m,Technology
-GOOGN,usa_cap300m,Technology
-GOOS,usa_cap300m,Consumer Discretionary
-GPC,sp500+usa_cap300m,Consumer Discretionary
-GPCR,usa_cap300m,Health Care
-GPGI,usa_cap300m,Finance
-GPI,sp600+usa_cap300m,Consumer Discretionary
-GPK,sp400+usa_cap300m,Materials
-GPN,sp500+usa_cap300m,Financials
-GPOR,sp600+usa_cap300m,Energy
-GPRE,usa_cap300m,Industrials
-GPRK,usa_cap300m,Energy
-GRAL,usa_cap300m,Health Care
-GRBK,sp600+usa_cap300m,Consumer Discretionary
-GRC,usa_cap300m,Industrials
-GRDN,usa_cap300m,Consumer Staples
-GRFS,usa_cap300m,Health Care
-GRMN,sp500+usa_cap300m,Consumer Discretionary
-GRND,usa_cap300m,Technology
-GRNT,usa_cap300m,Energy
-GRPN,usa_cap300m,Consumer Discretionary
-GRVY,usa_cap300m,Technology
-GS,sp500+usa_cap300m,Financials
-GSAT,usa_cap300m,Consumer Discretionary
-GSBC,usa_cap300m,Finance
-GSBD,usa_cap300m,Finance
-GSHD,sp600+usa_cap300m,Financials
-GSK,usa_cap300m,Health Care
-GSL,usa_cap300m,Consumer Discretionary
+FN,sp400,Information Technology
+FNB,sp400,Financials
+FND,sp400,Consumer Discretionary
+FNF,sp400,Financials
+FORM,sp400,Information Technology
+FOUR,sp400,Financials
+FOX,sp500,Communication Services
+FOXA,sp500,Communication Services
+FOXF,sp600,Consumer Discretionary
+FR,sp400,Real Estate
+FRPT,sp600,Consumer Staples
+FRSH,sp600,Information Technology
+FRT,sp500,Real Estate
+FSLR,sp500,Information Technology
+FSS,sp600,Industrials
+FTDR,sp600,Consumer Discretionary
+FTI,sp400,Energy
+FTNT,sp500,Information Technology
+FTRE,sp600,Health Care
+FTV,sp500,Industrials
+FUL,sp600,Materials
+FULT,sp600,Financials
+FUN,sp600,Consumer Discretionary
+G,sp400,Industrials
+GAP,sp400,Consumer Discretionary
+GATX,sp400,Industrials
+GBCI,sp400,Financials
+GBX,sp600,Industrials
+GD,sp500,Industrials
+GDDY,sp500,Information Technology
+GE,sp500,Industrials
+GEF,sp400,Materials
+GEHC,sp500,Health Care
+GEN,sp500,Information Technology
+GEO,sp600,Industrials
+GEV,sp500,Industrials
+GFF,sp600,Industrials
+GGG,sp400,Industrials
+GHC,sp400,Consumer Discretionary
+GIII,sp600,Consumer Discretionary
+GILD,sp500,Health Care
+GIS,sp500,Consumer Staples
+GKOS,sp400,Health Care
+GL,sp500,Financials
+GLPI,sp400,Real Estate
+GLW,sp500,Information Technology
+GM,sp500,Consumer Discretionary
+GME,sp400,Consumer Discretionary
+GMED,sp400,Health Care
+GNL,sp600,Real Estate
+GNRC,sp500,Industrials
+GNTX,sp400,Consumer Discretionary
+GNW,sp600,Financials
+GO,sp600,Consumer Staples
+GOLF,sp600,Consumer Discretionary
+GOOG,sp500,Communication Services
+GOOGL,sp500,Communication Services
+GPC,sp500,Consumer Discretionary
+GPI,sp600,Consumer Discretionary
+GPK,sp400,Materials
+GPN,sp500,Financials
+GPOR,sp600,Energy
+GRBK,sp600,Consumer Discretionary
+GRMN,sp500,Consumer Discretionary
+GS,sp500,Financials
+GSHD,sp600,Financials
 GT,sp600,Consumer Discretionary
-GTE,usa_cap300m,Energy
-GTES,sp600+usa_cap300m,Industrials
-GTLB,usa_cap300m,Technology
+GTES,sp600,Industrials
 GTM,sp600,Communication Services
-GTN,usa_cap300m,Industrials
-GTX,usa_cap300m,Consumer Discretionary
-GTY,sp600+usa_cap300m,Real Estate
-GUT,usa_cap300m,Finance
-GVA,sp600+usa_cap300m,Industrials
-GWRE,sp400+usa_cap300m,Information Technology
-GWW,sp500+usa_cap300m,Industrials
-GXO,sp400+usa_cap300m,Industrials
-H,sp400+usa_cap300m,Consumer Discretionary
-HAE,sp400+usa_cap300m,Health Care
-HAFC,sp600+usa_cap300m,Financials
-HAFN,usa_cap300m,Consumer Discretionary
-HAL,sp500+usa_cap300m,Energy
-HALO,sp400+usa_cap300m,Health Care
-HAPN,usa_cap300m,Finance
-HAS,sp500+usa_cap300m,Consumer Discretionary
-HASI,sp600+usa_cap300m,Financials
-HAWK,usa_cap300m,Technology
-HAYW,sp600+usa_cap300m,Industrials
-HBAN,sp500+usa_cap300m,Financials
-HBANL,usa_cap300m,Finance
-HBANM,usa_cap300m,Finance
-HBANP,usa_cap300m,Finance
-HBANZ,usa_cap300m,Finance
-HBB,usa_cap300m,Consumer Discretionary
-HBCP,usa_cap300m,Finance
-HBM,usa_cap300m,Basic Materials
-HBNC,usa_cap300m,Finance
-HBT,usa_cap300m,Finance
-HCA,sp500+usa_cap300m,Health Care
-HCC,sp600+usa_cap300m,Materials
-HCI,sp600+usa_cap300m,Financials
-HCKT,usa_cap300m,Consumer Discretionary
-HCM,usa_cap300m,Health Care
-HCMA,usa_cap300m,Consumer Discretionary
-HCSG,sp600+usa_cap300m,Industrials
-HCXY,usa_cap300m,Finance
-HD,sp500+usa_cap300m,Consumer Discretionary
-HDB,usa_cap300m,Finance
-HDL,usa_cap300m,Consumer Discretionary
-HE,sp600+usa_cap300m,Utilities
-HEI,usa_cap300m,Industrials
-HELE,usa_cap300m,Consumer Discretionary
-HELP,usa_cap300m,Health Care
-HESM,usa_cap300m,Energy
-HFWA,sp600+usa_cap300m,Financials
-HG,usa_cap300m,Finance
-HGTY,usa_cap300m,Finance
-HGV,sp400+usa_cap300m,Consumer Discretionary
-HHH,usa_cap300m,Real Estate
-HIFS,usa_cap300m,Finance
-HIG,sp500+usa_cap300m,Financials
-HII,sp500+usa_cap300m,Industrials
-HIMS,sp400+usa_cap300m,Health Care
-HIMX,usa_cap300m,Technology
-HIPO,usa_cap300m,Finance
-HIW,sp600+usa_cap300m,Real Estate
-HL,sp400+usa_cap300m,Materials
-HLF,usa_cap300m,Health Care
-HLI,sp400+usa_cap300m,Financials
-HLIO,usa_cap300m,Industrials
-HLIT,sp600+usa_cap300m,Information Technology
-HLMN,usa_cap300m,Consumer Discretionary
-HLN,usa_cap300m,Consumer Discretionary
-HLNE,sp400+usa_cap300m,Financials
-HLT,sp500+usa_cap300m,Consumer Discretionary
+GTY,sp600,Real Estate
+GVA,sp600,Industrials
+GWRE,sp400,Information Technology
+GWW,sp500,Industrials
+GXO,sp400,Industrials
+H,sp400,Consumer Discretionary
+HAE,sp400,Health Care
+HAFC,sp600,Financials
+HAL,sp500,Energy
+HALO,sp400,Health Care
+HAS,sp500,Consumer Discretionary
+HASI,sp600,Financials
+HAYW,sp600,Industrials
+HBAN,sp500,Financials
+HCA,sp500,Health Care
+HCC,sp600,Materials
+HCI,sp600,Financials
+HCSG,sp600,Industrials
+HD,sp500,Consumer Discretionary
+HE,sp600,Utilities
+HFWA,sp600,Financials
+HGV,sp400,Consumer Discretionary
+HHH,sp600,Real Estate
+HIG,sp500,Financials
+HII,sp500,Industrials
+HIMS,sp400,Health Care
+HIW,sp600,Real Estate
+HL,sp400,Materials
+HLI,sp400,Financials
+HLIT,sp600,Information Technology
+HLNE,sp400,Financials
+HLT,sp500,Consumer Discretionary
 HLX,sp600,Energy
-HMC,usa_cap300m,Industrials
-HMH,usa_cap300m,Consumer Discretionary
-HMN,sp600+usa_cap300m,Financials
-HMY,usa_cap300m,Basic Materials
-HNGE,usa_cap300m,Technology
-HNI,sp600+usa_cap300m,Industrials
-HNRG,usa_cap300m,Utilities
-HOG,sp400+usa_cap300m,Consumer Discretionary
-HOMB,sp400+usa_cap300m,Financials
-HON,sp500+usa_cap300m,Industrials
-HONA,sp500+usa_cap300m,Industrials
-HOOD,sp500+usa_cap300m,Financials
-HOPE,sp600+usa_cap300m,Financials
-HOS,usa_cap300m,Energy
-HOV,usa_cap300m,Consumer Discretionary
-HP,sp600+usa_cap300m,Energy
-HPE,sp500+usa_cap300m,Information Technology
-HPK,usa_cap300m,Energy
-HPP,usa_cap300m,Finance
-HPQ,sp500+usa_cap300m,Information Technology
-HQ,usa_cap300m,Technology
-HQH,usa_cap300m,Finance
-HQL,usa_cap300m,Finance
-HQY,sp400+usa_cap300m,Health Care
-HR,sp400+usa_cap300m,Real Estate
-HRB,sp400+usa_cap300m,Consumer Discretionary
-HRI,usa_cap300m,Industrials
-HRL,sp500+usa_cap300m,Consumer Staples
-HRMY,sp600+usa_cap300m,Health Care
-HROW,usa_cap300m,Health Care
-HRTG,usa_cap300m,Finance
-HSAI,usa_cap300m,Industrials
-HSBC,usa_cap300m,Finance
-HSHP,usa_cap300m,Consumer Discretionary
-HSIC,sp500+usa_cap300m,Health Care
-HST,sp500+usa_cap300m,Real Estate
-HSTM,sp600+usa_cap300m,Health Care
-HSY,sp500+usa_cap300m,Consumer Staples
-HTB,usa_cap300m,Finance
-HTFC,usa_cap300m,Finance
-HTFL,usa_cap300m,Health Care
-HTGC,usa_cap300m,Finance
-HTH,sp600+usa_cap300m,Financials
-HTHT,usa_cap300m,Consumer Discretionary
-HTLD,sp600+usa_cap300m,Industrials
-HTO,sp600+usa_cap300m,Utilities
-HUBB,sp500+usa_cap300m,Industrials
-HUBG,sp600+usa_cap300m,Industrials
-HUBS,sp400+usa_cap300m,Information Technology
-HUM,sp500+usa_cap300m,Health Care
-HUN,usa_cap300m,Industrials
-HURN,usa_cap300m,Consumer Discretionary
-HUT,usa_cap300m,Finance
-HVT,usa_cap300m,Consumer Discretionary
-HWC,sp400+usa_cap300m,Financials
-HWCPZ,usa_cap300m,Finance
-HWKN,sp600+usa_cap300m,Materials
-HWM,sp500+usa_cap300m,Industrials
-HXL,sp400+usa_cap300m,Industrials
-HY,usa_cap300m,Industrials
-HYMC,usa_cap300m,Basic Materials
-HZN,sp400+usa_cap300m,Utilities
+HMN,sp600,Financials
+HNI,sp600,Industrials
+HOG,sp400,Consumer Discretionary
+HOMB,sp400,Financials
+HON,sp500,Industrials
+HONA,sp500,Industrials
+HOOD,sp500,Financials
+HOPE,sp600,Financials
+HP,sp600,Energy
+HPE,sp500,Information Technology
+HPQ,sp500,Information Technology
+HQY,sp400,Health Care
+HR,sp400,Real Estate
+HRB,sp400,Consumer Discretionary
+HRL,sp500,Consumer Staples
+HRMY,sp600,Health Care
+HSIC,sp500,Health Care
+HST,sp500,Real Estate
+HSTM,sp600,Health Care
+HSY,sp500,Consumer Staples
+HTH,sp600,Financials
+HTLD,sp600,Industrials
+HTO,sp600,Utilities
+HUBB,sp500,Industrials
+HUBG,sp600,Industrials
+HUBS,sp400,Information Technology
+HUM,sp500,Health Care
+HURN,sp600,Industrials
+HWC,sp400,Financials
+HWKN,sp600,Materials
+HWM,sp500,Industrials
+HXL,sp400,Industrials
+HZN,sp400,Utilities
 HZO,sp600,Consumer Discretionary
-IA,usa_cap300m,Technology
-IAG,usa_cap300m,Basic Materials
-IAM,usa_cap300m,Health Care
-IART,sp600+usa_cap300m,Health Care
-IBCP,usa_cap300m,Finance
-IBEX,usa_cap300m,Technology
-IBIT,usa_cap300m,
-IBKR,sp500+usa_cap300m,Financials
-IBM,sp500+usa_cap300m,Information Technology
-IBN,usa_cap300m,Finance
+IART,sp600,Health Care
+IBKR,sp500,Financials
+IBM,sp500,Information Technology
 IBOC,sp400,Financials
-IBP,sp600+usa_cap300m,Consumer Discretionary
-IBRX,usa_cap300m,Health Care
-IBTA,usa_cap300m,Consumer Discretionary
-ICE,sp500+usa_cap300m,Financials
-ICFI,usa_cap300m,Consumer Discretionary
-ICHR,sp600+usa_cap300m,Information Technology
-ICLR,usa_cap300m,Health Care
-ICUI,sp600+usa_cap300m,Health Care
-IDA,sp400+usa_cap300m,Utilities
-IDCC,sp400+usa_cap300m,Information Technology
-IDT,usa_cap300m,Telecommunications
-IDXX,sp500+usa_cap300m,Health Care
-IDYA,usa_cap300m,Health Care
-IE,usa_cap300m,Basic Materials
-IESC,sp400+usa_cap300m,Industrials
-IEX,sp500+usa_cap300m,Industrials
-IFF,sp500+usa_cap300m,Materials
-IFS,usa_cap300m,Finance
-IGIC,usa_cap300m,Finance
-IHG,usa_cap300m,Consumer Discretionary
-IHS,usa_cap300m,Telecommunications
-III,usa_cap300m,Consumer Discretionary
-IIIN,usa_cap300m,Industrials
-IIIV,usa_cap300m,Technology
-IIM,usa_cap300m,Finance
-IIPR,sp600+usa_cap300m,Real Estate
-ILMN,sp500+usa_cap300m,Health Care
-ILPT,usa_cap300m,Real Estate
-IMAX,usa_cap300m,Consumer Discretionary
-IMC,usa_cap300m,Basic Materials
-IMCR,usa_cap300m,Health Care
-IMKTA,usa_cap300m,Consumer Staples
-IMMX,usa_cap300m,Health Care
-IMNM,usa_cap300m,Health Care
-IMO,usa_cap300m,Energy
-IMOS,usa_cap300m,Technology
-IMPPP,usa_cap300m,Consumer Discretionary
-IMTX,usa_cap300m,Health Care
-IMVT,usa_cap300m,Health Care
-INBX,usa_cap300m,Health Care
-INCY,sp500+usa_cap300m,Health Care
-INDB,sp600+usa_cap300m,Financials
-INDV,sp600,Health Care
-INFQ,usa_cap300m,Technology
-INFY,usa_cap300m,Technology
-ING,usa_cap300m,Finance
-INGM,usa_cap300m,Technology
-INGR,sp400+usa_cap300m,Consumer Staples
-INIO,usa_cap300m,Consumer Discretionary
-INMD,usa_cap300m,Health Care
-INN,usa_cap300m,Real Estate
-INNV,usa_cap300m,Health Care
-INOD,usa_cap300m,Technology
-INR,usa_cap300m,Energy
-INSM,usa_cap300m,Health Care
-INSP,sp600+usa_cap300m,Health Care
-INSW,sp600+usa_cap300m,Energy
-INTA,usa_cap300m,Technology
-INTC,sp500+usa_cap300m,Information Technology
-INTU,sp500+usa_cap300m,Information Technology
-INVA,sp600+usa_cap300m,Health Care
-INVH,sp500+usa_cap300m,Real Estate
-INVX,sp600+usa_cap300m,Energy
-IOND,usa_cap300m,Finance
-IONQ,usa_cap300m,Technology
-IONS,usa_cap300m,Health Care
-IOSP,sp600+usa_cap300m,Materials
-IOT,usa_cap300m,Technology
-IOVA,usa_cap300m,Health Care
-IP,sp500+usa_cap300m,Materials
-IPAR,sp600+usa_cap300m,Consumer Staples
-IPGP,sp400+usa_cap300m,Information Technology
-IPI,usa_cap300m,Industrials
-IPX,usa_cap300m,Basic Materials
-IQI,usa_cap300m,Finance
-IQMX,usa_cap300m,Technology
-IQV,sp500+usa_cap300m,Health Care
-IR,sp500+usa_cap300m,Industrials
-IRDM,sp600+usa_cap300m,Communication Services
-IREN,usa_cap300m,Finance
-IRLA,usa_cap300m,Health Care
-IRM,sp500+usa_cap300m,Real Estate
-IRMD,usa_cap300m,Health Care
-IRON,usa_cap300m,Health Care
-IRS,usa_cap300m,Real Estate
-IRT,sp400+usa_cap300m,Real Estate
-IRTC,usa_cap300m,Health Care
-IRWD,usa_cap300m,Health Care
-ISOU,usa_cap300m,
-ISRG,sp500+usa_cap300m,Health Care
-ISTR,usa_cap300m,Finance
-IT,sp500+usa_cap300m,Information Technology
-ITG,usa_cap300m,Industrials
+IBP,sp600,Consumer Discretionary
+ICE,sp500,Financials
+ICHR,sp600,Information Technology
+ICUI,sp600,Health Care
+IDA,sp400,Utilities
+IDCC,sp400,Information Technology
+IDXX,sp500,Health Care
+IESC,sp400,Industrials
+IEX,sp500,Industrials
+IFF,sp500,Materials
+IIPR,sp600,Real Estate
+ILMN,sp500,Health Care
+INCY,sp500,Health Care
+INDB,sp600,Financials
+INGM,sp600,Information Technology
+INGR,sp400,Consumer Staples
+INSP,sp600,Health Care
+INSW,sp600,Energy
+INTC,sp500,Information Technology
+INTU,sp500,Information Technology
+INVA,sp600,Health Care
+INVH,sp500,Real Estate
+INVX,sp600,Energy
+IOSP,sp600,Materials
+IP,sp500,Materials
+IPAR,sp600,Consumer Staples
+IPGP,sp400,Information Technology
+IQV,sp500,Health Care
+IR,sp500,Industrials
+IRDM,sp600,Communication Services
+IRM,sp500,Real Estate
+IRT,sp400,Real Estate
+ISRG,sp500,Health Care
+IT,sp500,Information Technology
 ITGR,sp600,Health Care
-ITIC,usa_cap300m,Finance
-ITRI,sp600+usa_cap300m,Information Technology
-ITRN,usa_cap300m,Technology
-ITT,sp400+usa_cap300m,Industrials
-ITUB,usa_cap300m,Finance
-ITW,sp500+usa_cap300m,Industrials
-IVR,usa_cap300m,Real Estate
-IVT,sp600+usa_cap300m,Real Estate
-IVZ,sp500+usa_cap300m,Financials
-IX,usa_cap300m,Finance
-J,sp500+usa_cap300m,Industrials
-JAKK,usa_cap300m,Consumer Discretionary
-JAN,usa_cap300m,Real Estate
-JANX,usa_cap300m,Health Care
-JAZZ,sp400+usa_cap300m,Health Care
-JBGS,sp600+usa_cap300m,Real Estate
-JBHT,sp500+usa_cap300m,Industrials
-JBIO,usa_cap300m,Health Care
-JBL,sp500+usa_cap300m,Information Technology
+ITRI,sp600,Information Technology
+ITT,sp400,Industrials
+ITW,sp500,Industrials
+IVT,sp600,Real Estate
+IVZ,sp500,Financials
+J,sp500,Industrials
+JAZZ,sp400,Health Care
+JBGS,sp600,Real Estate
+JBHT,sp500,Industrials
+JBL,sp500,Information Technology
 JBLU,sp600,Industrials
-JBS,usa_cap300m,Consumer Staples
-JBSS,sp600+usa_cap300m,Consumer Staples
-JBTM,sp600+usa_cap300m,Industrials
-JCAP,usa_cap300m,Finance
-JCI,sp500+usa_cap300m,Industrials
-JD,usa_cap300m,Consumer Discretionary
-JEF,sp400+usa_cap300m,Financials
-JHX,sp400+usa_cap300m,Materials
-JJSF,sp600+usa_cap300m,Consumer Staples
-JKHY,sp500+usa_cap300m,Financials
-JKS,usa_cap300m,Technology
-JLL,sp400+usa_cap300m,Real Estate
-JMKE,usa_cap300m,Consumer Discretionary
-JMSB,usa_cap300m,Finance
-JNJ,sp500+usa_cap300m,Health Care
-JOE,sp600+usa_cap300m,Real Estate
-JOUT,usa_cap300m,Consumer Discretionary
-JOYY,usa_cap300m,Technology
-JPM,sp500+usa_cap300m,Financials
-JSM,usa_cap300m,Finance
-JXG,usa_cap300m,Industrials
-JXN,sp600+usa_cap300m,Financials
-KAI,sp600+usa_cap300m,Industrials
-KALU,sp600+usa_cap300m,Materials
-KARD,usa_cap300m,Health Care
-KARO,usa_cap300m,Technology
-KB,usa_cap300m,Finance
-KBDC,usa_cap300m,
-KBH,sp400+usa_cap300m,Consumer Discretionary
-KBR,sp400+usa_cap300m,Industrials
-KC,usa_cap300m,Technology
-KD,sp400+usa_cap300m,Information Technology
-KDP,sp500+usa_cap300m,Consumer Staples
-KE,usa_cap300m,Technology
-KELYA,usa_cap300m,Consumer Discretionary
-KELYB,usa_cap300m,Consumer Discretionary
-KEN,usa_cap300m,Utilities
-KEP,usa_cap300m,Utilities
-KEX,sp400+usa_cap300m,Industrials
-KEY,sp500+usa_cap300m,Financials
-KEYS,sp500+usa_cap300m,Information Technology
-KFRC,usa_cap300m,Consumer Discretionary
-KFY,sp600+usa_cap300m,Industrials
-KGC,usa_cap300m,Basic Materials
-KGS,sp600+usa_cap300m,Energy
-KHC,sp500+usa_cap300m,Consumer Staples
-KIDS,usa_cap300m,Health Care
-KIM,sp500+usa_cap300m,Real Estate
-KINS,usa_cap300m,Finance
-KKR,sp500+usa_cap300m,Financials
-KKRS,usa_cap300m,Finance
-KLAC,sp500+usa_cap300m,Information Technology
-KLAR,usa_cap300m,Finance
-KLIC,sp600+usa_cap300m,Information Technology
-KLRA,usa_cap300m,Health Care
-KMB,sp500+usa_cap300m,Consumer Staples
-KMDA,usa_cap300m,Health Care
-KMI,sp500+usa_cap300m,Energy
-KMPB,usa_cap300m,Finance
-KMPR,sp600+usa_cap300m,Financials
-KMT,sp600+usa_cap300m,Industrials
-KMTS,usa_cap300m,Health Care
-KMX,sp600+usa_cap300m,Consumer Discretionary
-KN,sp600+usa_cap300m,Information Technology
-KNF,sp400+usa_cap300m,Materials
-KNOP,usa_cap300m,Consumer Discretionary
-KNSA,usa_cap300m,Health Care
-KNSL,sp400+usa_cap300m,Financials
-KNTK,sp600+usa_cap300m,Energy
-KNX,sp400+usa_cap300m,Industrials
-KO,sp500+usa_cap300m,Consumer Staples
-KOD,usa_cap300m,Health Care
-KODK,usa_cap300m,Consumer Discretionary
-KOF,usa_cap300m,Consumer Staples
-KOP,sp600+usa_cap300m,Materials
-KPLT,usa_cap300m,Consumer Discretionary
-KR,sp500+usa_cap300m,Consumer Staples
-KRC,sp400+usa_cap300m,Real Estate
-KRG,sp400+usa_cap300m,Real Estate
-KRMN,sp600+usa_cap300m,Industrials
-KRNT,usa_cap300m,Industrials
-KRNY,usa_cap300m,Finance
-KRO,usa_cap300m,Basic Materials
-KRP,usa_cap300m,Energy
-KRSA,usa_cap300m,Health Care
-KRT,usa_cap300m,Industrials
-KRUS,usa_cap300m,Consumer Discretionary
-KRYS,sp400+usa_cap300m,Health Care
-KSPI,usa_cap300m,
-KSS,sp600+usa_cap300m,Consumer Discretionary
-KT,usa_cap300m,Telecommunications
-KTB,sp600+usa_cap300m,Consumer Discretionary
-KTOS,sp400+usa_cap300m,Industrials
-KURA,usa_cap300m,Health Care
-KVYO,usa_cap300m,Technology
-KWR,sp600+usa_cap300m,Materials
-KYIV,usa_cap300m,Telecommunications
-KYMR,usa_cap300m,Health Care
-KYN,usa_cap300m,Finance
-L,sp500+usa_cap300m,Financials
-LAD,sp400+usa_cap300m,Consumer Discretionary
-LADR,usa_cap300m,Real Estate
-LAMR,sp400+usa_cap300m,Real Estate
-LANDO,usa_cap300m,Real Estate
-LANDP,usa_cap300m,Real Estate
-LASR,usa_cap300m,Technology
-LAUR,sp600+usa_cap300m,Consumer Discretionary
-LAW,usa_cap300m,Technology
-LAZ,sp600+usa_cap300m,Financials
-LB,usa_cap300m,Energy
-LBRT,sp600+usa_cap300m,Energy
-LBRX,usa_cap300m,Health Care
-LBTYA,usa_cap300m,Telecommunications
-LBTYB,usa_cap300m,Telecommunications
-LBTYK,usa_cap300m,Telecommunications
-LCII,sp600+usa_cap300m,Consumer Discretionary
-LCLN,usa_cap300m,Finance
-LDOS,sp500+usa_cap300m,Industrials
-LEA,sp400+usa_cap300m,Consumer Discretionary
-LECO,sp400+usa_cap300m,Industrials
-LEG,sp600,Consumer Discretionary
-LEGH,usa_cap300m,Consumer Discretionary
-LEGN,usa_cap300m,Health Care
-LEGO,usa_cap300m,Industrials
-LEN,sp500+usa_cap300m,Consumer Discretionary
-LEO,usa_cap300m,Finance
-LEU,sp600+usa_cap300m,Energy
-LEVI,usa_cap300m,Consumer Discretionary
-LFMDP,usa_cap300m,Health Care
-LFST,sp600+usa_cap300m,Health Care
-LFTO,usa_cap300m,Technology
-LFUS,sp400+usa_cap300m,Information Technology
-LGIH,sp600+usa_cap300m,Consumer Discretionary
-LGN,usa_cap300m,Consumer Discretionary
-LGND,sp600+usa_cap300m,Health Care
-LH,sp500+usa_cap300m,Health Care
-LHX,sp500+usa_cap300m,Industrials
-LI,usa_cap300m,Industrials
-LIF,sp600+usa_cap300m,Information Technology
-LIFE,usa_cap300m,Finance
-LII,sp500+usa_cap300m,Industrials
-LILA,usa_cap300m,Telecommunications
-LILAK,usa_cap300m,Telecommunications
-LILAP,usa_cap300m,Telecommunications
-LIME,usa_cap300m,Technology
-LIN,sp500+usa_cap300m,Materials
-LINC,usa_cap300m,Real Estate
-LIND,usa_cap300m,Consumer Discretionary
-LINE,usa_cap300m,Real Estate
-LION,usa_cap300m,Consumer Discretionary
-LITE,sp500+usa_cap300m,Information Technology
-LIVN,sp400+usa_cap300m,Health Care
-LKFN,sp600+usa_cap300m,Financials
-LKFT,usa_cap300m,Health Care
-LKQ,sp600+usa_cap300m,Consumer Discretionary
-LLY,sp500+usa_cap300m,Health Care
-LLYVA,usa_cap300m,Consumer Discretionary
-LLYVK,usa_cap300m,Consumer Discretionary
-LMAT,sp600+usa_cap300m,Health Care
-LMB,usa_cap300m,Consumer Discretionary
-LMND,usa_cap300m,Finance
-LMRI,usa_cap300m,Health Care
-LMT,sp500+usa_cap300m,Industrials
-LNC,sp600+usa_cap300m,Financials
-LNG,usa_cap300m,Utilities
-LNN,sp600+usa_cap300m,Materials
-LNT,sp500+usa_cap300m,Utilities
-LNTH,sp400+usa_cap300m,Health Care
-LOAR,usa_cap300m,Industrials
-LOB,usa_cap300m,Finance
-LOCO,usa_cap300m,Consumer Discretionary
-LOGI,usa_cap300m,Technology
-LOMA,usa_cap300m,Industrials
-LOPE,sp400+usa_cap300m,Consumer Discretionary
-LOW,sp500+usa_cap300m,Consumer Discretionary
-LPG,sp600+usa_cap300m,Energy
-LPLA,usa_cap300m,Finance
-LPTH,usa_cap300m,Technology
-LPX,sp400+usa_cap300m,Industrials
-LQDA,sp600+usa_cap300m,Health Care
-LQDT,sp600+usa_cap300m,Industrials
-LRCX,sp500+usa_cap300m,Information Technology
-LRN,sp600+usa_cap300m,Consumer Discretionary
-LSCC,sp400+usa_cap300m,Information Technology
-LSPD,usa_cap300m,Technology
-LSTR,sp400+usa_cap300m,Industrials
-LTC,sp600+usa_cap300m,Real Estate
-LTGO,usa_cap300m,Health Care
-LTH,sp600+usa_cap300m,Consumer Discretionary
-LTM,usa_cap300m,Consumer Discretionary
-LU,usa_cap300m,Finance
-LULU,sp500+usa_cap300m,Consumer Discretionary
+JBSS,sp600,Consumer Staples
+JBTM,sp600,Industrials
+JCI,sp500,Industrials
+JEF,sp400,Financials
+JHX,sp400,Materials
+JJSF,sp600,Consumer Staples
+JKHY,sp500,Financials
+JLL,sp400,Real Estate
+JNJ,sp500,Health Care
+JOE,sp600,Real Estate
+JPM,sp500,Financials
+JXN,sp600,Financials
+KAI,sp600,Industrials
+KALU,sp600,Materials
+KBH,sp400,Consumer Discretionary
+KD,sp400,Information Technology
+KDP,sp500,Consumer Staples
+KEX,sp400,Industrials
+KEY,sp500,Financials
+KEYS,sp500,Information Technology
+KFY,sp600,Industrials
+KGS,sp600,Energy
+KHC,sp500,Consumer Staples
+KIM,sp500,Real Estate
+KKR,sp500,Financials
+KLAC,sp500,Information Technology
+KLIC,sp600,Information Technology
+KMB,sp500,Consumer Staples
+KMI,sp500,Energy
+KMPR,sp600,Financials
+KMT,sp600,Industrials
+KMX,sp600,Consumer Discretionary
+KN,sp600,Information Technology
+KNF,sp400,Materials
+KNSL,sp400,Financials
+KNTK,sp600,Energy
+KNX,sp400,Industrials
+KO,sp500,Consumer Staples
+KOP,sp600,Materials
+KR,sp500,Consumer Staples
+KRC,sp400,Real Estate
+KRG,sp400,Real Estate
+KRMN,sp600,Industrials
+KRYS,sp400,Health Care
+KSS,sp600,Consumer Discretionary
+KTB,sp600,Consumer Discretionary
+KTOS,sp400,Industrials
+KWR,sp600,Materials
+L,sp500,Financials
+LAD,sp400,Consumer Discretionary
+LAMR,sp400,Real Estate
+LAUR,sp600,Consumer Discretionary
+LAZ,sp600,Financials
+LBRT,sp600,Energy
+LCII,sp600,Consumer Discretionary
+LDOS,sp500,Industrials
+LEA,sp400,Consumer Discretionary
+LECO,sp400,Industrials
+LEN,sp500,Consumer Discretionary
+LEU,sp600,Energy
+LFST,sp600,Health Care
+LFUS,sp400,Information Technology
+LGIH,sp600,Consumer Discretionary
+LGND,sp600,Health Care
+LH,sp500,Health Care
+LHX,sp500,Industrials
+LIF,sp600,Information Technology
+LII,sp500,Industrials
+LIN,sp500,Materials
+LITE,sp500,Information Technology
+LIVN,sp400,Health Care
+LKFN,sp600,Financials
+LKQ,sp600,Consumer Discretionary
+LLY,sp500,Health Care
+LMAT,sp600,Health Care
+LMT,sp500,Industrials
+LNC,sp600,Financials
+LNG,sp500,Energy
+LNN,sp600,Materials
+LNT,sp500,Utilities
+LNTH,sp400,Health Care
+LOAR,sp600,Industrials
+LOPE,sp400,Consumer Discretionary
+LOW,sp500,Consumer Discretionary
+LPG,sp600,Energy
+LPX,sp400,Industrials
+LQDA,sp600,Health Care
+LQDT,sp600,Industrials
+LRCX,sp500,Information Technology
+LRN,sp600,Consumer Discretionary
+LSCC,sp400,Information Technology
+LSTR,sp400,Industrials
+LTC,sp600,Real Estate
+LTH,sp400+sp600,Consumer Discretionary
+LULU,sp500,Consumer Discretionary
 LUMN,sp600,Communication Services
-LUNR,usa_cap300m,Industrials
-LUV,sp500+usa_cap300m,Industrials
-LUXE,usa_cap300m,Consumer Discretionary
-LVS,sp500+usa_cap300m,Consumer Discretionary
-LW,sp600+usa_cap300m,Consumer Staples
-LXP,sp600,Real Estate
-LXU,usa_cap300m,Basic Materials
-LYB,sp500+usa_cap300m,Materials
-LYCA,usa_cap300m,Health Care
-LYEL,usa_cap300m,Health Care
-LYFT,sp600+usa_cap300m,Industrials
-LYNX,usa_cap300m,Industrials
-LYTS,usa_cap300m,Consumer Discretionary
-LYV,sp500+usa_cap300m,Communication Services
+LUV,sp500,Industrials
+LVS,sp500,Consumer Discretionary
+LW,sp600,Consumer Staples
+LYB,sp500,Materials
+LYFT,sp600,Industrials
+LYV,sp500,Communication Services
 LZ,sp600,Industrials
-LZB,sp600+usa_cap300m,Consumer Discretionary
-M,sp400+usa_cap300m,Consumer Discretionary
-MA,sp500+usa_cap300m,Financials
-MAA,sp500+usa_cap300m,Real Estate
-MAAS,usa_cap300m,Finance
-MAC,sp600+usa_cap300m,Real Estate
-MAGN,usa_cap300m,Basic Materials
-MAIN,usa_cap300m,Finance
-MAIR,usa_cap300m,Industrials
-MAKO,usa_cap300m,Basic Materials
-MAMA,usa_cap300m,Consumer Staples
-MAN,sp600+usa_cap300m,Industrials
-MANE,usa_cap300m,Health Care
-MANH,sp400+usa_cap300m,Information Technology
-MANU,usa_cap300m,Consumer Discretionary
-MAR,sp500+usa_cap300m,Consumer Discretionary
-MARA,sp600+usa_cap300m,Information Technology
-MAS,sp500+usa_cap300m,Industrials
-MASS,usa_cap300m,Industrials
-MAT,sp400+usa_cap300m,Consumer Discretionary
-MATV,usa_cap300m,Basic Materials
-MATW,sp600+usa_cap300m,Consumer Discretionary
-MATX,sp600+usa_cap300m,Industrials
-MAX,usa_cap300m,Consumer Discretionary
-MAZE,usa_cap300m,Health Care
-MBC,sp600+usa_cap300m,Industrials
-MBGL,sp600+usa_cap300m,Industrials
-MBIN,sp600+usa_cap300m,Financials
-MBINL,usa_cap300m,Finance
-MBINM,usa_cap300m,Finance
-MBINN,usa_cap300m,Finance
-MBNKO,usa_cap300m,Finance
-MBUU,usa_cap300m,Industrials
-MBWM,usa_cap300m,Finance
-MBX,usa_cap300m,Health Care
-MC,sp600+usa_cap300m,Financials
-MCB,usa_cap300m,Finance
-MCBS,usa_cap300m,Finance
-MCD,sp500+usa_cap300m,Consumer Discretionary
-MCFT,usa_cap300m,Industrials
-MCHB,usa_cap300m,Finance
-MCHP,sp500+usa_cap300m,Information Technology
-MCHPP,usa_cap300m,Technology
-MCI,usa_cap300m,Finance
-MCK,sp500+usa_cap300m,Health Care
-MCO,sp500+usa_cap300m,Financials
-MCRI,sp600+usa_cap300m,Consumer Discretionary
-MCS,usa_cap300m,Consumer Discretionary
-MCY,sp600+usa_cap300m,Financials
-MD,sp600+usa_cap300m,Health Care
-MDA,usa_cap300m,Consumer Discretionary
-MDB,usa_cap300m,Technology
-MDGL,usa_cap300m,Health Care
-MDLN,usa_cap300m,Health Care
-MDLZ,sp500+usa_cap300m,Consumer Staples
-MDT,sp500+usa_cap300m,Health Care
-MDU,sp600+usa_cap300m,Utilities
-MEC,usa_cap300m,Industrials
-MEDP,sp400+usa_cap300m,Health Care
-MEI,usa_cap300m,Technology
-MELI,usa_cap300m,Consumer Discretionary
-MEOH,usa_cap300m,Industrials
-MESO,usa_cap300m,Health Care
-MET,sp500+usa_cap300m,Financials
-META,sp500+usa_cap300m,Communication Services
-METAM,usa_cap300m,Technology
-METC,usa_cap300m,Energy
-MFA,usa_cap300m,Real Estate
-MFAN,usa_cap300m,Real Estate
-MFAO,usa_cap300m,Real Estate
-MFC,usa_cap300m,Finance
-MFG,usa_cap300m,Finance
-MFI,usa_cap300m,Technology
-MFIC,usa_cap300m,Finance
-MFICL,usa_cap300m,Finance
-MFP,sp600+usa_cap300m,Industrials
-MG,usa_cap300m,Consumer Discretionary
-MGA,usa_cap300m,Consumer Discretionary
-MGEE,sp600+usa_cap300m,Utilities
-MGF,usa_cap300m,Finance
-MGM,sp500+usa_cap300m,Consumer Discretionary
-MGNI,usa_cap300m,Technology
-MGR,usa_cap300m,Finance
-MGRB,usa_cap300m,Finance
-MGRC,usa_cap300m,Consumer Discretionary
-MGRD,usa_cap300m,Finance
-MGRE,usa_cap300m,Finance
-MGRT,usa_cap300m,Technology
-MGTX,usa_cap300m,Health Care
-MGY,sp600+usa_cap300m,Energy
-MH,usa_cap300m,Consumer Discretionary
-MHD,usa_cap300m,Finance
-MHK,sp600+usa_cap300m,Consumer Discretionary
-MHO,sp600+usa_cap300m,Consumer Discretionary
-MIAX,usa_cap300m,Finance
-MICC,usa_cap300m,Consumer Staples
-MIDD,sp400+usa_cap300m,Industrials
-MIN,usa_cap300m,Finance
-MIR,sp600+usa_cap300m,Information Technology
-MIRM,usa_cap300m,Health Care
-MITK,usa_cap300m,Technology
-MITN,usa_cap300m,Real Estate
-MITP,usa_cap300m,Real Estate
-MIY,usa_cap300m,Finance
-MKC,sp500+usa_cap300m,Consumer Staples
-MKL,usa_cap300m,Finance
-MKSI,sp400+usa_cap300m,Information Technology
-MKTW,usa_cap300m,Technology
-MKTX,sp600+usa_cap300m,Financials
-MLAB,usa_cap300m,Industrials
-MLI,sp400+usa_cap300m,Industrials
-MLKN,sp600+usa_cap300m,Industrials
-MLM,sp500+usa_cap300m,Materials
-MLR,usa_cap300m,Consumer Discretionary
-MLTX,usa_cap300m,Health Care
-MLYS,usa_cap300m,Health Care
-MMED,usa_cap300m,Health Care
-MMI,sp600+usa_cap300m,Real Estate
-MMM,sp500+usa_cap300m,Industrials
-MMS,sp400+usa_cap300m,Industrials
-MMSI,sp600+usa_cap300m,Health Care
-MMT,usa_cap300m,Finance
-MMYT,usa_cap300m,Consumer Discretionary
-MNDY,usa_cap300m,Technology
-MNPR,usa_cap300m,Health Care
-MNR,usa_cap300m,Energy
-MNSO,usa_cap300m,Consumer Discretionary
-MNST,sp500+usa_cap300m,Consumer Staples
-MNTN,usa_cap300m,Consumer Discretionary
-MO,sp500+usa_cap300m,Consumer Staples
-MOBI,usa_cap300m,Health Care
-MOD,usa_cap300m,Consumer Discretionary
+LZB,sp600,Consumer Discretionary
+M,sp400,Consumer Discretionary
+MA,sp500,Financials
+MAA,sp500,Real Estate
+MAC,sp600,Real Estate
+MAN,sp600,Industrials
+MANH,sp400,Information Technology
+MAR,sp500,Consumer Discretionary
+MARA,sp600,Information Technology
+MAS,sp500,Industrials
+MAT,sp400,Consumer Discretionary
+MATW,sp600,Consumer Discretionary
+MATX,sp600,Industrials
+MBC,sp600,Industrials
+MBGL,sp600,Industrials
+MBIN,sp600,Financials
+MC,sp600,Financials
+MCD,sp500,Consumer Discretionary
+MCHP,sp500,Information Technology
+MCK,sp500,Health Care
+MCO,sp500,Financials
+MCRI,sp600,Consumer Discretionary
+MCY,sp600,Financials
+MD,sp600,Health Care
+MDLZ,sp500,Consumer Staples
+MDT,sp500,Health Care
+MDU,sp600,Utilities
+MEDP,sp400,Health Care
+MET,sp500,Financials
+META,sp500,Communication Services
+MFP,sp600,Industrials
+MGEE,sp600,Utilities
+MGM,sp500,Consumer Discretionary
+MGRC,sp600,Industrials
+MGY,sp600,Energy
+MHK,sp600,Consumer Discretionary
+MHO,sp600,Consumer Discretionary
+MIDD,sp400,Industrials
+MIR,sp600,Information Technology
+MKC,sp500,Consumer Staples
+MKSI,sp400,Information Technology
+MKTX,sp600,Financials
+MLI,sp400,Industrials
+MLKN,sp600,Industrials
+MLM,sp500,Materials
+MMI,sp600,Real Estate
+MMM,sp500,Industrials
+MMS,sp400,Industrials
+MMSI,sp600,Health Care
+MNST,sp500,Consumer Staples
+MO,sp500,Consumer Staples
 MOG-A,sp400,Industrials
-MOH,sp400+usa_cap300m,Health Care
-MORN,sp400+usa_cap300m,Financials
-MOS,sp500+usa_cap300m,Materials
-MOV,usa_cap300m,Consumer Discretionary
-MP,sp400+usa_cap300m,Materials
-MPB,usa_cap300m,Finance
-MPC,sp500+usa_cap300m,Energy
-MPLT,usa_cap300m,Health Care
-MPLX,usa_cap300m,Energy
+MOH,sp400,Health Care
+MORN,sp400,Financials
+MP,sp400,Materials
+MPC,sp500,Energy
 MPT,sp600,Real Estate
-MPWR,sp500+usa_cap300m,Information Technology
-MQ,usa_cap300m,Technology
-MQY,usa_cap300m,Finance
-MRCY,sp600+usa_cap300m,Industrials
-MRK,sp500+usa_cap300m,Health Care
-MRNA,sp500+usa_cap300m,Health Care
-MRP,sp600+usa_cap300m,Real Estate
-MRSH,sp500+usa_cap300m,Financials
-MRTN,sp600+usa_cap300m,Industrials
-MRVI,usa_cap300m,Health Care
-MRVL,sp500+usa_cap300m,Information Technology
-MRX,usa_cap300m,Finance
-MS,sp500+usa_cap300m,Financials
-MSA,sp400+usa_cap300m,Industrials
-MSBI,usa_cap300m,Finance
-MSBIP,usa_cap300m,Finance
-MSCI,sp500+usa_cap300m,Financials
-MSEX,sp600+usa_cap300m,Utilities
-MSFT,sp500+usa_cap300m,Information Technology
-MSGE,usa_cap300m,Consumer Discretionary
-MSGK,sp600+usa_cap300m,Communication Services
-MSGR,usa_cap300m,Consumer Discretionary
-MSI,sp500+usa_cap300m,Information Technology
-MSIF,usa_cap300m,Finance
-MSM,sp400+usa_cap300m,Industrials
-MSTR,usa_cap300m,Technology
-MT,usa_cap300m,Industrials
-MTA,usa_cap300m,Basic Materials
-MTAL,usa_cap300m,Basic Materials
-MTB,sp500+usa_cap300m,Financials
-MTC,usa_cap300m,Technology
-MTCH,sp600+usa_cap300m,Communication Services
-MTD,sp500+usa_cap300m,Health Care
-MTDR,sp400+usa_cap300m,Energy
-MTG,sp400+usa_cap300m,Financials
-MTH,sp600+usa_cap300m,Consumer Discretionary
-MTLS,usa_cap300m,Technology
-MTN,sp400+usa_cap300m,Consumer Discretionary
-MTRI,usa_cap300m,Health Care
-MTRN,sp600+usa_cap300m,Materials
-MTSI,sp400+usa_cap300m,Information Technology
-MTUS,sp600+usa_cap300m,Materials
-MTW,usa_cap300m,Industrials
-MTX,sp600+usa_cap300m,Materials
-MTZ,sp400+usa_cap300m,Industrials
-MU,sp500+usa_cap300m,Information Technology
-MUA,usa_cap300m,Finance
-MUC,usa_cap300m,Finance
-MUFG,usa_cap300m,Finance
-MUJ,usa_cap300m,Finance
-MUR,sp400+usa_cap300m,Energy
-MUSA,sp400+usa_cap300m,Consumer Discretionary
-MUX,usa_cap300m,Basic Materials
-MVBF,usa_cap300m,Finance
-MWA,sp600+usa_cap300m,Industrials
-MWH,usa_cap300m,Industrials
-MXL,sp600+usa_cap300m,Information Technology
-MYE,usa_cap300m,Industrials
-MYGN,usa_cap300m,Health Care
-MYI,usa_cap300m,Finance
-MYRG,sp600+usa_cap300m,Industrials
-MZTI,sp400+usa_cap300m,Consumer Staples
-NABL,sp600+usa_cap300m,Information Technology
-NAMS,usa_cap300m,Health Care
-NAMSW,usa_cap300m,Health Care
-NAN,usa_cap300m,Finance
-NAT,usa_cap300m,Consumer Discretionary
-NATL,sp600+usa_cap300m,Financials
-NAVI,sp600+usa_cap300m,Financials
-NAVN,usa_cap300m,Technology
-NBBK,usa_cap300m,Finance
-NBHC,sp600+usa_cap300m,Financials
-NBIS,usa_cap300m,Technology
-NBIX,sp400+usa_cap300m,Health Care
-NBN,usa_cap300m,Finance
-NBR,usa_cap300m,Energy
-NBTB,sp600+usa_cap300m,Financials
-NBTX,usa_cap300m,Health Care
-NCDL,usa_cap300m,
-NCIQ,usa_cap300m,Finance
-NCLH,sp500+usa_cap300m,Consumer Discretionary
-NCNO,usa_cap300m,Technology
-NCV,usa_cap300m,Finance
-NCZ,usa_cap300m,Finance
-NDAQ,sp500+usa_cap300m,Financials
-NDMO,usa_cap300m,Finance
-NDSN,sp500+usa_cap300m,Industrials
-NE,sp600+usa_cap300m,Energy
-NECB,usa_cap300m,Finance
-NEE,sp500+usa_cap300m,Utilities
-NEM,sp500+usa_cap300m,Materials
-NEO,sp600+usa_cap300m,Health Care
-NEOG,sp600+usa_cap300m,Health Care
-NESR,usa_cap300m,Energy
-NET,usa_cap300m,Technology
-NEU,sp400+usa_cap300m,Materials
-NEWT,usa_cap300m,Finance
-NEWTG,usa_cap300m,Finance
-NEWTI,usa_cap300m,Finance
-NEWTP,usa_cap300m,Finance
-NEXA,usa_cap300m,Basic Materials
-NEXN,usa_cap300m,Technology
-NEXT,usa_cap300m,Utilities
-NFEGP,usa_cap300m,Utilities
-NFG,sp400+usa_cap300m,Utilities
-NFLX,sp500+usa_cap300m,Communication Services
-NGG,usa_cap300m,Utilities
-NGL,usa_cap300m,Utilities
-NGNE,usa_cap300m,Health Care
-NGS,usa_cap300m,Energy
-NGVC,usa_cap300m,Consumer Staples
-NGVT,sp600+usa_cap300m,Materials
-NHC,sp600+usa_cap300m,Health Care
-NHI,sp600+usa_cap300m,Real Estate
-NHP,usa_cap300m,Real Estate
-NI,sp500+usa_cap300m,Utilities
-NIC,sp600+usa_cap300m,Financials
-NICE,usa_cap300m,Technology
-NIE,usa_cap300m,Finance
-NIQ,usa_cap300m,Technology
-NJR,sp400+usa_cap300m,Utilities
-NKE,sp500+usa_cap300m,Consumer Discretionary
-NKTR,usa_cap300m,Health Care
-NL,usa_cap300m,Basic Materials
-NLST,usa_cap300m,
-NLY,sp400+usa_cap300m,Financials
-NMAX,usa_cap300m,Industrials
-NMCO,usa_cap300m,Finance
-NMFC,usa_cap300m,Finance
-NMFCZ,usa_cap300m,
-NMIH,sp600+usa_cap300m,Financials
-NMM,usa_cap300m,Consumer Discretionary
-NMR,usa_cap300m,Finance
-NMRK,usa_cap300m,Finance
-NN,usa_cap300m,Industrials
-NNE,usa_cap300m,Utilities
-NNI,usa_cap300m,Finance
-NNN,sp400+usa_cap300m,Real Estate
-NOAH,usa_cap300m,Finance
-NOC,sp500+usa_cap300m,Industrials
-NODK,usa_cap300m,Finance
-NOG,sp600+usa_cap300m,Energy
-NOK,usa_cap300m,Technology
-NOMD,usa_cap300m,Consumer Staples
-NOV,sp400+usa_cap300m,Energy
-NOVT,sp400+usa_cap300m,Information Technology
-NOVTU,usa_cap300m,Miscellaneous
-NOW,sp500+usa_cap300m,Information Technology
-NP,usa_cap300m,Finance
-NPB,usa_cap300m,Finance
-NPCE,usa_cap300m,Health Care
-NPK,sp600+usa_cap300m,Industrials
-NPKI,usa_cap300m,Industrials
-NPO,sp600+usa_cap300m,Industrials
-NRC,usa_cap300m,Health Care
-NRDS,usa_cap300m,Technology
-NRG,sp500+usa_cap300m,Utilities
-NRIM,usa_cap300m,Finance
-NRIX,usa_cap300m,Health Care
-NRP,usa_cap300m,Energy
-NSC,sp500+usa_cap300m,Industrials
-NSIT,sp600+usa_cap300m,Industrials
-NSLRL,usa_cap300m,Finance
-NSP,sp600+usa_cap300m,Industrials
-NSSC,sp600+usa_cap300m,Information Technology
-NTAP,sp500+usa_cap300m,Information Technology
-NTB,usa_cap300m,Finance
-NTCT,sp600+usa_cap300m,Information Technology
-NTES,usa_cap300m,Technology
-NTGR,usa_cap300m,Utilities
-NTLA,usa_cap300m,Health Care
-NTNX,sp400+usa_cap300m,Information Technology
-NTR,usa_cap300m,Industrials
-NTRA,usa_cap300m,Health Care
-NTRS,sp500+usa_cap300m,Financials
-NTRSO,usa_cap300m,Finance
-NTSK,usa_cap300m,Technology
-NTST,sp600+usa_cap300m,Real Estate
-NU,usa_cap300m,Finance
-NUE,sp500+usa_cap300m,Materials
-NUTX,usa_cap300m,Consumer Discretionary
-NVAX,usa_cap300m,Health Care
-NVCR,usa_cap300m,Health Care
-NVCT,usa_cap300m,Health Care
-NVDA,sp500+usa_cap300m,Information Technology
-NVEC,usa_cap300m,Technology
-NVGS,usa_cap300m,Consumer Discretionary
-NVMI,usa_cap300m,Technology
-NVO,usa_cap300m,Health Care
-NVR,sp500+usa_cap300m,Consumer Discretionary
-NVRI,usa_cap300m,Miscellaneous
-NVS,usa_cap300m,Health Care
-NVST,sp400+usa_cap300m,Health Care
-NVT,sp400+usa_cap300m,Industrials
-NVTS,usa_cap300m,Technology
-NWBI,sp600+usa_cap300m,Financials
-NWFL,usa_cap300m,Finance
-NWG,usa_cap300m,Finance
-NWL,sp600+usa_cap300m,Consumer Discretionary
-NWN,sp600+usa_cap300m,Utilities
-NWPX,usa_cap300m,Industrials
-NWS,sp500+usa_cap300m,Communication Services
-NWSA,sp500+usa_cap300m,Communication Services
-NX,sp600+usa_cap300m,Industrials
-NXE,usa_cap300m,Basic Materials
-NXP,usa_cap300m,Finance
-NXPI,sp500+usa_cap300m,Information Technology
-NXRT,sp600+usa_cap300m,Real Estate
-NXST,sp400+usa_cap300m,Communication Services
-NXT,sp400+usa_cap300m,Industrials
-NYAX,usa_cap300m,Technology
-NYT,sp400+usa_cap300m,Communication Services
-O,sp500+usa_cap300m,Real Estate
-OABI,usa_cap300m,Health Care
-OBDC,usa_cap300m,Finance
-OBE,usa_cap300m,Energy
-OBIO,usa_cap300m,Health Care
-OBT,usa_cap300m,Finance
-OBX,usa_cap300m,Health Care
-OC,sp400+usa_cap300m,Industrials
-OCFC,usa_cap300m,Finance
-OCS,usa_cap300m,Health Care
-OCSL,usa_cap300m,Finance
-OCTV,usa_cap300m,Technology
-OCUL,usa_cap300m,Health Care
-ODC,usa_cap300m,Consumer Discretionary
-ODD,usa_cap300m,Consumer Discretionary
-ODFL,sp500+usa_cap300m,Industrials
-ODTX,usa_cap300m,Health Care
-OFG,sp600+usa_cap300m,Financials
-OFRM,usa_cap300m,Consumer Staples
-OFSSH,usa_cap300m,Finance
-OGC,usa_cap300m,
-OGE,sp400+usa_cap300m,Utilities
-OGN,sp600+usa_cap300m,Health Care
-OGS,sp400+usa_cap300m,Utilities
-OHI,sp400+usa_cap300m,Real Estate
+MPWR,sp500,Information Technology
+MRCY,sp600,Industrials
+MRK,sp500,Health Care
+MRNA,sp500,Health Care
+MRP,sp600,Real Estate
+MRSH,sp500,Financials
+MRTN,sp600,Industrials
+MRVL,sp500,Information Technology
+MS,sp500,Financials
+MSA,sp400,Industrials
+MSCI,sp500,Financials
+MSEX,sp600,Utilities
+MSFT,sp500,Information Technology
+MSGK,sp600,Communication Services
+MSGR,sp600,Communication Services
+MSI,sp500,Information Technology
+MSM,sp400,Industrials
+MTB,sp500,Financials
+MTCH,sp600,Communication Services
+MTD,sp500,Health Care
+MTDR,sp400,Energy
+MTG,sp400,Financials
+MTH,sp600,Consumer Discretionary
+MTN,sp400,Consumer Discretionary
+MTRN,sp600,Materials
+MTSI,sp400,Information Technology
+MTUS,sp600,Materials
+MTX,sp600,Materials
+MTZ,sp400,Industrials
+MU,sp500,Information Technology
+MUR,sp400,Energy
+MUSA,sp400,Consumer Discretionary
+MWA,sp600,Industrials
+MXL,sp600,Information Technology
+MYRG,sp600,Industrials
+MZTI,sp400,Consumer Staples
+NABL,sp600,Information Technology
+NATL,sp600,Financials
+NAVI,sp600,Financials
+NBHC,sp600,Financials
+NBIX,sp400,Health Care
+NBTB,sp600,Financials
+NCLH,sp500,Consumer Discretionary
+NDAQ,sp500,Financials
+NDSN,sp500,Industrials
+NE,sp600,Energy
+NEE,sp500,Utilities
+NEM,sp500,Materials
+NEO,sp600,Health Care
+NEOG,sp600,Health Care
+NEU,sp400,Materials
+NFG,sp400,Utilities
+NFLX,sp500,Communication Services
+NGVT,sp600,Materials
+NHC,sp600,Health Care
+NHI,sp600,Real Estate
+NI,sp500,Utilities
+NIC,sp600,Financials
+NJR,sp400,Utilities
+NKE,sp500,Consumer Discretionary
+NLY,sp400,Financials
+NMIH,sp600,Financials
+NNN,sp400,Real Estate
+NOC,sp500,Industrials
+NOG,sp600,Energy
+NOV,sp400,Energy
+NOVT,sp400,Information Technology
+NOW,sp500,Information Technology
+NPK,sp600,Industrials
+NPO,sp600,Industrials
+NRG,sp500,Utilities
+NSC,sp500,Industrials
+NSIT,sp600,Industrials
+NSP,sp600,Industrials
+NSSC,sp600,Information Technology
+NTAP,sp500,Information Technology
+NTCT,sp600,Information Technology
+NTNX,sp400,Information Technology
+NTRS,sp500,Financials
+NTST,sp600,Real Estate
+NUE,sp500,Materials
+NVDA,sp500,Information Technology
+NVR,sp500,Consumer Discretionary
+NVST,sp400,Health Care
+NVT,sp400,Industrials
+NWBI,sp600,Financials
+NWL,sp600,Consumer Discretionary
+NWN,sp600,Utilities
+NWS,sp500,Communication Services
+NWSA,sp500,Communication Services
+NX,sp600,Industrials
+NXPI,sp500,Information Technology
+NXRT,sp600,Real Estate
+NXST,sp400,Communication Services
+NXT,sp400,Industrials
+NYT,sp400,Communication Services
+O,sp500,Real Estate
+OC,sp400,Industrials
+ODFL,sp500,Industrials
+OFG,sp600,Financials
+OGE,sp400,Utilities
+OGN,sp600,Health Care
+OGS,sp400,Utilities
+OHI,sp400,Real Estate
 OI,sp600,Materials
-OIG,usa_cap300m,Finance
-OII,sp600+usa_cap300m,Energy
-OIS,usa_cap300m,Consumer Discretionary
-OKE,sp500+usa_cap300m,Energy
-OKLO,usa_cap300m,Utilities
-OKTA,sp500+usa_cap300m,Information Technology
-OLED,sp400+usa_cap300m,Information Technology
-OLLI,sp400+usa_cap300m,Consumer Discretionary
-OLMA,usa_cap300m,Health Care
-OLN,usa_cap300m,Industrials
-OLP,usa_cap300m,Real Estate
-OMAB,usa_cap300m,Consumer Discretionary
-OMC,sp500+usa_cap300m,Communication Services
-OMCL,sp600+usa_cap300m,Health Care
-OMDA,usa_cap300m,Health Care
-OMER,usa_cap300m,Health Care
-OMF,usa_cap300m,Finance
-ON,sp500+usa_cap300m,Information Technology
-ONB,sp400+usa_cap300m,Financials
-ONBPO,usa_cap300m,Finance
-ONBPP,usa_cap300m,Finance
-ONC,usa_cap300m,Health Care
-ONON,usa_cap300m,Consumer Discretionary
-ONT,usa_cap300m,Consumer Discretionary
-ONTO,sp400+usa_cap300m,Information Technology
-OOMA,usa_cap300m,Technology
-OPCH,sp400+usa_cap300m,Health Care
-OPFI,usa_cap300m,Finance
-OPLN,sp600+usa_cap300m,Industrials
-OPRA,usa_cap300m,Technology
-OPRT,usa_cap300m,Finance
-OPTX,usa_cap300m,Technology
-OPY,usa_cap300m,Finance
-OR,usa_cap300m,Basic Materials
-ORA,sp400+usa_cap300m,Utilities
-ORCL,sp500+usa_cap300m,Information Technology
-ORI,sp400+usa_cap300m,Financials
-ORIC,usa_cap300m,Health Care
-ORKA,usa_cap300m,Health Care
-ORLY,sp500+usa_cap300m,Consumer Discretionary
-ORRF,usa_cap300m,Finance
-OSBC,usa_cap300m,Finance
-OSCR,usa_cap300m,Health Care
-OSIS,sp600+usa_cap300m,Information Technology
-OSK,sp400+usa_cap300m,Industrials
-OSPN,usa_cap300m,Technology
-OSW,sp600+usa_cap300m,Consumer Discretionary
-OTEX,usa_cap300m,Technology
-OTF,usa_cap300m,
-OTIS,sp500+usa_cap300m,Industrials
-OTLY,usa_cap300m,Consumer Staples
-OTTR,sp600+usa_cap300m,Utilities
-OUST,usa_cap300m,Industrials
-OUT,sp600+usa_cap300m,Real Estate
-OVV,sp400+usa_cap300m,Energy
-OWL,usa_cap300m,Finance
-OXLC,usa_cap300m,Finance
-OXLCL,usa_cap300m,Finance
-OXLCM,usa_cap300m,Finance
-OXLCN,usa_cap300m,Finance
-OXLCO,usa_cap300m,Finance
-OXLCZ,usa_cap300m,Finance
-OXM,usa_cap300m,Industrials
-OXSQG,usa_cap300m,Consumer Discretionary
-OXY,sp500+usa_cap300m,Energy
-OZK,sp400+usa_cap300m,Financials
-OZKAP,usa_cap300m,Finance
-P,sp500+usa_cap300m,Information Technology
-PAA,usa_cap300m,Energy
-PAAS,usa_cap300m,Basic Materials
-PAC,usa_cap300m,Consumer Discretionary
-PACS,usa_cap300m,Health Care
-PAG,sp400+usa_cap300m,Consumer Discretionary
-PAGP,usa_cap300m,Energy
-PAGS,usa_cap300m,Technology
-PAHC,sp600+usa_cap300m,Health Care
-PAM,usa_cap300m,Utilities
-PANL,usa_cap300m,Consumer Discretionary
-PANW,sp500+usa_cap300m,Information Technology
-PAR,usa_cap300m,Miscellaneous
-PARR,sp600+usa_cap300m,Energy
-PATH,sp400+usa_cap300m,Information Technology
-PATK,sp600+usa_cap300m,Consumer Discretionary
-PAX,usa_cap300m,Finance
-PAY,usa_cap300m,Consumer Discretionary
-PAYC,sp600+usa_cap300m,Industrials
-PAYO,sp600+usa_cap300m,Financials
-PAYP,usa_cap300m,Consumer Discretionary
-PAYS,usa_cap300m,Technology
-PAYX,sp500+usa_cap300m,Industrials
-PB,sp400+usa_cap300m,Financials
-PBA,usa_cap300m,Energy
-PBAM,usa_cap300m,Finance
-PBF,sp400+usa_cap300m,Energy
-PBFS,usa_cap300m,Finance
-PBH,sp600+usa_cap300m,Health Care
-PBI,sp600+usa_cap300m,Industrials
-PBLS,usa_cap300m,Health Care
-PBR,usa_cap300m,Energy
-PBT,usa_cap300m,Energy
-PBYI,usa_cap300m,Health Care
-PCAR,sp500+usa_cap300m,Industrials
-PCB,usa_cap300m,Finance
-PCG,sp500+usa_cap300m,Utilities
-PCOR,usa_cap300m,Technology
-PCRX,sp600,Health Care
-PCTY,sp400+usa_cap300m,Industrials
-PCVX,usa_cap300m,Health Care
-PD,usa_cap300m,Technology
-PDD,usa_cap300m,Consumer Discretionary
-PDFS,sp600+usa_cap300m,Information Technology
-PDI,usa_cap300m,Finance
-PDLB,usa_cap300m,Finance
-PDM,usa_cap300m,Real Estate
-PDO,usa_cap300m,Finance
-PDS,usa_cap300m,Energy
-PDX,usa_cap300m,Finance
-PEB,sp600+usa_cap300m,Real Estate
-PEBO,usa_cap300m,Finance
-PECO,sp600+usa_cap300m,Real Estate
-PEG,sp500+usa_cap300m,Utilities
-PEGA,sp400+usa_cap300m,Information Technology
-PEN,sp400+usa_cap300m,Health Care
-PENG,sp600+usa_cap300m,Information Technology
-PENN,sp600+usa_cap300m,Consumer Discretionary
-PEP,sp500+usa_cap300m,Consumer Staples
-PERI,usa_cap300m,Technology
-PFBC,sp600+usa_cap300m,Financials
-PFE,sp500+usa_cap300m,Health Care
-PFG,sp500+usa_cap300m,Financials
-PFGC,sp400+usa_cap300m,Consumer Staples
-PFH,usa_cap300m,Finance
-PFIS,usa_cap300m,Finance
-PFLT,usa_cap300m,Finance
-PFS,sp600+usa_cap300m,Financials
-PFSI,usa_cap300m,Finance
-PG,sp500+usa_cap300m,Consumer Staples
-PGC,usa_cap300m,Finance
-PGNY,sp600+usa_cap300m,Health Care
-PGR,sp500+usa_cap300m,Financials
-PGY,usa_cap300m,Finance
-PH,sp500+usa_cap300m,Industrials
-PHAR,usa_cap300m,Health Care
-PHAT,usa_cap300m,Health Care
-PHG,usa_cap300m,Health Care
-PHI,usa_cap300m,Telecommunications
-PHIN,sp600+usa_cap300m,Consumer Discretionary
-PHM,sp500+usa_cap300m,Consumer Discretionary
-PHOE,usa_cap300m,Consumer Discretionary
-PHR,usa_cap300m,Consumer Discretionary
-PHVS,usa_cap300m,Health Care
-PI,sp600+usa_cap300m,Information Technology
-PICS,usa_cap300m,Finance
-PII,sp400+usa_cap300m,Consumer Discretionary
-PINE,usa_cap300m,Real Estate
-PINS,sp400+usa_cap300m,Communication Services
-PIPR,sp600+usa_cap300m,Financials
-PJT,sp600+usa_cap300m,Financials
-PK,sp400+usa_cap300m,Real Estate
-PKBK,usa_cap300m,Finance
-PKE,usa_cap300m,Industrials
-PKG,sp500+usa_cap300m,Materials
-PKOH,usa_cap300m,Industrials
-PKX,usa_cap300m,Industrials
-PL,usa_cap300m,Technology
-PLAB,sp600+usa_cap300m,Information Technology
-PLBC,usa_cap300m,Finance
-PLBL,usa_cap300m,Consumer Discretionary
-PLD,sp500+usa_cap300m,Real Estate
-PLGO,usa_cap300m,Finance
-PLMR,sp600+usa_cap300m,Financials
-PLNT,sp400+usa_cap300m,Consumer Discretionary
-PLOW,usa_cap300m,Industrials
-PLPC,usa_cap300m,Industrials
-PLSE,usa_cap300m,Health Care
-PLTR,sp500+usa_cap300m,Information Technology
-PLUS,sp600+usa_cap300m,Information Technology
-PLXS,sp600+usa_cap300m,Information Technology
-PM,sp500+usa_cap300m,Consumer Staples
-PMO,usa_cap300m,Finance
-PMT,sp600+usa_cap300m,Real Estate
-PMTS,usa_cap300m,Consumer Discretionary
-PMTU,usa_cap300m,Real Estate
-PNC,sp500+usa_cap300m,Financials
-PNFP,sp400+usa_cap300m,Financials
-PNR,sp500+usa_cap300m,Industrials
-PNRG,usa_cap300m,Energy
-PNTG,usa_cap300m,Health Care
-PNW,sp500+usa_cap300m,Utilities
-PODD,sp500+usa_cap300m,Health Care
-POOL,sp600+usa_cap300m,Consumer Discretionary
-POR,sp400+usa_cap300m,Utilities
-POST,sp400+usa_cap300m,Consumer Staples
-POWI,sp600+usa_cap300m,Information Technology
-POWL,sp600+usa_cap300m,Industrials
-POWWP,usa_cap300m,Industrials
-PPC,sp400+usa_cap300m,Consumer Staples
-PPG,sp500+usa_cap300m,Materials
-PPL,sp500+usa_cap300m,Utilities
-PPLC,usa_cap300m,Utilities
-PPLI,sp600+usa_cap300m,Communication Services
-PPTA,usa_cap300m,Basic Materials
-PR,sp400+usa_cap300m,Energy
-PRAA,usa_cap300m,Finance
-PRAX,usa_cap300m,Health Care
-PRCH,usa_cap300m,Technology
-PRCT,usa_cap300m,Health Care
-PRDO,sp600+usa_cap300m,Consumer Discretionary
-PRG,sp600+usa_cap300m,Financials
-PRGO,sp600+usa_cap300m,Health Care
-PRGS,sp600+usa_cap300m,Information Technology
-PRH,usa_cap300m,Finance
-PRI,sp400+usa_cap300m,Financials
-PRIM,sp600+usa_cap300m,Industrials
-PRK,sp600+usa_cap300m,Financials
-PRKS,sp600+usa_cap300m,Consumer Discretionary
-PRLB,sp600+usa_cap300m,Industrials
-PRM,usa_cap300m,Industrials
-PRMB,usa_cap300m,Consumer Staples
-PRS,usa_cap300m,Finance
-PRSU,sp600+usa_cap300m,Consumer Discretionary
-PRTA,usa_cap300m,Health Care
-PRTH,usa_cap300m,Consumer Discretionary
-PRU,sp500+usa_cap300m,Financials
-PRVA,sp600+usa_cap300m,Health Care
-PS,usa_cap300m,Finance
-PSA,sp500+usa_cap300m,Real Estate
-PSF,usa_cap300m,Finance
-PSIX,usa_cap300m,Industrials
-PSMT,sp600+usa_cap300m,Consumer Staples
-PSN,sp400+usa_cap300m,Industrials
-PSNL,usa_cap300m,Health Care
-PSO,usa_cap300m,Consumer Discretionary
-PSTL,usa_cap300m,Real Estate
-PSUS,usa_cap300m,
-PSX,sp500+usa_cap300m,Energy
-PTA,usa_cap300m,Finance
-PTC,sp500+usa_cap300m,Information Technology
-PTCT,sp600+usa_cap300m,Health Care
-PTEN,sp600+usa_cap300m,Energy
-PTGX,sp600+usa_cap300m,Health Care
-PTLO,usa_cap300m,Consumer Discretionary
-PTON,sp600+usa_cap300m,Consumer Discretionary
-PTRN,usa_cap300m,Consumer Discretionary
-PUBM,usa_cap300m,Technology
-PUK,usa_cap300m,Finance
-PUMP,usa_cap300m,Energy
-PURR,usa_cap300m,Finance
-PVH,sp400+usa_cap300m,Consumer Discretionary
-PVLA,usa_cap300m,Health Care
-PWP,usa_cap300m,Finance
-PWR,sp500+usa_cap300m,Industrials
-PXED,usa_cap300m,Real Estate
-PYPL,sp500+usa_cap300m,Financials
-PZZA,sp600+usa_cap300m,Consumer Discretionary
-Q,sp500+usa_cap300m,Information Technology
-QBTS,usa_cap300m,Technology
-QCOM,sp500+usa_cap300m,Information Technology
-QCRH,usa_cap300m,Finance
-QDEL,sp600+usa_cap300m,Health Care
-QGEN,usa_cap300m,Health Care
-QLYS,sp400+usa_cap300m,Information Technology
-QMCO,usa_cap300m,Technology
-QNST,sp600+usa_cap300m,Communication Services
-QNT,usa_cap300m,Technology
-QQQX,usa_cap300m,Finance
-QRVO,sp600,Information Technology
-QSPC,usa_cap300m,Industrials
-QSR,usa_cap300m,Consumer Discretionary
-QTTB,usa_cap300m,Health Care
-QTWO,sp600+usa_cap300m,Information Technology
-QUAD,usa_cap300m,Consumer Discretionary
-QUBT,usa_cap300m,Technology
-QUIT,usa_cap300m,Health Care
-QURE,usa_cap300m,Health Care
-QVCG,usa_cap300m,Consumer Discretionary
-QXO,usa_cap300m,Consumer Discretionary
-R,sp400+usa_cap300m,Industrials
-RACE,usa_cap300m,Industrials
-RAL,sp600+usa_cap300m,Information Technology
-RAMP,sp600,Information Technology
-RAPP,usa_cap300m,Health Care
-RARE,usa_cap300m,Health Care
-RBA,sp400+usa_cap300m,Industrials
-RBB,usa_cap300m,Finance
-RBC,sp400+usa_cap300m,Industrials
-RBCAA,usa_cap300m,Finance
-RBLX,usa_cap300m,Technology
-RBRK,usa_cap300m,Technology
-RCBC,usa_cap300m,Finance
-RCEL,usa_cap300m,Health Care
-RCI,usa_cap300m,Telecommunications
-RCKY,usa_cap300m,Consumer Discretionary
-RCL,sp500+usa_cap300m,Consumer Discretionary
-RCUS,sp600+usa_cap300m,Health Care
-RDDT,sp500+usa_cap300m,Communication Services
-RDN,sp600+usa_cap300m,Financials
-RDNT,sp600+usa_cap300m,Health Care
-RDVT,usa_cap300m,Technology
-RDW,usa_cap300m,Industrials
-RDWR,usa_cap300m,Consumer Discretionary
-RDY,usa_cap300m,Health Care
-REAL,usa_cap300m,Consumer Discretionary
-REAX,usa_cap300m,Finance
-REF,usa_cap300m,Consumer Discretionary
-REG,sp500+usa_cap300m,Real Estate
-REGCO,usa_cap300m,Real Estate
-REGCP,usa_cap300m,Real Estate
-REGN,sp500+usa_cap300m,Health Care
-RELX,usa_cap300m,Consumer Discretionary
-RELY,sp600+usa_cap300m,Financials
-REPL,usa_cap300m,Health Care
-REPX,usa_cap300m,Energy
-RES,sp600+usa_cap300m,Energy
-REX,sp600+usa_cap300m,Energy
-REXR,sp400+usa_cap300m,Real Estate
-REYN,sp600+usa_cap300m,Consumer Staples
-REZI,sp600+usa_cap300m,Industrials
-RF,sp500+usa_cap300m,Financials
-RFI,usa_cap300m,Finance
-RGA,sp400+usa_cap300m,Financials
-RGEN,sp400+usa_cap300m,Health Care
-RGLD,sp400+usa_cap300m,Materials
-RGNX,usa_cap300m,Health Care
-RGR,usa_cap300m,Industrials
-RGTI,usa_cap300m,Technology
-RH,sp400+usa_cap300m,Consumer Discretionary
-RHI,sp600+usa_cap300m,Industrials
-RHLD,usa_cap300m,Finance
-RHP,sp600+usa_cap300m,Real Estate
-RIG,usa_cap300m,Energy
-RIGL,usa_cap300m,Health Care
-RILYG,usa_cap300m,Finance
-RILYT,usa_cap300m,Finance
-RILYZ,usa_cap300m,Finance
-RIO,usa_cap300m,Basic Materials
-RIOT,usa_cap300m,Finance
-RITM,sp600+usa_cap300m,Financials
-RIVN,usa_cap300m,Industrials
-RJET,usa_cap300m,Consumer Discretionary
-RJF,sp500+usa_cap300m,Financials
-RKLB,usa_cap300m,Industrials
-RKT,usa_cap300m,Finance
-RL,sp500+usa_cap300m,Consumer Discretionary
-RLAY,usa_cap300m,Health Care
-RLGT,usa_cap300m,Industrials
-RLI,sp400+usa_cap300m,Financials
-RLJ,usa_cap300m,Real Estate
-RMBS,sp400+usa_cap300m,Information Technology
-RMD,sp500+usa_cap300m,Health Care
-RMIX,usa_cap300m,Industrials
-RMNI,usa_cap300m,Consumer Discretionary
-RMR,usa_cap300m,Consumer Discretionary
-RMT,usa_cap300m,Finance
-RNG,sp600+usa_cap300m,Information Technology
-RNP,usa_cap300m,Finance
-RNR,sp400+usa_cap300m,Financials
-RNST,sp600+usa_cap300m,Financials
-RNW,usa_cap300m,Utilities
-ROAD,sp600+usa_cap300m,Industrials
-ROCK,sp600+usa_cap300m,Industrials
-ROG,sp600+usa_cap300m,Information Technology
-ROIV,sp400+usa_cap300m,Health Care
-ROK,sp500+usa_cap300m,Industrials
-ROL,sp500+usa_cap300m,Industrials
-ROMA,usa_cap300m,Consumer Discretionary
-ROOT,usa_cap300m,Finance
-ROP,sp500+usa_cap300m,Information Technology
-ROST,sp500+usa_cap300m,Consumer Discretionary
-RPC,usa_cap300m,Finance
-RPD,usa_cap300m,Technology
-RPM,sp400+usa_cap300m,Materials
-RPRX,usa_cap300m,Health Care
-RQI,usa_cap300m,Finance
-RRBI,usa_cap300m,Finance
-RRC,sp400+usa_cap300m,Energy
-RRR,sp600+usa_cap300m,Consumer Discretionary
-RRX,sp400+usa_cap300m,Industrials
-RS,sp400+usa_cap300m,Materials
-RSG,sp500+usa_cap300m,Industrials
-RSI,sp600+usa_cap300m,Consumer Discretionary
-RSKD,usa_cap300m,Consumer Discretionary
-RSVR,usa_cap300m,Consumer Discretionary
-RTO,usa_cap300m,Consumer Discretionary
-RTX,sp500+usa_cap300m,Industrials
-RUN,sp600+usa_cap300m,Industrials
-RUSHA,sp600+usa_cap300m,Industrials
-RUSHB,usa_cap300m,Consumer Discretionary
-RVLV,usa_cap300m,Consumer Discretionary
-RVMD,usa_cap300m,Health Care
-RVMDW,usa_cap300m,Health Care
-RVT,usa_cap300m,Finance
-RVTY,sp500+usa_cap300m,Health Care
-RWAYL,usa_cap300m,Finance
-RWTN,usa_cap300m,Real Estate
-RWTO,usa_cap300m,Real Estate
-RXO,sp600+usa_cap300m,Industrials
-RY,usa_cap300m,Finance
-RYAAY,usa_cap300m,Consumer Discretionary
-RYAM,usa_cap300m,Basic Materials
-RYAN,sp400+usa_cap300m,Financials
-RYN,sp400+usa_cap300m,Real Estate
-RYTM,usa_cap300m,Health Care
-RYZ,usa_cap300m,Industrials
-RZC,usa_cap300m,Finance
-S,usa_cap300m,Technology
-SA,usa_cap300m,Basic Materials
+OII,sp600,Energy
+OKE,sp500,Energy
+OKTA,sp500,Information Technology
+OLED,sp400,Information Technology
+OLLI,sp400,Consumer Discretionary
+OLN,sp600,Materials
+OMC,sp500,Communication Services
+OMCL,sp600,Health Care
+ON,sp500,Information Technology
+ONB,sp400,Financials
+ONTO,sp400,Information Technology
+OPCH,sp400,Health Care
+OPLN,sp600,Industrials
+ORA,sp400,Utilities
+ORCL,sp500,Information Technology
+ORI,sp400,Financials
+ORLY,sp500,Consumer Discretionary
+OSIS,sp600,Information Technology
+OSK,sp400,Industrials
+OSW,sp600,Consumer Discretionary
+OTIS,sp500,Industrials
+OTTR,sp600,Utilities
+OUT,sp600,Real Estate
+OVV,sp400,Energy
+OXY,sp500,Energy
+OZK,sp400,Financials
+P,sp500,Information Technology
+PAG,sp400,Consumer Discretionary
+PAHC,sp600,Health Care
+PANW,sp500,Information Technology
+PARR,sp600,Energy
+PATH,sp400,Information Technology
+PATK,sp600,Consumer Discretionary
+PAYC,sp400+sp600,Industrials
+PAYO,sp600,Financials
+PAYX,sp500,Industrials
+PB,sp400,Financials
+PBF,sp400,Energy
+PBH,sp600,Health Care
+PBI,sp600,Industrials
+PCAR,sp500,Industrials
+PCG,sp500,Utilities
+PCTY,sp400,Industrials
+PDFS,sp600,Information Technology
+PEB,sp600,Real Estate
+PECO,sp600,Real Estate
+PEG,sp500,Utilities
+PEGA,sp400,Information Technology
+PEN,sp400,Health Care
+PENG,sp600,Information Technology
+PENN,sp600,Consumer Discretionary
+PEP,sp500,Consumer Staples
+PFBC,sp600,Financials
+PFE,sp500,Health Care
+PFG,sp500,Financials
+PFGC,sp400,Consumer Staples
+PFS,sp600,Financials
+PG,sp500,Consumer Staples
+PGNY,sp600,Health Care
+PGR,sp500,Financials
+PH,sp500,Industrials
+PHIN,sp600,Consumer Discretionary
+PHM,sp500,Consumer Discretionary
+PI,sp600,Information Technology
+PII,sp400,Consumer Discretionary
+PINS,sp400,Communication Services
+PIPR,sp600,Financials
+PJT,sp600,Financials
+PK,sp400,Real Estate
+PKG,sp500,Materials
+PLAB,sp600,Information Technology
+PLD,sp500,Real Estate
+PLMR,sp600,Financials
+PLNT,sp400,Consumer Discretionary
+PLTR,sp500,Information Technology
+PLUS,sp600,Information Technology
+PLXS,sp600,Information Technology
+PM,sp500,Consumer Staples
+PMT,sp600,Real Estate
+PNC,sp500,Financials
+PNFP,sp400,Financials
+PNR,sp500,Industrials
+PNW,sp500,Utilities
+PODD,sp500,Health Care
+POOL,sp600,Consumer Discretionary
+POR,sp400,Utilities
+POST,sp400,Consumer Staples
+POWI,sp600,Information Technology
+POWL,sp600,Industrials
+PPC,sp400,Consumer Staples
+PPG,sp500,Materials
+PPL,sp500,Utilities
+PPLI,sp600,Communication Services
+PR,sp400,Energy
+PRDO,sp600,Consumer Discretionary
+PRG,sp600,Financials
+PRGO,sp600,Health Care
+PRGS,sp600,Information Technology
+PRI,sp400,Financials
+PRIM,sp600,Industrials
+PRK,sp600,Financials
+PRKS,sp600,Consumer Discretionary
+PRLB,sp600,Industrials
+PRSU,sp600,Consumer Discretionary
+PRU,sp500,Financials
+PRVA,sp600,Health Care
+PSA,sp500,Real Estate
+PSMT,sp600,Consumer Staples
+PSN,sp400,Industrials
+PSX,sp500,Energy
+PTC,sp500,Information Technology
+PTCT,sp600,Health Care
+PTEN,sp600,Energy
+PTGX,sp600,Health Care
+PTON,sp600,Consumer Discretionary
+PVH,sp400,Consumer Discretionary
+PWR,sp500,Industrials
+PYPL,sp500,Financials
+PZZA,sp600,Consumer Discretionary
+Q,sp500,Information Technology
+QCOM,sp500,Information Technology
+QDEL,sp600,Health Care
+QLYS,sp400,Information Technology
+QNST,sp600,Communication Services
+QTWO,sp600,Information Technology
+R,sp400,Industrials
+RAL,sp600,Information Technology
+RBA,sp400,Industrials
+RBC,sp400,Industrials
+RCL,sp500,Consumer Discretionary
+RCUS,sp600,Health Care
+RDDT,sp500,Communication Services
+RDN,sp600,Financials
+RDNT,sp600,Health Care
+REG,sp500,Real Estate
+REGN,sp500,Health Care
+RELY,sp600,Financials
+RES,sp600,Energy
+REX,sp600,Energy
+REXR,sp400,Real Estate
+REYN,sp600,Consumer Staples
+REZI,sp600,Industrials
+RF,sp500,Financials
+RGA,sp400,Financials
+RGEN,sp400,Health Care
+RGLD,sp400,Materials
+RH,sp400,Consumer Discretionary
+RHI,sp600,Industrials
+RHP,sp600,Real Estate
+RIG,sp400,Energy
+RITM,sp600,Financials
+RJF,sp500,Financials
+RKT,sp500,Financials
+RL,sp500,Consumer Discretionary
+RLI,sp400,Financials
+RMBS,sp400,Information Technology
+RMD,sp500,Health Care
+RNG,sp600,Information Technology
+RNR,sp400,Financials
+RNST,sp600,Financials
+ROAD,sp600,Industrials
+ROCK,sp600,Industrials
+ROG,sp600,Information Technology
+ROIV,sp500,Health Care
+ROK,sp500,Industrials
+ROL,sp500,Industrials
+ROP,sp500,Information Technology
+ROST,sp500,Consumer Discretionary
+RPM,sp400,Materials
+RRC,sp400,Energy
+RRR,sp600,Consumer Discretionary
+RRX,sp400,Industrials
+RS,sp400,Materials
+RSG,sp500,Industrials
+RSI,sp600,Consumer Discretionary
+RTX,sp500,Industrials
+RUN,sp600,Industrials
+RUSHA,sp600,Industrials
+RUSHB,sp600,Industrials
+RVTY,sp500,Health Care
+RXO,sp600,Industrials
+RYAN,sp400,Financials
+RYN,sp400,Real Estate
 SABR,sp600,Consumer Discretionary
-SAFE,sp600+usa_cap300m,Real Estate
-SAFT,sp600+usa_cap300m,Financials
-SAH,sp600+usa_cap300m,Consumer Discretionary
-SAIA,sp400+usa_cap300m,Industrials
-SAIC,sp400+usa_cap300m,Industrials
-SAIL,usa_cap300m,Technology
-SAJ,usa_cap300m,Finance
-SAM,usa_cap300m,Consumer Staples
-SAN,usa_cap300m,Finance
-SANM,sp400+usa_cap300m,Information Technology
-SAP,usa_cap300m,Technology
-SARO,sp400+usa_cap300m,Industrials
-SATA,usa_cap300m,Finance
-SATS,usa_cap300m,Finance
-SAY,usa_cap300m,Finance
-SAZ,usa_cap300m,Finance
-SB,usa_cap300m,Consumer Discretionary
-SBAC,sp500+usa_cap300m,Real Estate
-SBC,usa_cap300m,Health Care
-SBCF,sp600+usa_cap300m,Financials
-SBGI,usa_cap300m,Industrials
-SBH,sp600+usa_cap300m,Consumer Discretionary
-SBLK,usa_cap300m,Consumer Discretionary
-SBR,usa_cap300m,Energy
-SBRA,sp400+usa_cap300m,Real Estate
-SBS,usa_cap300m,Utilities
-SBSI,sp600+usa_cap300m,Financials
-SBSW,usa_cap300m,Basic Materials
-SBUX,sp500+usa_cap300m,Consumer Discretionary
-SCCD,usa_cap300m,Real Estate
-SCCE,usa_cap300m,Real Estate
-SCCF,usa_cap300m,Real Estate
-SCCG,usa_cap300m,Real Estate
-SCCO,usa_cap300m,Basic Materials
-SCHL,sp600+usa_cap300m,Consumer Discretionary
-SCHW,sp500+usa_cap300m,Financials
-SCI,sp400+usa_cap300m,Consumer Discretionary
-SCL,sp600+usa_cap300m,Materials
-SCSC,sp600+usa_cap300m,Information Technology
-SCZM,usa_cap300m,Basic Materials
-SD,usa_cap300m,Energy
-SDGR,sp600+usa_cap300m,Health Care
-SDHC,usa_cap300m,Consumer Discretionary
-SDHY,usa_cap300m,Finance
-SDRL,usa_cap300m,Energy
-SE,usa_cap300m,Consumer Discretionary
-SEB,usa_cap300m,Industrials
-SECZ,usa_cap300m,Finance
-SEDG,sp600+usa_cap300m,Information Technology
-SEI,sp600+usa_cap300m,Energy
-SEIC,sp400+usa_cap300m,Financials
-SENEA,usa_cap300m,Consumer Staples
-SENEB,usa_cap300m,Consumer Staples
-SENS,usa_cap300m,Health Care
-SEPN,usa_cap300m,Health Care
-SEZL,sp600+usa_cap300m,Financials
-SF,sp400+usa_cap300m,Financials
-SFB,usa_cap300m,Finance
-SFBS,sp600+usa_cap300m,Financials
-SFD,usa_cap300m,Consumer Staples
-SFL,usa_cap300m,Consumer Discretionary
-SFM,sp400+usa_cap300m,Consumer Staples
-SFNC,sp600+usa_cap300m,Financials
-SFST,usa_cap300m,Finance
-SG,usa_cap300m,Consumer Discretionary
-SGHC,usa_cap300m,Consumer Discretionary
-SGHT,usa_cap300m,Health Care
-SGI,sp400+usa_cap300m,Consumer Discretionary
-SGMT,usa_cap300m,Health Care
-SGP,usa_cap300m,Health Care
-SGRY,usa_cap300m,Health Care
-SGU,usa_cap300m,Consumer Discretionary
-SHAK,sp600+usa_cap300m,Consumer Discretionary
-SHAZ,usa_cap300m,Technology
-SHBI,usa_cap300m,Finance
-SHC,sp400+usa_cap300m,Health Care
-SHEL,usa_cap300m,Energy
-SHEN,sp600+usa_cap300m,Communication Services
-SHG,usa_cap300m,Finance
-SHIP,usa_cap300m,Consumer Discretionary
-SHLS,usa_cap300m,Technology
-SHO,sp600+usa_cap300m,Real Estate
-SHOE,usa_cap300m,Consumer Discretionary
-SHOO,sp600+usa_cap300m,Consumer Discretionary
-SHOP,usa_cap300m,Technology
-SHW,sp500+usa_cap300m,Materials
-SI,usa_cap300m,Health Care
-SIBN,usa_cap300m,Health Care
-SIFY,usa_cap300m,Technology
-SIG,sp600+usa_cap300m,Consumer Discretionary
-SIGI,sp400+usa_cap300m,Financials
-SIGIP,usa_cap300m,Finance
-SII,usa_cap300m,Finance
-SIM,usa_cap300m,Industrials
-SIMO,usa_cap300m,Technology
-SIND,usa_cap300m,Basic Materials
-SIRI,sp400+usa_cap300m,Communication Services
-SITE,usa_cap300m,Consumer Discretionary
-SITM,sp400+usa_cap300m,Information Technology
-SJM,sp500+usa_cap300m,Consumer Staples
-SKE,usa_cap300m,Basic Materials
-SKHY,usa_cap300m,Technology
-SKM,usa_cap300m,Telecommunications
-SKT,sp600+usa_cap300m,Real Estate
-SKWD,usa_cap300m,Finance
-SKY,sp600+usa_cap300m,Consumer Discretionary
-SKYD,sp500+usa_cap300m,Communication Services
-SKYH,usa_cap300m,Finance
-SKYW,sp600+usa_cap300m,Industrials
-SLAB,sp400+usa_cap300m,Information Technology
-SLB,sp500+usa_cap300m,Energy
-SLDB,usa_cap300m,Health Care
-SLDE,usa_cap300m,Finance
-SLF,usa_cap300m,Finance
-SLG,sp600+usa_cap300m,Real Estate
-SLGL,usa_cap300m,Health Care
-SLGN,sp400+usa_cap300m,Materials
-SLM,sp400+usa_cap300m,Financials
-SLMBP,usa_cap300m,Finance
-SLN,usa_cap300m,Health Care
-SLNHP,usa_cap300m,Technology
-SLRC,usa_cap300m,Finance
-SLS,usa_cap300m,Health Care
-SLSR,usa_cap300m,
-SLVM,sp600+usa_cap300m,Materials
-SM,sp600+usa_cap300m,Energy
-SMA,usa_cap300m,Real Estate
-SMBC,usa_cap300m,Finance
-SMBK,usa_cap300m,Finance
-SMC,usa_cap300m,Utilities
-SMCI,sp500+usa_cap300m,Information Technology
-SMCIP,usa_cap300m,Technology
-SMFG,usa_cap300m,Finance
-SMG,sp400+usa_cap300m,Materials
-SMMT,usa_cap300m,Health Care
-SMP,sp600+usa_cap300m,Consumer Discretionary
-SMPL,sp600+usa_cap300m,Consumer Staples
-SMTC,sp400+usa_cap300m,Information Technology
-SMTI,usa_cap300m,Health Care
-SMWB,usa_cap300m,Technology
-SN,sp400+usa_cap300m,Consumer Discretionary
-SNA,sp500+usa_cap300m,Industrials
-SNAP,usa_cap300m,Technology
-SNDA,usa_cap300m,Health Care
-SNDK,sp500+usa_cap300m,Information Technology
-SNDR,sp600+usa_cap300m,Industrials
-SNDX,usa_cap300m,Health Care
-SNEX,sp600+usa_cap300m,Financials
-SNN,usa_cap300m,Health Care
-SNOW,usa_cap300m,Technology
-SNPS,sp500+usa_cap300m,Information Technology
-SNX,sp400+usa_cap300m,Information Technology
-SNY,usa_cap300m,Health Care
-SO,sp500+usa_cap300m,Utilities
-SOBO,usa_cap300m,Energy
-SOFI,usa_cap300m,Finance
-SOHU,usa_cap300m,Technology
-SOJC,usa_cap300m,Utilities
-SOJD,usa_cap300m,Utilities
-SOJE,usa_cap300m,Utilities
-SOLS,sp400+usa_cap300m,Materials
-SOLV,sp500+usa_cap300m,Health Care
-SOMN,usa_cap300m,Utilities
-SON,sp400+usa_cap300m,Materials
-SONN,usa_cap300m,Finance
-SONO,sp600+usa_cap300m,Consumer Discretionary
-SONY,usa_cap300m,Consumer Staples
-SOPH,usa_cap300m,Technology
-SOR,usa_cap300m,Finance
-SPB,usa_cap300m,Miscellaneous
-SPCX,usa_cap300m,Technology
-SPFI,usa_cap300m,Finance
-SPG,sp500+usa_cap300m,Real Estate
-SPGI,sp500+usa_cap300m,Financials
-SPH,usa_cap300m,Consumer Discretionary
-SPHR,sp600+usa_cap300m,Communication Services
-SPIR,usa_cap300m,Consumer Discretionary
-SPNT,sp600+usa_cap300m,Financials
-SPOT,usa_cap300m,Consumer Discretionary
-SPSC,sp600+usa_cap300m,Information Technology
-SPT,usa_cap300m,Technology
-SPTX,usa_cap300m,Health Care
-SPXC,sp400+usa_cap300m,Industrials
-SQM,usa_cap300m,Industrials
-SR,sp400+usa_cap300m,Utilities
-SRAD,usa_cap300m,Technology
-SRCE,usa_cap300m,Finance
-SRE,sp500+usa_cap300m,Utilities
-SREA,usa_cap300m,Utilities
-SRPT,sp600+usa_cap300m,Health Care
-SRRK,usa_cap300m,Health Care
-SRZN,usa_cap300m,Health Care
-SSB,sp400+usa_cap300m,Financials
-SSD,sp400+usa_cap300m,Industrials
-SSL,usa_cap300m,Energy
-SSMR,usa_cap300m,Basic Materials
-SSNC,usa_cap300m,Technology
-SSRM,usa_cap300m,Industrials
-SSYS,usa_cap300m,Technology
-ST,sp400+usa_cap300m,Industrials
-STAA,sp600+usa_cap300m,Health Care
-STAG,sp400+usa_cap300m,Real Estate
-STBA,sp600+usa_cap300m,Financials
-STC,sp600+usa_cap300m,Financials
-STDN,usa_cap300m,Basic Materials
-STE,sp500+usa_cap300m,Health Care
-STEP,sp600+usa_cap300m,Financials
-STGW,usa_cap300m,Consumer Discretionary
-STLD,sp500+usa_cap300m,Materials
-STM,usa_cap300m,Technology
-STN,usa_cap300m,Consumer Discretionary
-STNE,usa_cap300m,Technology
-STNG,usa_cap300m,Consumer Discretionary
-STOK,usa_cap300m,Health Care
-STRA,sp600+usa_cap300m,Consumer Discretionary
-STRC,usa_cap300m,Technology
-STRD,usa_cap300m,Technology
-STRF,usa_cap300m,Technology
-STRK,usa_cap300m,Technology
-STRL,sp400+usa_cap300m,Industrials
-STRZ,usa_cap300m,Consumer Discretionary
-STT,sp500+usa_cap300m,Financials
-STTK,usa_cap300m,Health Care
-STVN,usa_cap300m,Health Care
-STWD,sp400+usa_cap300m,Financials
-STX,sp500+usa_cap300m,Information Technology
-STZ,sp500+usa_cap300m,Consumer Staples
-SU,usa_cap300m,Energy
-SUI,sp400+usa_cap300m,Real Estate
-SUNB,usa_cap300m,Consumer Discretionary
-SUPN,sp600+usa_cap300m,Health Care
-SUPV,usa_cap300m,Finance
-SUZ,usa_cap300m,Basic Materials
-SVC,usa_cap300m,Real Estate
-SVM,usa_cap300m,Basic Materials
-SVV,usa_cap300m,Consumer Discretionary
-SW,sp500+usa_cap300m,Materials
-SWBI,usa_cap300m,Industrials
-SWIM,usa_cap300m,Industrials
-SWK,sp500+usa_cap300m,Industrials
-SWKS,sp500+usa_cap300m,Information Technology
-SWX,sp400+usa_cap300m,Utilities
-SXC,usa_cap300m,Industrials
-SXI,sp600+usa_cap300m,Industrials
-SXT,sp600+usa_cap300m,Materials
-SYBT,usa_cap300m,Finance
-SYF,sp500+usa_cap300m,Financials
-SYK,sp500+usa_cap300m,Health Care
-SYM,usa_cap300m,Industrials
-SYNA,sp400+usa_cap300m,Information Technology
-SYRE,usa_cap300m,Health Care
-SYY,sp500+usa_cap300m,Consumer Staples
-T,sp500+usa_cap300m,Communication Services
-TAC,usa_cap300m,Utilities
-TACO,usa_cap300m,Finance
-TAK,usa_cap300m,Health Care
-TAL,usa_cap300m,Real Estate
-TALO,sp600+usa_cap300m,Energy
-TAP,usa_cap300m,Consumer Staples
-TARS,usa_cap300m,Health Care
-TASK,usa_cap300m,Technology
-TATT,usa_cap300m,Industrials
-TBB,usa_cap300m,Telecommunications
-TBBB,usa_cap300m,Consumer Staples
-TBBK,sp600+usa_cap300m,Financials
-TBCH,usa_cap300m,Telecommunications
-TBI,usa_cap300m,Consumer Discretionary
-TBLD,usa_cap300m,Finance
-TBN,usa_cap300m,Energy
-TCBI,sp400,Financials
-TCBK,usa_cap300m,Finance
-TCBX,usa_cap300m,Finance
-TCI,usa_cap300m,Real Estate
-TCMD,usa_cap300m,Health Care
-TCOM,usa_cap300m,Consumer Discretionary
-TD,usa_cap300m,Finance
-TDAY,usa_cap300m,Consumer Discretionary
-TDC,sp600+usa_cap300m,Information Technology
-TDG,sp500+usa_cap300m,Industrials
-TDOC,usa_cap300m,Health Care
-TDS,sp600+usa_cap300m,Communication Services
-TDW,sp600+usa_cap300m,Energy
-TDY,sp500+usa_cap300m,Information Technology
-TEAM,usa_cap300m,Technology
-TECH,sp500+usa_cap300m,Health Care
-TECK,usa_cap300m,Industrials
-TECX,usa_cap300m,Health Care
-TEL,sp500+usa_cap300m,Information Technology
-TEM,usa_cap300m,Technology
-TEN,usa_cap300m,Consumer Discretionary
-TENB,usa_cap300m,Technology
-TEO,usa_cap300m,Telecommunications
-TER,sp500+usa_cap300m,Information Technology
-TEVA,usa_cap300m,Health Care
-TEX,sp400+usa_cap300m,Industrials
-TFC,sp500+usa_cap300m,Financials
-TFII,usa_cap300m,Industrials
-TFIN,sp600+usa_cap300m,Financials
-TFPM,usa_cap300m,Industrials
-TFSL,usa_cap300m,Finance
-TFX,sp600+usa_cap300m,Health Care
-TGB,usa_cap300m,Basic Materials
-TGLS,usa_cap300m,Consumer Discretionary
-TGS,usa_cap300m,Utilities
-TGT,sp500+usa_cap300m,Consumer Staples
-TGTX,sp600+usa_cap300m,Health Care
-TH,usa_cap300m,Consumer Discretionary
-THC,sp400+usa_cap300m,Health Care
-THFF,usa_cap300m,Finance
-THG,sp400+usa_cap300m,Financials
-THO,sp400+usa_cap300m,Consumer Discretionary
-THRM,sp600+usa_cap300m,Consumer Discretionary
-TIC,usa_cap300m,Consumer Discretionary
-TIGO,usa_cap300m,Telecommunications
-TILE,sp600+usa_cap300m,Industrials
-TIMB,usa_cap300m,Telecommunications
-TIPT,usa_cap300m,Finance
-TITN,usa_cap300m,Consumer Discretionary
-TJX,sp500+usa_cap300m,Consumer Discretionary
-TK,usa_cap300m,Consumer Discretionary
-TKNO,usa_cap300m,Health Care
-TKO,sp500+usa_cap300m,Communication Services
-TKR,sp400+usa_cap300m,Industrials
-TLK,usa_cap300m,Telecommunications
-TLN,sp400+usa_cap300m,Utilities
-TLS,usa_cap300m,Technology
-TLX,usa_cap300m,Health Care
-TM,usa_cap300m,Industrials
-TMDX,sp600+usa_cap300m,Health Care
-TME,usa_cap300m,Consumer Discretionary
-TMO,sp500+usa_cap300m,Health Care
-TMP,sp600+usa_cap300m,Financials
-TMUS,sp500+usa_cap300m,Communication Services
-TNC,sp600+usa_cap300m,Industrials
-TNDM,sp600+usa_cap300m,Health Care
-TNET,usa_cap300m,Consumer Discretionary
-TNGX,usa_cap300m,Health Care
-TNK,usa_cap300m,Consumer Discretionary
-TNL,sp400+usa_cap300m,Consumer Discretionary
-TOL,sp400+usa_cap300m,Consumer Discretionary
-TOP,usa_cap300m,Finance
-TOST,sp400+usa_cap300m,Financials
-TOWN,usa_cap300m,Finance
-TPB,usa_cap300m,Consumer Discretionary
-TPC,sp600+usa_cap300m,Industrials
-TPG,usa_cap300m,Finance
-TPGXL,usa_cap300m,
-TPL,sp500+usa_cap300m,Energy
-TPR,sp500+usa_cap300m,Consumer Discretionary
-TR,sp600+usa_cap300m,Consumer Staples
-TRAX,usa_cap300m,Health Care
-TRC,usa_cap300m,Finance
-TREE,usa_cap300m,Finance
-TREX,sp400+usa_cap300m,Industrials
-TRGP,sp500+usa_cap300m,Energy
-TRI,usa_cap300m,Consumer Discretionary
-TRIN,usa_cap300m,Finance
-TRIP,sp600+usa_cap300m,Communication Services
-TRLV,usa_cap300m,Health Care
-TRMB,sp500+usa_cap300m,Information Technology
-TRMD,usa_cap300m,Consumer Discretionary
-TRMK,sp600+usa_cap300m,Financials
-TRN,sp600+usa_cap300m,Industrials
-TRNI,usa_cap300m,Finance
-TRNO,sp600+usa_cap300m,Real Estate
-TRNS,usa_cap300m,Industrials
-TRNZ,usa_cap300m,Finance
-TROW,sp500+usa_cap300m,Financials
-TRP,usa_cap300m,Utilities
-TRS,usa_cap300m,Industrials
-TRST,sp600+usa_cap300m,Financials
-TRTX,usa_cap300m,Real Estate
-TRU,sp400+usa_cap300m,Industrials
-TRUP,sp600+usa_cap300m,Financials
-TRV,sp500+usa_cap300m,Financials
-TRVI,usa_cap300m,Health Care
-TRXB,usa_cap300m,Health Care
-TS,usa_cap300m,Industrials
-TSAT,usa_cap300m,Industrials
-TSBK,usa_cap300m,Finance
-TSCO,sp500+usa_cap300m,Consumer Discretionary
-TSEM,usa_cap300m,Technology
-TSLA,sp500+usa_cap300m,Consumer Discretionary
-TSLX,usa_cap300m,Finance
-TSM,usa_cap300m,Technology
-TSN,sp500+usa_cap300m,Consumer Staples
-TT,sp500+usa_cap300m,Industrials
-TTAM,usa_cap300m,Industrials
-TTAN,usa_cap300m,Technology
-TTC,sp400+usa_cap300m,Industrials
-TTD,usa_cap300m,Technology
-TTE,usa_cap300m,Energy
-TTEK,sp400+usa_cap300m,Industrials
-TTI,usa_cap300m,Energy
-TTMI,sp400+usa_cap300m,Information Technology
-TTWO,sp500+usa_cap300m,Communication Services
-TU,usa_cap300m,Telecommunications
-TVGN,usa_cap300m,Health Care
-TVTX,usa_cap300m,Health Care
-TW,usa_cap300m,Finance
-TWFG,usa_cap300m,Finance
-TWIN,usa_cap300m,Industrials
-TWLO,sp500+usa_cap300m,Information Technology
-TWST,usa_cap300m,Health Care
-TX,usa_cap300m,Industrials
-TXG,usa_cap300m,Industrials
-TXN,sp500+usa_cap300m,Information Technology
-TXNM,sp400+usa_cap300m,Utilities
-TXO,usa_cap300m,Energy
-TXR,usa_cap300m,
-TXRH,sp400+usa_cap300m,Consumer Discretionary
-TXT,sp500+usa_cap300m,Industrials
-TY,usa_cap300m,Finance
-TYG,usa_cap300m,Finance
-TYL,sp500+usa_cap300m,Information Technology
-TYRA,usa_cap300m,Health Care
-U,usa_cap300m,Technology
+SAFE,sp600,Real Estate
+SAFT,sp600,Financials
+SAH,sp600,Consumer Discretionary
+SAIA,sp400,Industrials
+SAIC,sp400,Industrials
+SANM,sp400,Information Technology
+SARO,sp400,Industrials
+SBAC,sp500,Real Estate
+SBCF,sp600,Financials
+SBH,sp600,Consumer Discretionary
+SBRA,sp400,Real Estate
+SBSI,sp600,Financials
+SBUX,sp500,Consumer Discretionary
+SCHL,sp600,Consumer Discretionary
+SCHW,sp500,Financials
+SCI,sp400,Consumer Discretionary
+SCL,sp600,Materials
+SCSC,sp600,Information Technology
+SDGR,sp600,Health Care
+SEDG,sp600,Information Technology
+SEI,sp600,Energy
+SEIC,sp400,Financials
+SEZL,sp600,Financials
+SF,sp400,Financials
+SFBS,sp600,Financials
+SFM,sp400,Consumer Staples
+SFNC,sp600,Financials
+SGI,sp400,Consumer Discretionary
+SHAK,sp600,Consumer Discretionary
+SHC,sp400,Health Care
+SHEN,sp600,Communication Services
+SHO,sp600,Real Estate
+SHOO,sp600,Consumer Discretionary
+SHW,sp500,Materials
+SIG,sp600,Consumer Discretionary
+SIGI,sp400,Financials
+SIRI,sp400,Communication Services
+SITM,sp400,Information Technology
+SJM,sp500,Consumer Staples
+SKT,sp600,Real Estate
+SKY,sp600,Consumer Discretionary
+SKYD,sp500,Communication Services
+SKYW,sp600,Industrials
+SLAB,sp400,Information Technology
+SLB,sp500,Energy
+SLG,sp600,Real Estate
+SLGN,sp400,Materials
+SLM,sp400,Financials
+SLVM,sp600,Materials
+SM,sp600,Energy
+SMCI,sp500,Information Technology
+SMG,sp400,Materials
+SMP,sp600,Consumer Discretionary
+SMPL,sp600,Consumer Staples
+SMTC,sp400,Information Technology
+SN,sp500,Consumer Discretionary
+SNA,sp500,Industrials
+SNDK,sp500,Information Technology
+SNDR,sp600,Industrials
+SNEX,sp600,Financials
+SNPS,sp500,Information Technology
+SNX,sp400,Information Technology
+SO,sp500,Utilities
+SOLS,sp400,Materials
+SOLV,sp500,Health Care
+SON,sp400,Materials
+SONO,sp600,Consumer Discretionary
+SPG,sp500,Real Estate
+SPGI,sp500,Financials
+SPHR,sp600,Communication Services
+SPNT,sp600,Financials
+SPSC,sp600,Information Technology
+SPXC,sp400,Industrials
+SR,sp400,Utilities
+SRE,sp500,Utilities
+SRPT,sp600,Health Care
+SSB,sp400,Financials
+SSD,sp400,Industrials
+SSNC,sp400,Industrials
+ST,sp400,Industrials
+STAA,sp600,Health Care
+STAG,sp400,Real Estate
+STBA,sp600,Financials
+STC,sp600,Financials
+STE,sp500,Health Care
+STEP,sp600,Financials
+STLD,sp500,Materials
+STRA,sp600,Consumer Discretionary
+STRL,sp400,Industrials
+STT,sp500,Financials
+STWD,sp400,Financials
+STX,sp500,Information Technology
+STZ,sp500,Consumer Staples
+SUI,sp400,Real Estate
+SUPN,sp600,Health Care
+SW,sp500,Materials
+SWK,sp500,Industrials
+SWKS,sp500,Information Technology
+SWX,sp400,Utilities
+SXI,sp600,Industrials
+SXT,sp600,Materials
+SYF,sp500,Financials
+SYK,sp500,Health Care
+SYNA,sp400,Information Technology
+SYY,sp500,Consumer Staples
+T,sp500,Communication Services
+TALO,sp600,Energy
+TBBK,sp600,Financials
+TDC,sp600,Information Technology
+TDG,sp500,Industrials
+TDS,sp600,Communication Services
+TDW,sp600,Energy
+TDY,sp500,Information Technology
+TEL,sp500,Information Technology
+TENB,sp600,Information Technology
+TER,sp500,Information Technology
+TEX,sp400,Industrials
+TFC,sp500,Financials
+TFIN,sp600,Financials
+TFX,sp600,Health Care
+TGT,sp500,Consumer Staples
+TGTX,sp400+sp600,Health Care
+THC,sp400,Health Care
+THG,sp400,Financials
+THO,sp400,Consumer Discretionary
+THRM,sp600,Consumer Discretionary
+TILE,sp600,Industrials
+TJX,sp500,Consumer Discretionary
+TKO,sp500,Communication Services
+TKR,sp400,Industrials
+TLN,sp400,Utilities
+TMDX,sp600,Health Care
+TMO,sp500,Health Care
+TMP,sp600,Financials
+TMUS,sp500,Communication Services
+TNC,sp600,Industrials
+TNDM,sp600,Health Care
+TNL,sp400,Consumer Discretionary
+TOL,sp400,Consumer Discretionary
+TOST,sp400,Financials
+TPC,sp600,Industrials
+TPL,sp500,Energy
+TPR,sp500,Consumer Discretionary
+TR,sp600,Consumer Staples
+TREX,sp400,Industrials
+TRGP,sp500,Energy
+TRIP,sp600,Communication Services
+TRMB,sp500,Information Technology
+TRMK,sp600,Financials
+TRN,sp600,Industrials
+TRNO,sp600,Real Estate
+TROW,sp500,Financials
+TRST,sp600,Financials
+TRU,sp400,Industrials
+TRUP,sp600,Financials
+TRV,sp500,Financials
+TSCO,sp500,Consumer Discretionary
+TSLA,sp500,Consumer Discretionary
+TSN,sp500,Consumer Staples
+TT,sp500,Industrials
+TTC,sp400,Industrials
+TTEK,sp400,Industrials
+TTMI,sp400,Information Technology
+TTWO,sp500,Communication Services
+TWLO,sp500,Information Technology
+TXCP,sp400,Financials
+TXN,sp500,Information Technology
+TXNM,sp400,Utilities
+TXRH,sp400,Consumer Discretionary
+TXT,sp500,Industrials
+TYL,sp500,Information Technology
 UA,sp600,Consumer Discretionary
 UAA,sp600,Consumer Discretionary
-UAL,sp500+usa_cap300m,Industrials
-UAN,usa_cap300m,Industrials
-UBER,sp500+usa_cap300m,Industrials
-UBS,usa_cap300m,Finance
-UBSI,sp400+usa_cap300m,Financials
-UCB,sp600+usa_cap300m,Financials
-UCTT,sp600+usa_cap300m,Information Technology
-UDR,sp500+usa_cap300m,Real Estate
-UE,sp600+usa_cap300m,Real Estate
-UEC,usa_cap300m,Basic Materials
-UFCS,sp600+usa_cap300m,Financials
-UFPI,sp400+usa_cap300m,Industrials
-UFPT,sp600+usa_cap300m,Health Care
-UGI,sp400+usa_cap300m,Utilities
-UGP,usa_cap300m,Utilities
-UHAL,usa_cap300m,Consumer Discretionary
-UHS,sp500+usa_cap300m,Health Care
-UHT,usa_cap300m,Real Estate
-UI,usa_cap300m,Technology
-UL,usa_cap300m,Consumer Discretionary
-ULCC,usa_cap300m,Consumer Discretionary
-ULH,usa_cap300m,Industrials
-ULS,sp400+usa_cap300m,Industrials
-ULTA,sp500+usa_cap300m,Consumer Discretionary
-UMAC,usa_cap300m,Technology
-UMBF,sp400+usa_cap300m,Financials
-UMBFO,usa_cap300m,Finance
-UMC,usa_cap300m,Technology
-UMH,usa_cap300m,Real Estate
-UNF,sp600+usa_cap300m,Industrials
-UNFI,sp600+usa_cap300m,Consumer Staples
-UNH,sp500+usa_cap300m,Health Care
+UAL,sp500,Industrials
+UBER,sp500,Industrials
+UBSI,sp400,Financials
+UCB,sp600,Financials
+UCTT,sp600,Information Technology
+UDR,sp500,Real Estate
+UE,sp600,Real Estate
+UFCS,sp600,Financials
+UFPI,sp400,Industrials
+UFPT,sp600,Health Care
+UGI,sp400,Utilities
+UHS,sp500,Health Care
+ULS,sp400,Industrials
+ULTA,sp500,Consumer Discretionary
+UMBF,sp400,Financials
+UNF,sp600,Industrials
+UNFI,sp600,Consumer Staples
+UNH,sp500,Health Care
 UNIT,sp600,Communication Services
-UNM,sp400+usa_cap300m,Financials
-UNMA,usa_cap300m,Finance
-UNP,sp500+usa_cap300m,Industrials
-UNTY,usa_cap300m,Finance
-UPBD,sp600+usa_cap300m,Consumer Discretionary
-UPS,sp500+usa_cap300m,Industrials
-UPST,usa_cap300m,Finance
-UPWK,sp600+usa_cap300m,Industrials
-URBN,sp600+usa_cap300m,Consumer Discretionary
-URGN,usa_cap300m,Health Care
-URI,sp500+usa_cap300m,Industrials
-USAR,usa_cap300m,Basic Materials
-USB,sp500+usa_cap300m,Financials
-USCB,usa_cap300m,Finance
-USFD,sp400+usa_cap300m,Consumer Staples
-USLM,sp600+usa_cap300m,Materials
-USPH,sp600+usa_cap300m,Health Care
-UTHR,sp400+usa_cap300m,Health Care
-UTI,sp600+usa_cap300m,Consumer Discretionary
-UTL,sp600+usa_cap300m,Utilities
-UUUU,usa_cap300m,Industrials
-UVE,usa_cap300m,Finance
-UVSP,usa_cap300m,Finance
-UVV,sp600+usa_cap300m,Consumer Staples
-UZD,usa_cap300m,Telecommunications
-UZE,usa_cap300m,Telecommunications
-UZF,usa_cap300m,Telecommunications
-V,sp500+usa_cap300m,Financials
-VAC,sp600+usa_cap300m,Consumer Discretionary
-VAL,sp400,Energy
-VALE,usa_cap300m,Basic Materials
-VALN,usa_cap300m,Health Care
-VALU,usa_cap300m,Finance
-VC,sp400+usa_cap300m,Consumer Discretionary
-VCEL,sp600+usa_cap300m,Health Care
-VCRE,usa_cap300m,Health Care
-VCTR,sp600+usa_cap300m,Financials
-VCV,usa_cap300m,Finance
-VCYT,sp600+usa_cap300m,Health Care
-VECO,sp600+usa_cap300m,Information Technology
-VEEV,sp500+usa_cap300m,Health Care
-VEL,usa_cap300m,Finance
-VEON,usa_cap300m,Telecommunications
-VERA,usa_cap300m,Health Care
-VERX,usa_cap300m,Technology
-VET,usa_cap300m,Energy
-VFC,sp400+usa_cap300m,Consumer Discretionary
-VG,usa_cap300m,Utilities
-VGM,usa_cap300m,Finance
-VGNT,sp600+usa_cap300m,Consumer Discretionary
-VHI,usa_cap300m,Basic Materials
-VIA,usa_cap300m,Technology
-VIAV,sp400+usa_cap300m,Information Technology
-VICI,sp500+usa_cap300m,Real Estate
-VICR,sp400+usa_cap300m,Industrials
-VIK,usa_cap300m,Consumer Discretionary
-VINP,usa_cap300m,Finance
-VIPS,usa_cap300m,Consumer Discretionary
-VIR,sp600+usa_cap300m,Health Care
-VIRT,sp600+usa_cap300m,Financials
-VIST,usa_cap300m,Energy
-VITL,usa_cap300m,Consumer Staples
-VIV,usa_cap300m,Telecommunications
-VKI,usa_cap300m,Finance
-VKQ,usa_cap300m,Finance
-VKTX,usa_cap300m,Health Care
-VLGEA,usa_cap300m,Consumer Staples
-VLO,sp500+usa_cap300m,Energy
-VLRS,usa_cap300m,Consumer Discretionary
-VLTO,sp500+usa_cap300m,Industrials
-VLY,sp400+usa_cap300m,Financials
-VLYPN,usa_cap300m,Finance
-VLYPO,usa_cap300m,Finance
-VLYPP,usa_cap300m,Finance
-VMC,sp500+usa_cap300m,Materials
-VMD,usa_cap300m,Health Care
-VMET,usa_cap300m,Industrials
-VMI,sp400+usa_cap300m,Industrials
-VMO,usa_cap300m,Finance
-VMRK,sp500+usa_cap300m,Real Estate
-VNO,sp400+usa_cap300m,Real Estate
-VNOM,sp400+usa_cap300m,Energy
-VNT,sp400+usa_cap300m,Information Technology
-VOD,usa_cap300m,Telecommunications
-VOR,usa_cap300m,Health Care
-VOYA,sp400+usa_cap300m,Financials
-VOYG,usa_cap300m,Industrials
-VPG,usa_cap300m,Technology
-VRDN,usa_cap300m,Health Care
-VREX,usa_cap300m,Technology
-VRNS,usa_cap300m,Technology
+UNM,sp400,Financials
+UNP,sp500,Industrials
+UPBD,sp600,Consumer Discretionary
+UPS,sp500,Industrials
+UPWK,sp600,Industrials
+URBN,sp600,Consumer Discretionary
+URI,sp500,Industrials
+USB,sp500,Financials
+USFD,sp400,Consumer Staples
+USLM,sp600,Materials
+USPH,sp600,Health Care
+UTHR,sp400,Health Care
+UTI,sp600,Consumer Discretionary
+UTL,sp600,Utilities
+UVV,sp600,Consumer Staples
+V,sp500,Financials
+VAC,sp600,Consumer Discretionary
+VC,sp400,Consumer Discretionary
+VCEL,sp600,Health Care
+VCTR,sp600,Financials
+VCYT,sp600,Health Care
+VECO,sp600,Information Technology
+VEEV,sp500,Health Care
+VFC,sp400,Consumer Discretionary
+VGNT,sp600,Consumer Discretionary
+VIAV,sp400,Information Technology
+VICI,sp500,Real Estate
+VICR,sp400,Industrials
+VIR,sp600,Health Care
+VIRT,sp600,Financials
+VLO,sp500,Energy
+VLTO,sp500,Industrials
+VLY,sp400,Financials
+VMC,sp500,Materials
+VMI,sp400,Industrials
+VMRK,sp500,Real Estate
+VNO,sp400,Real Estate
+VNOM,sp400,Energy
+VNT,sp400,Information Technology
+VOYA,sp400,Financials
 VRRM,sp600,Industrials
-VRSA,usa_cap300m,Finance
-VRSK,sp500+usa_cap300m,Industrials
-VRSN,sp500+usa_cap300m,Information Technology
-VRT,sp500+usa_cap300m,Industrials
-VRTS,sp600+usa_cap300m,Financials
-VRTX,sp500+usa_cap300m,Health Care
-VSAT,sp600+usa_cap300m,Information Technology
-VSEC,sp600+usa_cap300m,Industrials
-VSECU,usa_cap300m,
-VSH,sp600+usa_cap300m,Information Technology
-VSNT,sp600+usa_cap300m,Communication Services
-VST,sp500+usa_cap300m,Utilities
-VSTM,usa_cap300m,Health Care
-VSTS,sp600+usa_cap300m,Industrials
-VSXY,sp600+usa_cap300m,Consumer Discretionary
-VTMX,usa_cap300m,Finance
-VTOL,sp600+usa_cap300m,Energy
-VTR,sp500+usa_cap300m,Real Estate
-VTRS,sp500+usa_cap300m,Health Care
-VTS,usa_cap300m,Energy
-VVV,sp400+usa_cap300m,Consumer Discretionary
-VVVV,usa_cap300m,Health Care
-VVX,sp600+usa_cap300m,Industrials
-VXX,usa_cap300m,Finance
-VYLR,sp500+usa_cap300m,Consumer Staples
-VYX,sp600+usa_cap300m,Information Technology
-VZ,sp500+usa_cap300m,Communication Services
-W,usa_cap300m,Consumer Discretionary
-WAB,sp500+usa_cap300m,Industrials
-WABC,sp600+usa_cap300m,Financials
-WAFD,sp600+usa_cap300m,Financials
-WAFDP,usa_cap300m,Finance
-WAL,sp400+usa_cap300m,Financials
-WASH,usa_cap300m,Finance
-WAT,sp500+usa_cap300m,Health Care
-WAY,sp600+usa_cap300m,Health Care
-WB,usa_cap300m,Technology
-WBI,usa_cap300m,Energy
-WBTN,usa_cap300m,Consumer Discretionary
-WCC,sp400+usa_cap300m,Industrials
-WCCB,usa_cap300m,Finance
-WCN,usa_cap300m,Utilities
-WD,sp600+usa_cap300m,Financials
-WDAY,sp500+usa_cap300m,Information Technology
-WDC,sp500+usa_cap300m,Information Technology
-WDFC,sp600+usa_cap300m,Consumer Staples
-WDS,usa_cap300m,Energy
-WEC,sp500+usa_cap300m,Utilities
-WELL,sp500+usa_cap300m,Real Estate
-WEN,sp600+usa_cap300m,Consumer Discretionary
-WERN,sp600+usa_cap300m,Industrials
-WES,usa_cap300m,Utilities
-WEST,usa_cap300m,Consumer Staples
-WEX,sp400+usa_cap300m,Financials
-WEYS,usa_cap300m,Consumer Staples
-WF,usa_cap300m,Finance
-WFC,sp500+usa_cap300m,Financials
-WFG,usa_cap300m,Basic Materials
-WFRD,sp400+usa_cap300m,Energy
-WGO,sp600+usa_cap300m,Consumer Discretionary
-WGS,usa_cap300m,Health Care
-WH,sp400+usa_cap300m,Consumer Discretionary
-WHD,sp600+usa_cap300m,Energy
-WHFCL,usa_cap300m,
-WHK,usa_cap300m,Energy
-WHR,sp400+usa_cap300m,Consumer Discretionary
-WINA,sp600+usa_cap300m,Consumer Discretionary
-WING,sp400+usa_cap300m,Consumer Discretionary
-WIX,usa_cap300m,Technology
-WK,usa_cap300m,Technology
-WKC,sp600+usa_cap300m,Energy
-WLDN,usa_cap300m,Consumer Discretionary
-WLFC,usa_cap300m,Consumer Discretionary
-WLK,sp400+usa_cap300m,Materials
-WLKP,usa_cap300m,Industrials
-WLTH,usa_cap300m,Finance
-WLY,sp600+usa_cap300m,Communication Services
-WLYB,usa_cap300m,Consumer Discretionary
-WM,sp500+usa_cap300m,Industrials
-WMB,sp500+usa_cap300m,Energy
-WMG,sp400+usa_cap300m,Communication Services
-WMK,usa_cap300m,Consumer Staples
-WMS,sp400+usa_cap300m,Industrials
-WMT,sp500+usa_cap300m,Consumer Staples
-WNC,usa_cap300m,Industrials
-WOLF,usa_cap300m,Technology
-WOR,sp600+usa_cap300m,Industrials
-WPC,sp400+usa_cap300m,Real Estate
-WPM,usa_cap300m,Basic Materials
-WPP,usa_cap300m,Consumer Discretionary
-WRB,sp500+usa_cap300m,Financials
-WRBY,sp600+usa_cap300m,Consumer Discretionary
-WRLD,sp600+usa_cap300m,Financials
-WS,sp600+usa_cap300m,Materials
-WSBC,sp600+usa_cap300m,Financials
-WSBCO,usa_cap300m,Finance
-WSBF,usa_cap300m,Finance
-WSC,sp600+usa_cap300m,Industrials
-WSE,usa_cap300m,Industrials
-WSFS,sp600+usa_cap300m,Financials
-WSM,sp500+usa_cap300m,Consumer Discretionary
-WSO,sp400+usa_cap300m,Industrials
-WST,sp500+usa_cap300m,Health Care
-WT,sp600+usa_cap300m,Financials
-WTBA,usa_cap300m,Finance
-WTFC,sp400+usa_cap300m,Financials
-WTFCN,usa_cap300m,Finance
-WTM,usa_cap300m,Finance
-WTRG,sp400+usa_cap300m,Utilities
-WTS,sp400+usa_cap300m,Industrials
-WTTR,usa_cap300m,Energy
-WTW,sp500+usa_cap300m,Financials
-WU,sp600+usa_cap300m,Financials
-WULF,usa_cap300m,Finance
-WWB,usa_cap300m,Health Care
-WWD,sp400+usa_cap300m,Industrials
-WWW,sp600+usa_cap300m,Consumer Discretionary
-WY,sp500+usa_cap300m,Real Estate
-WYFI,usa_cap300m,Finance
-WYNN,sp500+usa_cap300m,Consumer Discretionary
-XE,usa_cap300m,Industrials
-XEL,sp500+usa_cap300m,Utilities
-XENE,usa_cap300m,Health Care
-XERS,usa_cap300m,Health Care
-XFLT,usa_cap300m,Finance
-XHR,sp600+usa_cap300m,Real Estate
-XIFR,usa_cap300m,Utilities
-XMAX,usa_cap300m,Technology
-XMTR,usa_cap300m,Consumer Discretionary
-XNCR,sp600+usa_cap300m,Health Care
-XOM,sp500+usa_cap300m,Energy
-XP,usa_cap300m,Finance
-XPEL,sp600+usa_cap300m,Consumer Discretionary
-XPEV,usa_cap300m,Industrials
-XPO,sp400+usa_cap300m,Industrials
-XPRO,usa_cap300m,Energy
-XRAY,sp400+usa_cap300m,Health Care
-XRN,usa_cap300m,Real Estate
-XYL,sp500+usa_cap300m,Industrials
-XYZ,sp500+usa_cap300m,Financials
-XZO,usa_cap300m,Technology
-YALA,usa_cap300m,Technology
-YB,usa_cap300m,Finance
-YDES,usa_cap300m,Health Care
-YELP,sp600+usa_cap300m,Communication Services
-YETI,sp400+usa_cap300m,Consumer Discretionary
-YEXT,usa_cap300m,Technology
-YMM,usa_cap300m,Technology
-YORW,usa_cap300m,Utilities
-YOU,sp600+usa_cap300m,Information Technology
-YPF,usa_cap300m,Energy
-YSWY,usa_cap300m,Consumer Staples
-YUM,sp500+usa_cap300m,Consumer Discretionary
-YUMC,usa_cap300m,Consumer Discretionary
-Z,usa_cap300m,Consumer Discretionary
-ZBH,sp500+usa_cap300m,Health Care
-ZBIO,usa_cap300m,Health Care
-ZBRA,sp500+usa_cap300m,Information Technology
-ZD,sp600+usa_cap300m,Communication Services
-ZETA,usa_cap300m,Technology
-ZG,usa_cap300m,Consumer Discretionary
-ZGN,usa_cap300m,Consumer Discretionary
-ZIM,usa_cap300m,Consumer Discretionary
-ZION,sp400+usa_cap300m,Financials
-ZIONP,usa_cap300m,Finance
-ZIP,usa_cap300m,Technology
-ZLAB,usa_cap300m,Health Care
-ZM,usa_cap300m,Technology
-ZS,usa_cap300m,Technology
-ZTO,usa_cap300m,Industrials
-ZTS,sp500+usa_cap300m,Health Care
-ZVRA,usa_cap300m,Health Care
-ZWS,sp600+usa_cap300m,Industrials
-ZYME,usa_cap300m,Health Care
+VRSK,sp500,Industrials
+VRSN,sp500,Information Technology
+VRT,sp500,Industrials
+VRTS,sp600,Financials
+VRTX,sp500,Health Care
+VSAT,sp600,Information Technology
+VSEC,sp600,Industrials
+VSH,sp600,Information Technology
+VSNT,sp600,Communication Services
+VST,sp500,Utilities
+VSTS,sp600,Industrials
+VSXY,sp600,Consumer Discretionary
+VTOL,sp600,Energy
+VTR,sp500,Real Estate
+VTRS,sp500,Health Care
+VVV,sp400,Consumer Discretionary
+VVX,sp600,Industrials
+VYLR,sp500,Consumer Staples
+VYX,sp600,Information Technology
+VZ,sp500,Communication Services
+WAB,sp500,Industrials
+WABC,sp600,Financials
+WAFD,sp600,Financials
+WAL,sp400,Financials
+WAT,sp500,Health Care
+WAY,sp600,Health Care
+WCC,sp400,Industrials
+WD,sp600,Financials
+WDAY,sp500,Information Technology
+WDC,sp500,Information Technology
+WDFC,sp600,Consumer Staples
+WEC,sp500,Utilities
+WELL,sp500,Real Estate
+WEN,sp600,Consumer Discretionary
+WERN,sp600,Industrials
+WEX,sp400,Financials
+WFC,sp500,Financials
+WFRD,sp400,Energy
+WGO,sp600,Consumer Discretionary
+WH,sp400,Consumer Discretionary
+WHD,sp600,Energy
+WINA,sp600,Consumer Discretionary
+WING,sp400,Consumer Discretionary
+WK,sp600,Information Technology
+WKC,sp600,Energy
+WLK,sp400,Materials
+WLY,sp600,Communication Services
+WM,sp500,Industrials
+WMB,sp500,Energy
+WMG,sp400,Communication Services
+WMS,sp400,Industrials
+WMT,sp500,Consumer Staples
+WOR,sp600,Industrials
+WPC,sp400,Real Estate
+WRB,sp500,Financials
+WRBY,sp600,Consumer Discretionary
+WRLD,sp600,Financials
+WS,sp600,Materials
+WSBC,sp600,Financials
+WSC,sp600,Industrials
+WSFS,sp600,Financials
+WSM,sp500,Consumer Discretionary
+WSO,sp400,Industrials
+WST,sp500,Health Care
+WT,sp600,Financials
+WTFC,sp400,Financials
+WTRG,sp400,Utilities
+WTS,sp400,Industrials
+WTW,sp500,Financials
+WU,sp600,Financials
+WWD,sp400,Industrials
+WWW,sp600,Consumer Discretionary
+WY,sp500,Real Estate
+WYNN,sp500,Consumer Discretionary
+XEL,sp500,Utilities
+XHR,sp600,Real Estate
+XNCR,sp600,Health Care
+XOM,sp500,Energy
+XPEL,sp600,Consumer Discretionary
+XPO,sp400,Industrials
+XRAY,sp400,Health Care
+XYL,sp500,Industrials
+XYZ,sp500,Financials
+YELP,sp600,Communication Services
+YETI,sp400,Consumer Discretionary
+YOU,sp600,Information Technology
+YUM,sp500,Consumer Discretionary
+ZBH,sp500,Health Care
+ZBRA,sp500,Information Technology
+ZD,sp600,Communication Services
+ZION,sp400,Financials
+ZTS,sp500,Health Care
+ZWS,sp600,Industrials
